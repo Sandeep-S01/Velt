@@ -9,6 +9,7 @@ from app.core.database import get_db
 from app.utils.security import require_api_key_scope, verify_api_key
 from app.models.schemas import IngestRequest, IngestResponse
 from app.services.product_service import get_product, create_product, update_product
+from app.services.vector_sync import enqueue_index_products
 from app.models.schemas import ProductCreate, ProductUpdate
 from app.core.search_engine import SemanticSearchEngine
 
@@ -75,7 +76,11 @@ def ingest_products(
     # Batch index the products in ChromaDB
     if products_to_index:
         try:
-            search_engine.index_store_products(store_id=request.store_id, products=products_to_index)
+            enqueue_index_products(
+                store_id=request.store_id,
+                products=products_to_index,
+                search_engine=search_engine,
+            )
         except Exception as e:
             errors.append(f"Vector Database Indexing Error: {str(e)}")
 

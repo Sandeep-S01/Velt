@@ -14,6 +14,10 @@ from app.services.product_service import (
     get_products_by_store,
     create_product, update_product, delete_product
 )
+from app.services.vector_sync import (
+    enqueue_delete_products,
+    enqueue_index_products,
+)
 
 router = APIRouter(prefix="/products", tags=["products"])
 
@@ -49,7 +53,11 @@ def create_new_product(
             "inventory_count": db_product.inventory_count,
             "is_active": db_product.is_active,
         }
-        search_engine.index_store_products(store_id=db_product.store_id, products=[product_dict])
+        enqueue_index_products(
+            store_id=db_product.store_id,
+            products=[product_dict],
+            search_engine=search_engine,
+        )
     except Exception as e:
         # Log error, but return created product successfully
         print(f"ChromaDB Indexing Error: {str(e)}")
@@ -114,7 +122,11 @@ def update_existing_product(
             "inventory_count": db_product.inventory_count,
             "is_active": db_product.is_active,
         }
-        search_engine.index_store_products(store_id=db_product.store_id, products=[product_dict])
+        enqueue_index_products(
+            store_id=db_product.store_id,
+            products=[product_dict],
+            search_engine=search_engine,
+        )
     except Exception as e:
         print(f"ChromaDB Re-indexing Error: {str(e)}")
 
@@ -137,7 +149,11 @@ def delete_existing_product(
 
     # Delete from ChromaDB
     try:
-        search_engine.delete_store_products(store_id=store_id, ids=[db_product.external_id])
+        enqueue_delete_products(
+            store_id=store_id,
+            ids=[db_product.external_id],
+            search_engine=search_engine,
+        )
     except Exception as e:
         print(f"ChromaDB Deletion Error: {str(e)}")
 

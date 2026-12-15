@@ -358,69 +358,76 @@ class SemanticSearchEngine:
         }
         return self.client.get_or_create_collection(name=collection_name, metadata=metadata)
 
-    def index_store_products(self, store_id: str, products: List[Dict[str, Any]]) -> None:
+    def index_store_products(
+        self,
+        store_id: str,
+        products: List[Dict[str, Any]],
+        batch_size: int = 100,
+    ) -> None:
         """
-        Index a list of products into a store-specific ChromaDB collection.
+        Index a list of products into a store-specific ChromaDB collection in bounded batches.
         Each product should be a dictionary with id, title, description, and other optional metadata.
         """
         if not products:
             return
+        if batch_size <= 0:
+            raise ValueError("batch_size must be positive")
 
         collection = self._get_store_collection(store_id)
 
-        ids = []
-        documents = []
-        metadatas = []
+        for start in range(0, len(products), batch_size):
+            batch = products[start : start + batch_size]
+            ids = []
+            documents = []
+            metadatas = []
 
-        for prod in products:
-            prod_id = str(prod.get("id"))
-            ids.append(prod_id)
+            for prod in batch:
+                prod_id = str(prod.get("id"))
+                ids.append(prod_id)
 
-            # Keep the embedding input stable so index versions can be compared.
-            title = prod.get("title", "")
-            desc = prod.get("description", "")
-            category = prod.get("category", "") or ""
-            brand = prod.get("brand", "") or ""
-            doc_text = ". ".join(part for part in (title, brand, category, desc) if part)
-            documents.append(doc_text)
+                # Keep the embedding input stable so index versions can be compared.
+                title = prod.get("title", "")
+                desc = prod.get("description", "")
+                category = prod.get("category", "") or ""
+                brand = prod.get("brand", "") or ""
+                doc_text = ". ".join(part for part in (title, brand, category, desc) if part)
+                documents.append(doc_text)
 
-            inventory_count = prod.get("inventory_count")
-            availability = prod.get("availability")
-            if not availability:
-                availability = (
-                    "in_stock"
-                    if inventory_count is None or int(inventory_count) > 0
-                    else "out_of_stock"
-                )
+                inventory_count = prod.get("inventory_count")
+                availability = prod.get("availability")
+                if not availability:
+                    availability = (
+                        "in_stock"
+                        if inventory_count is None or int(inventory_count) > 0
+                        else "out_of_stock"
+                    )
 
-            # Prepare metadata according to 05_Backend_Schema.md
-            price_value = prod.get("price")
-            metadata = {
-                "product_id": prod_id,
-                "external_id": str(prod.get("external_id", "")) or prod_id,
-                "store_id": store_id,
-                "title": title,
-                "price": float(price_value) if price_value is not None else 0.0,
-                "category": category,
-                "brand": brand,
-                "image_url": prod.get("image_url", "") or "",
-                "product_url": prod.get("product_url", "") or "",
-                "is_active": bool(prod.get("is_active", True)),
-                "is_searchable": bool(prod.get("is_searchable", True)),
-                "availability": availability,
-            }
-            metadatas.append(metadata)
+                # Prepare metadata according to 05_Backend_Schema.md
+                price_value = prod.get("price")
+                metadata = {
+                    "product_id": prod_id,
+                    "external_id": str(prod.get("external_id", "")) or prod_id,
+                    "store_id": store_id,
+                    "title": title,
+                    "price": float(price_value) if price_value is not None else 0.0,
+                    "category": category,
+                    "brand": brand,
+                    "image_url": prod.get("image_url", "") or "",
+                    "product_url": prod.get("product_url", "") or "",
+                    "is_active": bool(prod.get("is_active", True)),
+                    "is_searchable": bool(prod.get("is_searchable", True)),
+                    "availability": availability,
+                }
+                metadatas.append(metadata)
 
-        # Generate embeddings in batch
-        embeddings = self.get_embeddings(documents)
-
-        # Upsert into ChromaDB to overwrite if the ID already exists
-        collection.upsert(
-            embeddings=embeddings,
-            documents=documents,
-            metadatas=metadatas,
-            ids=ids
-        )
+            # Generate embeddings in bounded batches and upsert into ChromaDB
+            embeddings = self.get_embeddings(documents)
+            collection.upsert(
+                embeddings=embeddings,
+                documents=documents,
+                metadatas=metadatas,
+                ids=ids,
+            )
 
     def delete_store_products(self, store_id: str, ids: List[str]) -> None:
         """Delete products by ID from the store-specific collection."""

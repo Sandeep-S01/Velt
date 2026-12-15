@@ -30,6 +30,10 @@ from app.models.schemas import (
 from app.services.store_service import (
     get_stores, create_store, update_store, delete_store
 )
+from app.services.vector_sync import (
+    enqueue_delete_store_index,
+    enqueue_index_products,
+)
 
 router = APIRouter(prefix="/stores", tags=["stores"])
 
@@ -90,7 +94,7 @@ def delete_existing_store(
 ):
     """Delete a store."""
     get_owned_store(db, store_id, current_user.id)
-    search_engine.delete_store_index(store_id)
+    enqueue_delete_store_index(store_id, search_engine=search_engine)
     success = delete_store(db, store_id=store_id)
     if not success:
         raise HTTPException(status_code=404, detail="Store not found")
@@ -214,7 +218,11 @@ async def upload_products_csv(
     # Batch index the uploaded products in ChromaDB
     if products_to_index:
         try:
-            search_engine.index_store_products(store_id=store_id, products=products_to_index)
+            enqueue_index_products(
+                store_id=store_id,
+                products=products_to_index,
+                search_engine=search_engine,
+            )
         except Exception as e:
             errors.append(f"Vector Database Indexing Error: {str(e)}")
 
