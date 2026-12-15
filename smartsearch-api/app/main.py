@@ -10,11 +10,12 @@ from contextlib import asynccontextmanager
 from typing import AsyncGenerator
 
 from fastapi import FastAPI, Request
-from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.trustedhost import TrustedHostMiddleware
 from fastapi.responses import JSONResponse, RedirectResponse
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from starlette.responses import Response
+
+from app.core.cors import SplitCORSMiddleware
 
 from app.core.database import create_tables, get_redis
 from app.core.config import settings
@@ -70,19 +71,11 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-# Add CORS middleware
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=settings.BACKEND_CORS_ORIGINS,
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
-
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.ALLOWED_HOSTS)
-
-# Add rate limiting middleware
+# Middleware execution order (last added runs outermost):
+# SplitCORSMiddleware -> TrustedHostMiddleware -> RateLimitMiddleware
 app.add_middleware(RateLimitMiddleware)
+app.add_middleware(TrustedHostMiddleware, allowed_hosts=settings.ALLOWED_HOSTS)
+app.add_middleware(SplitCORSMiddleware)
 
 # Include API router
 app.include_router(api_router, prefix=settings.API_V1_STR)

@@ -4,13 +4,14 @@ API routes for store search analytics and click tracking.
 
 from datetime import UTC, datetime, timedelta
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 from pydantic import BaseModel, Field
 from typing import List
+from app.core.cors import is_storefront_origin_allowed_for_store
 from app.core.database import get_db
-from app.models.database import Product, SearchClickEvent, SearchQueryLog
+from app.models.database import Product, SearchClickEvent, SearchQueryLog, Store
 from app.utils.security import get_current_active_user, get_owned_store
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
@@ -52,7 +53,8 @@ class AnalyticsDashboardResponse(BaseModel):
 @router.post("/click")
 def track_search_click(
     request_data: SearchClickRequest,
-    db: Session = Depends(get_db)
+    origin: str | None = Header(None),
+    db: Session = Depends(get_db),
 ):
     """
     Log a click event on a product search result card.
@@ -66,6 +68,13 @@ def track_search_click(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Search query log entry not found."
         )
+
+    store = db.query(Store).filter(
+        Store.id == query_log.store_id,
+        Store.is_active == True,
+    ).first()
+    if store is None or not is_storefront_origin_allowed_for_store(store, origin):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Origin not allowed")
 
     if request_data.clicked_product_id not in (query_log.result_product_ids or []):
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid product click")

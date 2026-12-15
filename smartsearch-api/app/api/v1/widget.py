@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, status, Re
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, Field
 from typing import List, Optional
+from app.core.cors import is_storefront_origin_allowed_for_store
 from app.core.database import get_db
 from app.models.database import Store, Product, SearchQueryLog
 from app.core.search_engine import SemanticSearchEngine
@@ -53,8 +54,7 @@ def get_public_store(
     ).first()
     if store is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Store not found")
-    allowed_origins = store.widget_allowed_origins or []
-    if allowed_origins and origin not in allowed_origins:
+    if not is_storefront_origin_allowed_for_store(store, origin):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Origin not allowed")
     return store
 
