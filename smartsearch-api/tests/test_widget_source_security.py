@@ -21,3 +21,10 @@ def test_widget_builds_match_and_escape_untrusted_values():
     assert "aria-expanded" in source
     assert "this.fabEl.focus()" in source
     assert "keepalive: true" in source
+    assert "&quot;" in source
+    assert "&#39;" in source
+    assert "encodeURIComponent(this.storeId)" in source
+    assert "Number.isFinite" in source
+    assert "border-b:" not in source
+    assert "object-cover: cover" not in source
+    assert "border-white/20" not in source

@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/useAuth';
-import { api, getApiDocsUrl, WIDGET_SCRIPT_URL } from '../lib/api';
+import { API_BASE_URL, api, getApiDocsUrl, WIDGET_SCRIPT_URL } from '../lib/api';
 import { VeltLogo } from '../components/VeltLogo';
 import {
   ArrowRight,
@@ -162,8 +162,15 @@ export const LandingPage: React.FC = () => {
     }
   };
 
+  const widgetEmbedSnippet = `<script
+  src="${WIDGET_SCRIPT_URL}"
+  data-store-id="your-store-id"
+  data-api-url="${API_BASE_URL}"
+  data-widget-token="your-widget-token">
+</script>`;
+
   const handleCopyScript = () => {
-    navigator.clipboard.writeText(`<script src="${WIDGET_SCRIPT_URL}" data-store-id="velt_store_demo"></script>`);
+    navigator.clipboard.writeText(widgetEmbedSnippet);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -665,10 +672,7 @@ export const LandingPage: React.FC = () => {
               </div>
 
               <pre className="p-4 rounded-xl bg-black/45 border border-white/5 font-mono text-xs text-brand-light select-all overflow-x-auto leading-relaxed">
-{`<script 
-  src="${WIDGET_SCRIPT_URL}" 
-  data-store-id="velt_store_demo">
-</script>`}
+{widgetEmbedSnippet}
               </pre>
 
               <div className="grid grid-cols-3 gap-4 pt-4 border-t border-white/10 text-center text-slate-400 text-xs">
