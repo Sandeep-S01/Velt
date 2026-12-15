@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /stores
+Sitemap: https://velt-soft.vercel.app/sitemap.xml

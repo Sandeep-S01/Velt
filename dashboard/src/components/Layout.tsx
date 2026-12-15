@@ -265,7 +265,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   <Globe className="w-4 h-4" />
                   Webhooks Ingest
                 </div>
-                <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+                <span className="w-2 h-2 rounded-full bg-green-500"></span>
               </div>
             </div>
 
@@ -321,7 +321,7 @@ export const Layout: React.FC<LayoutProps> = ({
                   {currentStore.name}
                 </span>
                 <span className="px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wider bg-green-50 border border-green-200 text-green-700 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse"></span> Active
+                  <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span> Active
                 </span>
               </div>
             ) : activeStoreId ? (

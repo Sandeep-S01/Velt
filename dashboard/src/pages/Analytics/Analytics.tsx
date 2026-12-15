@@ -5,7 +5,7 @@ import { Layout } from '../../components/Layout';
 import type { StoreModel } from '../Stores/StoreList';
 import { 
   BarChart3, Search, MousePointerClick, AlertTriangle, 
-  RefreshCw, Calendar, AlertCircle, Sparkles, ArrowLeft,
+  RefreshCw, Calendar, AlertCircle, ArrowLeft,
   Zap, Lightbulb, CheckCircle2
 } from 'lucide-react';
 
@@ -249,39 +249,55 @@ export const Analytics: React.FC = () => {
             </div>
           </div>
 
-          {/* AI Insights & Recommendation Box (Right) */}
-          <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-purple-950 border border-slate-800 rounded-2xl p-6 text-white shadow-xl flex flex-col justify-between space-y-6">
+          {/* Catalog Coverage Action Card (Right) */}
+          <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-brand-light animate-pulse" />
-                  <span>AI Insights & Tips</span>
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-darkgray flex items-center gap-1.5">
+                  <Lightbulb className="w-4 h-4 text-brand-dark" aria-hidden="true" />
+                  <span>Catalog Gap Summary</span>
                 </h2>
-                <span className="w-1.5 h-1.5 rounded-full bg-brand-light animate-ping"></span>
+                <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-neutral-darkgray">
+                  Query Audit
+                </span>
               </div>
 
               <div className="space-y-3 leading-relaxed">
-                <div className="flex gap-2">
-                  <Lightbulb className="w-4 h-4 text-brand-light shrink-0 mt-0.5" />
-                  <p className="text-xs text-slate-200">
-                    {data.queries_without_results?.[0]
-                      ? <>Most frequent zero-result query: <strong className="text-brand-light">"{data.queries_without_results[0].query}"</strong>.</>
-                      : 'No zero-result recommendation is available yet.'}
-                  </p>
-                </div>
-                <p className="text-[11px] text-slate-400 pl-6">
+                <p className="text-xs text-neutral-charcoal font-medium">
                   {data.queries_without_results?.[0]
-                    ? 'Review the catalog wording or add a relevant product before changing the search threshold.'
-                    : 'More shopper searches are required before generating a recommendation.'}
+                    ? <>Top zero-result search: <strong className="font-mono text-brand-dark">"{data.queries_without_results[0].query}"</strong> ({data.queries_without_results[0].count} hits).</>
+                    : 'No zero-result search gaps recorded in this period.'}
+                </p>
+                <p className="text-xs text-neutral-mediumgray">
+                  {data.queries_without_results?.[0]
+                    ? 'Review product titles and descriptions in your catalog or verify minimum relevance thresholds.'
+                    : 'Zero-result recommendations appear here when shopper queries return empty results.'}
                 </p>
               </div>
             </div>
 
-            <div className="bg-slate-800/60 border border-slate-800/80 p-3 rounded-xl">
-              <span className="text-[10px] text-slate-400 font-bold block mb-1">DATA POLICY</span>
-              <p className="text-[10px] text-slate-300">
-                Recommendations are derived only from recorded zero-result searches. Rankings are not automatically modified.
-              </p>
+            <div className="space-y-3">
+              <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
+                <span className="text-[10px] text-neutral-mediumgray font-bold uppercase tracking-wider block mb-1">Data Policy</span>
+                <p className="text-[11px] text-neutral-darkgray">
+                  Derived solely from recorded zero-result queries. Search rankings are never mutated automatically.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                <Link
+                  to={`/stores/${store.id}`}
+                  className="text-xs font-bold text-brand-dark hover:underline"
+                >
+                  Review catalog
+                </Link>
+                <span className="text-slate-300" aria-hidden="true">·</span>
+                <Link
+                  to={`/stores/${store.id}/settings`}
+                  className="text-xs font-bold text-neutral-darkgray hover:text-brand-dark hover:underline"
+                >
+                  Search thresholds
+                </Link>
+              </div>
             </div>
           </div>
 

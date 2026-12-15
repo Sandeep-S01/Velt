@@ -5,7 +5,7 @@ import { Layout } from '../../components/Layout';
 import type { StoreModel } from '../Stores/StoreList';
 import { 
   Eye, Sliders, CheckCircle, RefreshCw, AlertCircle, Laptop, 
-  ArrowLeft, Sparkles, Sun, Moon, Search, ShoppingCart, Footprints, Smartphone
+  ArrowLeft, Sun, Moon, Search, ShoppingCart, Footprints, Smartphone
 } from 'lucide-react';
 
 interface WidgetConfig {
@@ -620,8 +620,8 @@ export const WidgetSettings: React.FC = () => {
             </div>
 
             <div className="p-4 bg-slate-50 border border-slate-200/80 rounded-xl flex items-center gap-2.5">
-              <Sparkles className="w-4 h-4 text-brand shrink-0 animate-pulse" />
-              <p className="text-[10px] text-neutral-mediumgray leading-relaxed font-semibold">
+              <Eye className="w-4 h-4 text-brand-dark shrink-0" aria-hidden="true" />
+              <p className="text-[11px] text-neutral-darkgray leading-relaxed font-medium">
                 The widget renders asynchronously as an overlay in the merchant storefront. Saved style changes appear when the widget reloads its configuration.
               </p>
             </div>

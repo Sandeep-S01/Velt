@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/useAuth';
 import { KeyRound, Mail, AlertCircle } from 'lucide-react';
@@ -27,34 +27,9 @@ export const Login: React.FC = () => {
     }
   };
 
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Mouse move effect for radial gradients
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const container = containerRef.current;
-      if (container) {
-        const rect = container.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        container.style.setProperty('--mouse-x', `${x}%`);
-        container.style.setProperty('--mouse-y', `${y}%`);
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
   return (
-    <div 
-      ref={containerRef}
-      className="min-h-screen flex items-center justify-center bg-neutral-background p-6 relative overflow-hidden"
-    >
-      {/* Dynamic gradient background */}
-      <div className="absolute inset-0 hero-dynamic-gradient -z-10"></div>
-
-      <div className="w-full max-w-md bg-white/95 border border-slate-200 backdrop-blur-xl shadow-xl rounded-2xl p-8 relative z-10">
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
+      <div className="w-full max-w-md bg-white border border-slate-200 shadow-sm rounded-2xl p-8">
         
         {/* Brand */}
         <div className="text-center mb-8">
