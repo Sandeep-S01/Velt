@@ -154,19 +154,28 @@ def widget_search(
             detail="Semantic search failed"
         )
 
+    raw_ids = [res["id"] for res in raw_results]
+    products_by_external_id = (
+        {
+            product.external_id: product
+            for product in db.query(Product)
+            .filter(
+                Product.store_id == store_id,
+                Product.external_id.in_(raw_ids),
+                Product.is_active == True,
+            )
+            .all()
+        }
+        if raw_ids
+        else {}
+    )
+
     formatted_results = []
-    
+
     # Convert search results to public widget card schema
     for res in raw_results:
-        # Load details from metadata stored in ChromaDB or fallback to PostgreSQL
         meta = res.get("metadata") or {}
-        
-        # Load from Postgres to ensure values are correct and fully up-to-date
-        prod = db.query(Product).filter(
-            Product.store_id == store_id,
-            Product.external_id == res["id"],
-            Product.is_active == True,
-        ).first()
+        prod = products_by_external_id.get(res["id"])
         if prod:
             formatted_results.append(WidgetSearchCard(
                 id=prod.external_id,
@@ -243,10 +252,11 @@ def widget_autocomplete(
     # Verify store is active
     get_public_store(store_id, x_widget_token, db, origin)
 
-    # Prefix match on product titles
+    # Prefix/substring match on product titles with escaped LIKE wildcards
+    escaped_query = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
     results = db.query(Product.title).filter(
         Product.store_id == store_id,
-        Product.title.ilike(f"%{query}%"),
+        Product.title.ilike(f"%{escaped_query}%", escape="\\"),
         Product.is_active == True
     ).limit(5).all()
 

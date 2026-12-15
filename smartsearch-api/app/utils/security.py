@@ -3,7 +3,6 @@ Security utilities for SmartSearch API.
 """
 
 import hashlib
-import hmac
 import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Optional
@@ -15,7 +14,7 @@ _orig_checkpw = bcrypt.checkpw
 bcrypt.hashpw = lambda password, salt: _orig_hashpw(password[:72] if len(password) > 72 else password, salt)
 bcrypt.checkpw = lambda password, hashed_password: _orig_checkpw(password[:72] if len(password) > 72 else password, hashed_password)
 from passlib.context import CryptContext
-from fastapi import Depends, HTTPException, status, Header, Query
+from fastapi import Depends, HTTPException, status, Header
 from fastapi.security import HTTPBearer
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
@@ -166,11 +165,10 @@ def require_api_key_scope(db_api_key: APIKey, required_scope: str) -> None:
 def verify_api_key(
     x_api_key: Optional[str] = Header(None, alias="X-API-Key"),
     api_key_header: Optional[str] = Header(None, alias="api_key"),
-    api_key_query: Optional[str] = Query(None, alias="api_key"),
     db: Session = Depends(get_db)
 ):
     """Verify API key and return associated store."""
-    api_key = x_api_key or api_key_header or api_key_query
+    api_key = x_api_key or api_key_header
     if not api_key:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
@@ -184,16 +182,6 @@ def verify_api_key(
         APIKey.is_active == True,
         APIKey.revoked_at.is_(None),
     ).first()
-
-    # Temporary compatibility for pre-migration test/seed data only.
-    if db_api_key is None:
-        legacy_key = db.query(APIKey).filter(
-            APIKey.key == api_key,
-            APIKey.is_active == True,
-            APIKey.revoked_at.is_(None),
-        ).first()
-        if legacy_key and hmac.compare_digest(legacy_key.key, api_key):
-            db_api_key = legacy_key
 
     if db_api_key is None:
         raise HTTPException(
@@ -226,9 +214,12 @@ def verify_api_key(
             headers={"WWW-Authenticate": "ApiKey"},
         )
 
-    # Update last used timestamp
-    db_api_key.last_used_at = now
-    db.commit()
+    last_used = db_api_key.last_used_at
+    if last_used is not None and last_used.tzinfo is None:
+        last_used = last_used.replace(tzinfo=UTC)
+    if last_used is None or (now - last_used).total_seconds() >= 60:
+        db_api_key.last_used_at = now
+        db.commit()
 
     return db_api_key, store
 

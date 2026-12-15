@@ -16,14 +16,12 @@ from typing import Dict, Any, List
 from cryptography.fernet import Fernet
 from app.core.config import settings
 
-# Deriving a Fernet key from settings.SECRET_KEY to keep things clean if no explicit key is provided
-_key = os.getenv("SHOPIFY_ENCRYPTION_KEY")
-if not _key:
-    # Fernet keys must be 32 url-safe base64-encoded bytes
-    h = hashlib.sha256(settings.SECRET_KEY.encode()).digest()
-    _key = base64.urlsafe_b64encode(h).decode()
-
-_fernet = Fernet(_key.encode())
+def _get_fernet() -> Fernet:
+    key = (settings.SHOPIFY_ENCRYPTION_KEY or os.getenv("SHOPIFY_ENCRYPTION_KEY") or "").strip()
+    if not key:
+        digest = hashlib.sha256(settings.SECRET_KEY.encode()).digest()
+        key = base64.urlsafe_b64encode(digest).decode()
+    return Fernet(key.encode())
 SHOP_DOMAIN_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*\.myshopify\.com$")
 
 
@@ -56,14 +54,14 @@ def encrypt_token(token: str) -> str:
     """Encrypt Shopify access token."""
     if not token:
         return ""
-    return _fernet.encrypt(token.encode()).decode()
+    return _get_fernet().encrypt(token.encode()).decode()
 
 def decrypt_token(encrypted: str) -> str:
     """Decrypt Shopify access token."""
     if not encrypted:
         return ""
     try:
-        return _fernet.decrypt(encrypted.encode()).decode()
+        return _get_fernet().decrypt(encrypted.encode()).decode()
     except Exception:
         return ""
 

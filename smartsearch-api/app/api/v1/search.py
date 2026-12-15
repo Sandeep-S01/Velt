@@ -2,10 +2,13 @@
 API routes for semantic search.
 """
 
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
-from sqlalchemy.orm import Session
-from typing import List, Optional
+import logging
 import time
+from typing import List
+
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+
+from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.utils.security import require_api_key_scope, verify_api_key
@@ -14,6 +17,7 @@ from app.core.query_parser import derive_search_filters
 from app.models.schemas import SearchRequest, SearchResult
 from app.models.database import SearchQueryLog
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/search", tags=["search"])
 
 # Dependency to retrieve the search engine singleton
@@ -74,15 +78,18 @@ def semantic_search(
         db.refresh(log)
         response.headers["X-Query-Event-Token"] = log.event_token
         return formatted_results
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("Semantic search failed for store_id=%s", store.id)
+        raise HTTPException(status_code=500, detail="Semantic search failed")
 
 # Optional: GET endpoint for simple search queries
 @router.get("", response_model=List[SearchResult])
 def search_get(
-    q: str,
-    response: Response,
-    limit: Optional[int] = 5,
+    q: str = Query(..., min_length=1, max_length=200),
+    response: Response = None,
+    limit: int = Query(default=5, ge=1, le=20),
     db: Session = Depends(get_db),
     api_key_info: tuple = Depends(verify_api_key),
     search_engine: SemanticSearchEngine = Depends(get_search_engine)

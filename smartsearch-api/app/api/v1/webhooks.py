@@ -41,8 +41,16 @@ async def shopify_webhook(
     Verifies the HMAC signature, logs the event to the database, and queues it for background processing.
     """
     content_length = request.headers.get("Content-Length")
-    if content_length and int(content_length) > MAX_WEBHOOK_BYTES:
-        raise HTTPException(status_code=413, detail="Webhook payload too large")
+    if content_length is not None:
+        try:
+            parsed_length = int(content_length)
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Invalid Content-Length header",
+            ) from exc
+        if parsed_length > MAX_WEBHOOK_BYTES:
+            raise HTTPException(status_code=413, detail="Webhook payload too large")
     body = await request.body()
     if len(body) > MAX_WEBHOOK_BYTES:
         raise HTTPException(status_code=413, detail="Webhook payload too large")
@@ -66,6 +74,13 @@ async def shopify_webhook(
     except ValueError as exc:
         raise HTTPException(status_code=400, detail="Invalid Shopify shop domain") from exc
 
+    if not verify_shopify_hmac(body, settings.SHOPIFY_CLIENT_SECRET, hmac_header):
+        logger.warning(f"Invalid Webhook HMAC signature for shop {shop_domain}")
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Invalid HMAC signature"
+        )
+
     existing = db.query(WebhookEvent).filter(
         WebhookEvent.source == "shopify",
         WebhookEvent.external_id == webhook_id,
@@ -84,13 +99,6 @@ async def shopify_webhook(
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Store not registered"
-        )
-
-    if not verify_shopify_hmac(body, settings.SHOPIFY_CLIENT_SECRET, hmac_header):
-        logger.warning(f"Invalid Webhook HMAC signature for shop {shop_domain}")
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid HMAC signature"
         )
 
     # Parse JSON payload

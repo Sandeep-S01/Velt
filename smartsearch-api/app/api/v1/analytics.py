@@ -184,19 +184,28 @@ def get_store_analytics(
         func.count(SearchClickEvent.id).desc()
     ).limit(10).all()
 
-    top_clicked_products = []
-    for item in top_clicks_raw:
-        product_id, click_count = item[0], item[1]
-        prod = db.query(Product).filter(
-            Product.store_id == store_id,
-            Product.external_id == product_id,
-        ).first()
-        title = prod.title if prod else "Unknown Product"
-        top_clicked_products.append(ClickedProductStat(
-            product_id=product_id,
-            title=title,
-            click_count=click_count
-        ))
+    clicked_ids = [item[0] for item in top_clicks_raw]
+    products_by_id = (
+        {
+            product.external_id: product.title
+            for product in db.query(Product)
+            .filter(
+                Product.store_id == store_id,
+                Product.external_id.in_(clicked_ids),
+            )
+            .all()
+        }
+        if clicked_ids
+        else {}
+    )
+    top_clicked_products = [
+        ClickedProductStat(
+            product_id=item[0],
+            title=products_by_id.get(item[0], "Unknown Product"),
+            click_count=item[1],
+        )
+        for item in top_clicks_raw
+    ]
 
     zero_result_raw = db.query(
         SearchQueryLog.query,

@@ -2,7 +2,7 @@
 API routes for product management.
 """
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 from typing import List, Optional
 
@@ -66,8 +66,8 @@ def create_new_product(
 
 @router.get("/", response_model=List[ProductResponse])
 def read_products(
-    skip: int = 0,
-    limit: int = 100,
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=100, ge=1, le=500),
     store_id: Optional[str] = None,
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_active_user)
@@ -162,8 +162,8 @@ def delete_existing_product(
 @router.get("/store/{store_id}", response_model=List[ProductResponse])
 def read_products_by_store(
     store_id: str,
-    skip: int = 0,
-    limit: int = 100,
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=100, ge=1, le=500),
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_active_user)
 ):

@@ -264,13 +264,20 @@ def test_full_api_workflow(client):
     assert upload_response.json()["products_created"] == 2
     assert upload_response.json()["products_failed"] == 0
     
-    # 9. Query semantic search for "hot antioxidant beverage" using query param fallback API key
-    search_query_param_response = client.post(
+    # 9. Query param API key must be rejected; header auth works for "hot antioxidant beverage"
+    rejected_query_param = client.post(
         f"/api/v1/search?api_key={api_key_str}",
-        json={"query": "hot antioxidant beverage"}
+        json={"query": "hot antioxidant beverage"},
     )
-    assert search_query_param_response.status_code == 200
-    results_query = search_query_param_response.json()
+    assert rejected_query_param.status_code == 401
+
+    search_header_response = client.post(
+        "/api/v1/search",
+        headers={"api_key": api_key_str},
+        json={"query": "hot antioxidant beverage"},
+    )
+    assert search_header_response.status_code == 200
+    results_query = search_header_response.json()
     assert len(results_query) >= 1
     # Green tea should rank first
     assert results_query[0]["id"] == "p3"
