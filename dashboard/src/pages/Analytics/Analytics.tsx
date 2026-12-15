@@ -145,7 +145,7 @@ export const Analytics: React.FC = () => {
               <div className="w-8 h-8 bg-brand/5 text-brand rounded-lg flex items-center justify-center border border-brand/10">
                 <Search className="w-4 h-4" />
               </div>
-              <span className="text-[10px] text-green-600 font-extrabold bg-green-50 border border-green-150 px-1.5 py-0.5 rounded">
+              <span className="text-[10px] text-green-600 font-extrabold bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
                 Measured
               </span>
             </div>
@@ -161,7 +161,7 @@ export const Analytics: React.FC = () => {
               <div className="w-8 h-8 bg-green-50 text-green-600 rounded-lg flex items-center justify-center border border-green-100">
                 <MousePointerClick className="w-4 h-4" />
               </div>
-              <span className="text-[10px] text-green-600 font-extrabold bg-green-50 border border-green-150 px-1.5 py-0.5 rounded">
+              <span className="text-[10px] text-green-600 font-extrabold bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
                 Observed
               </span>
             </div>
@@ -195,7 +195,7 @@ export const Analytics: React.FC = () => {
               <div className="w-8 h-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center border border-blue-100">
                 <Zap className="w-4 h-4" />
               </div>
-              <span className="text-[10px] text-blue-600 font-extrabold bg-blue-50 border border-blue-150 px-1.5 py-0.5 rounded">
+              <span className="text-[10px] text-blue-600 font-extrabold bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">
                 Measured
               </span>
             </div>
@@ -253,7 +253,7 @@ export const Analytics: React.FC = () => {
           <div className="bg-gradient-to-br from-slate-900 via-slate-950 to-purple-950 border border-slate-800 rounded-2xl p-6 text-white shadow-xl flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-350 flex items-center gap-1.5">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-brand-light animate-pulse" />
                   <span>AI Insights & Tips</span>
                 </h2>
@@ -277,7 +277,7 @@ export const Analytics: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-slate-850/60 border border-slate-800/80 p-3 rounded-xl">
+            <div className="bg-slate-800/60 border border-slate-800/80 p-3 rounded-xl">
               <span className="text-[10px] text-slate-400 font-bold block mb-1">DATA POLICY</span>
               <p className="text-[10px] text-slate-300">
                 Recommendations are derived only from recorded zero-result searches. Rankings are not automatically modified.
@@ -293,7 +293,7 @@ export const Analytics: React.FC = () => {
           {/* Top Searches Panel */}
           <div className="bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-sm lg:col-span-2">
             <div className="p-6 border-b border-slate-100">
-              <h2 className="text-sm font-bold text-slate-850 flex items-center gap-2">
+              <h2 className="text-sm font-bold text-slate-800 flex items-center gap-2">
                 <Search className="w-4 h-4 text-brand" /> Top Queries
               </h2>
             </div>
@@ -352,7 +352,7 @@ export const Analytics: React.FC = () => {
                     {data.queries_without_results.slice(0, 3).map((item, idx) => (
                       <div key={idx} className="flex justify-between items-center bg-amber-50/60 border border-amber-100 p-2.5 rounded-xl text-xs text-amber-900 font-semibold animate-slide-up">
                         <span className="font-mono truncate max-w-[120px]">"{item.query}"</span>
-                        <span className="bg-amber-100 border border-amber-150 px-2 py-0.5 rounded text-[10px] text-amber-800 shrink-0">{item.count} hits</span>
+                        <span className="bg-amber-100 border border-amber-200 px-2 py-0.5 rounded text-[10px] text-amber-800 shrink-0">{item.count} hits</span>
                       </div>
                     ))}
                   </div>
@@ -360,7 +360,7 @@ export const Analytics: React.FC = () => {
               )}
             </div>
 
-            <div className="text-[10px] text-neutral-mediumgray bg-slate-50 border border-slate-150 p-3 rounded-xl text-center font-bold">
+            <div className="text-[10px] text-neutral-mediumgray bg-slate-50 border border-slate-200 p-3 rounded-xl text-center font-bold">
               Tip: Review the minimum relevance and stock rules in Widget Settings when valid products are being omitted.
             </div>
           </div>

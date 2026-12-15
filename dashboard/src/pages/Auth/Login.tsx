@@ -54,7 +54,7 @@ export const Login: React.FC = () => {
       {/* Dynamic gradient background */}
       <div className="absolute inset-0 hero-dynamic-gradient -z-10"></div>
 
-      <div className="w-full max-w-md bg-white/40 border border-white/60 backdrop-blur-2xl shadow-xl rounded-3xl p-8 relative z-10">
+      <div className="w-full max-w-md bg-white/95 border border-slate-200 backdrop-blur-xl shadow-xl rounded-2xl p-8 relative z-10">
         
         {/* Brand */}
         <div className="text-center mb-8">
@@ -77,38 +77,44 @@ export const Login: React.FC = () => {
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
+            <label htmlFor="login-email" className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
               Email Address
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-mediumgray">
-                <Mail className="w-4 h-4" />
+                <Mail className="w-4 h-4" aria-hidden="true" />
               </span>
               <input
+                id="login-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="block w-full pl-10 pr-4 py-3 bg-white/50 border border-white/60 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
+                className="block w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
                 placeholder="you@example.com"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
+            <label htmlFor="login-password" className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
               Password
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-mediumgray">
-                <KeyRound className="w-4 h-4" />
+                <KeyRound className="w-4 h-4" aria-hidden="true" />
               </span>
               <input
+                id="login-password"
+                name="password"
                 type="password"
+                autoComplete="current-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="block w-full pl-10 pr-4 py-3 bg-white/50 border border-white/60 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
+                className="block w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
                 placeholder="••••••••"
               />
             </div>

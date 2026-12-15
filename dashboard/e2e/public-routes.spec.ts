@@ -32,3 +32,27 @@ for (const route of publicRoutes) {
     expect(seriousViolations).toEqual([]);
   });
 }
+
+test('login and signup inputs have explicit accessible labels', async ({ page }) => {
+  await page.goto('/login', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByLabel('Email Address')).toBeVisible();
+  await expect(page.getByLabel('Password')).toBeVisible();
+
+  await page.goto('/signup', { waitUntil: 'domcontentloaded' });
+  await expect(page.getByLabel('Full Name')).toBeVisible();
+  await expect(page.getByLabel('Email Address')).toBeVisible();
+  await expect(page.getByLabel('Password (8+ characters)')).toBeVisible();
+  await expect(page.getByLabel('Beta Invite Code')).toBeVisible();
+});
+
+test('landing mobile navigation toggle is accessible without ligature icon text', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+
+  await expect(page.locator('.material-symbols-outlined')).toHaveCount(0);
+  const toggle = page.getByRole('button', { name: /navigation menu/i });
+  await expect(toggle).toBeVisible();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+});

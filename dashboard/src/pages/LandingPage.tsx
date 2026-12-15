@@ -16,9 +16,11 @@ import {
   Footprints,
   Layers,
   LayoutGrid,
+  Menu,
   Shirt,
   Sparkles,
   AlertTriangle,
+  X,
   XCircle
 } from 'lucide-react';
 
@@ -267,13 +269,14 @@ export const LandingPage: React.FC = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <button 
+          <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-neutral-charcoal focus:outline-none p-1"
+            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileMenuOpen}
+            className="lg:hidden inline-flex items-center justify-center rounded-lg p-1.5 text-neutral-charcoal hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
           >
-            <span className="material-symbols-outlined text-2xl">
-              {mobileMenuOpen ? 'close' : 'menu'}
-            </span>
+            {mobileMenuOpen ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
           </button>
         </div>
 
@@ -514,7 +517,7 @@ export const LandingPage: React.FC = () => {
                     </p>
                   </div>
                   <div className="flex flex-wrap justify-center lg:justify-start gap-1.5 pt-2">
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-green-50 border border-green-150 text-green-700">Client Widget Live</span>
+                    <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-green-50 border border-green-200 text-green-700">Client Widget Live</span>
                   </div>
                 </div>
 

@@ -70,7 +70,7 @@ export const Layout: React.FC<LayoutProps> = ({
         />
       )}
 
-      {/* Redesigned Sidebar: Stripe-like responsive visual layout */}
+      {/* Console Sidebar */}
       <aside className={`fixed inset-y-0 left-0 w-72 bg-white border-r border-neutral-lightgray flex flex-col justify-between shrink-0 z-40 transform transition-transform duration-200 ease-in-out lg:relative lg:translate-x-0 ${
         sidebarOpen ? 'translate-x-0' : '-translate-x-full'
       }`}>
@@ -83,7 +83,7 @@ export const Layout: React.FC<LayoutProps> = ({
               <span className="text-xl font-black tracking-tighter text-neutral-charcoal">Velt</span>
             </Link>
             <div className="flex items-center gap-1.5 shrink-0">
-              <span className="text-[10px] bg-brand/10 border border-brand/25 text-brand px-2 py-0.5 rounded-full font-bold uppercase">Console</span>
+              <span className="text-[10px] bg-brand/10 border border-brand/25 text-brand-dark px-2 py-0.5 rounded-full font-bold uppercase">Console</span>
               <button
                 type="button"
                 onClick={() => setSidebarOpen(false)}
@@ -290,7 +290,7 @@ export const Layout: React.FC<LayoutProps> = ({
               logout();
               navigate('/login');
             }}
-            className="flex items-center justify-center gap-1.5 w-full px-3 py-2 hover:bg-red-50 border border-transparent hover:border-red-100 rounded-xl text-xs font-bold text-red-500 transition-all mt-3 cursor-pointer"
+            className="flex items-center justify-center gap-1.5 w-full px-3 py-2 hover:bg-red-50 border border-transparent hover:border-red-100 rounded-xl text-xs font-bold text-red-700 transition-all mt-3 cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             Sign Out

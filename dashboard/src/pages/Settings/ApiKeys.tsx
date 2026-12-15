@@ -161,8 +161,12 @@ export const ApiKeys: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Link to={`/stores/${store.id}`} className="text-neutral-mediumgray hover:text-neutral-charcoal transition-all">
-                <ArrowLeft className="w-4 h-4" />
+              <Link
+                to={`/stores/${store.id}`}
+                aria-label="Back to store overview"
+                className="text-neutral-mediumgray hover:text-neutral-charcoal transition-all"
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               </Link>
               <span className="text-[10px] text-neutral-mediumgray uppercase font-bold tracking-wider">
                 Developer Credentials Scope
@@ -206,7 +210,7 @@ export const ApiKeys: React.FC = () => {
             </div>
           ) : apiKeys.length === 0 ? (
             <div className="p-16 text-center">
-              <Lock className="w-12 h-12 text-slate-350 mx-auto mb-4" />
+              <Lock className="w-12 h-12 text-slate-300 mx-auto mb-4" />
               <h4 className="text-xs font-bold text-slate-800">No generated API keys</h4>
               <p className="text-[11px] text-neutral-mediumgray mt-1 max-w-sm mx-auto leading-relaxed">
                 You haven't generated any private access keys for this storefront. Generate a key to begin integrating client search scripts.
@@ -235,8 +239,8 @@ export const ApiKeys: React.FC = () => {
                             <span className="text-slate-800 font-bold block">{keyObj.name}</span>
                             <span className={`inline-block text-[9px] px-1.5 py-0.5 font-bold uppercase rounded border ${
                               isEnvDev 
-                                ? 'bg-amber-50 text-amber-700 border-amber-150' 
-                                : 'bg-green-50 text-green-700 border-green-150'
+                                ? 'bg-amber-50 text-amber-700 border-amber-200' 
+                                : 'bg-green-50 text-green-700 border-green-200'
                             }`}>
                               {isEnvDev ? 'Development' : 'Production'}
                             </span>
@@ -249,7 +253,7 @@ export const ApiKeys: React.FC = () => {
                             </div>
                             <button
                               onClick={() => toggleShowKey(keyObj.id)}
-                              className="p-1 hover:bg-slate-150 rounded border border-slate-200 bg-white text-neutral-mediumgray hover:text-slate-800 transition-all cursor-pointer shrink-0"
+                              className="p-1 hover:bg-slate-100 rounded border border-slate-200 bg-white text-neutral-mediumgray hover:text-slate-800 transition-all cursor-pointer shrink-0"
                               title={isShown ? 'Hide Key' : 'Reveal Key'}
                             >
                               {isShown ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -257,7 +261,7 @@ export const ApiKeys: React.FC = () => {
                             <button
                               onClick={() => keyObj.key && triggerCopy(keyObj.key, `key-${keyObj.id}`)}
                               disabled={!keyObj.key}
-                              className="p-1 hover:bg-slate-150 rounded border border-slate-200 bg-white text-neutral-mediumgray hover:text-slate-800 transition-all cursor-pointer shrink-0"
+                              className="p-1 hover:bg-slate-100 rounded border border-slate-200 bg-white text-neutral-mediumgray hover:text-slate-800 transition-all cursor-pointer shrink-0"
                               title={keyObj.key ? 'Copy newly generated key' : 'Keys are shown only once'}
                             >
                               {copiedText === `key-${keyObj.id}` ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -299,7 +303,7 @@ export const ApiKeys: React.FC = () => {
             
             <ul className="space-y-3 text-xs text-neutral-mediumgray leading-relaxed list-disc pl-4 font-semibold">
               <li>
-                <strong>Client vs Server:</strong> Private keys (`vt_live_pk_...`) carry read and write permissions to index databases. Ensure they are masked inside server architectures.
+                <strong>Client vs Server:</strong> Private keys (`ss_live_...`) carry read and write permissions to index databases. Ensure they are masked inside server architectures.
               </li>
               <li>
                 <strong>Revocation Warning:</strong> Revoking a key deletes it from active routers immediately. Connected storefront widgets using deleted keys will fail queries.
@@ -314,7 +318,7 @@ export const ApiKeys: React.FC = () => {
           <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-slate-100 shadow-xl space-y-3 relative overflow-hidden">
             <div className="absolute right-0 top-0 w-24 h-24 bg-brand/5 rounded-full blur-xl"></div>
             
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-350 flex items-center gap-1.5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
               <Terminal className="w-4 h-4 text-brand-light" />
               <span>cURL Query Sandbox</span>
             </h3>
@@ -329,7 +333,7 @@ export const ApiKeys: React.FC = () => {
   -H "Content-Type: application/json" \\
   -H "X-API-Key: ${primaryApiKey}" \\
   -d '{"query": "summer apparel", "store_id": "${store.id}"}'`, 'curl')}
-                className="absolute right-2 top-2 p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-350 hover:text-white border border-slate-700/60 transition-all cursor-pointer"
+                className="absolute right-2 top-2 p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 hover:text-white border border-slate-700/60 transition-all cursor-pointer"
               >
                 {copiedText === 'curl' ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Copy className="w-3.5 h-3.5" />}
               </button>

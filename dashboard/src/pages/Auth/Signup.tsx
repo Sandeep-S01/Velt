@@ -69,7 +69,7 @@ export const Signup: React.FC = () => {
       {/* Dynamic gradient background */}
       <div className="absolute inset-0 hero-dynamic-gradient -z-10"></div>
 
-      <div className="w-full max-w-md bg-white/40 border border-white/60 backdrop-blur-2xl shadow-xl rounded-3xl p-8 relative z-10">
+      <div className="w-full max-w-md bg-white/95 border border-slate-200 backdrop-blur-xl shadow-xl rounded-2xl p-8 relative z-10">
         
         {/* Brand */}
         <div className="text-center mb-8">
@@ -92,77 +92,88 @@ export const Signup: React.FC = () => {
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
+            <label htmlFor="signup-full-name" className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
               Full Name
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-mediumgray">
-                <User className="w-4 h-4" />
+                <User className="w-4 h-4" aria-hidden="true" />
               </span>
               <input
+                id="signup-full-name"
+                name="fullName"
                 type="text"
+                autoComplete="name"
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="block w-full pl-10 pr-4 py-3 bg-white/50 border border-white/60 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
+                className="block w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
                 placeholder="Sarah Johnson"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
+            <label htmlFor="signup-email" className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
               Email Address
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-mediumgray">
-                <Mail className="w-4 h-4" />
+                <Mail className="w-4 h-4" aria-hidden="true" />
               </span>
               <input
+                id="signup-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="block w-full pl-10 pr-4 py-3 bg-white/50 border border-white/60 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
+                className="block w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
                 placeholder="sarah@example.com"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
+            <label htmlFor="signup-password" className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
               Password (8+ characters)
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-mediumgray">
-                <KeyRound className="w-4 h-4" />
+                <KeyRound className="w-4 h-4" aria-hidden="true" />
               </span>
               <input
+                id="signup-password"
+                name="password"
                 type="password"
+                autoComplete="new-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="block w-full pl-10 pr-4 py-3 bg-white/50 border border-white/60 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
+                className="block w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
                 placeholder="••••••••"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
+            <label htmlFor="signup-invite-code" className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
               Beta Invite Code
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-mediumgray">
-                <KeyRound className="w-4 h-4" />
+                <KeyRound className="w-4 h-4" aria-hidden="true" />
               </span>
               <input
+                id="signup-invite-code"
+                name="inviteCode"
                 type="text"
                 required
                 autoComplete="off"
                 value={inviteCode}
                 onChange={(e) => setInviteCode(e.target.value)}
-                className="block w-full pl-10 pr-4 py-3 bg-white/50 border border-white/60 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
+                className="block w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
                 placeholder="Enter your invitation code"
               />
             </div>
@@ -185,7 +196,7 @@ export const Signup: React.FC = () => {
           <button
             type="submit"
             disabled={loading || !acceptTerms}
-            className="w-full py-3.5 px-4 bg-brand text-white font-bold rounded-xl shadow-md hover:bg-brand-dark transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full py-3.5 px-4 bg-brand text-white font-bold rounded-xl shadow-md hover:bg-brand-dark transition-all flex items-center justify-center gap-2 cursor-pointer disabled:bg-slate-200 disabled:text-slate-600 disabled:shadow-none disabled:cursor-not-allowed"
           >
             {loading ? (
               <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>

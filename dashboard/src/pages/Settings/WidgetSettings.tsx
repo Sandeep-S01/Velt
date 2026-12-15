@@ -66,7 +66,7 @@ export const WidgetSettings: React.FC = () => {
         theme: stored.theme === 'dark' ? 'dark' : 'light',
         primary_color: /^#[0-9a-f]{6}$/i.test(stored.primary_color || '')
           ? stored.primary_color!
-          : '#4F46E5',
+          : '#863bff',
         position: stored.position === 'bottom-left' ? 'bottom-left' : 'bottom-right',
         border_radius: ['sm', 'md', 'lg'].includes(stored.border_radius || '')
           ? stored.border_radius!
@@ -162,8 +162,12 @@ export const WidgetSettings: React.FC = () => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <Link to={`/stores/${store?.id}`} className="text-neutral-mediumgray hover:text-neutral-charcoal transition-all">
-                <ArrowLeft className="w-4 h-4" />
+              <Link
+                to={`/stores/${store?.id}`}
+                aria-label="Back to store overview"
+                className="text-neutral-mediumgray hover:text-neutral-charcoal transition-all"
+              >
+                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               </Link>
               <span className="text-[10px] text-neutral-mediumgray uppercase font-bold tracking-wider">
                 Store Customizer Studio
@@ -198,7 +202,7 @@ export const WidgetSettings: React.FC = () => {
                     className={`min-h-11 px-3 py-2.5 rounded-xl border text-xs font-bold transition-all inline-flex items-center justify-center gap-2 ${
                       config.theme === 'light'
                         ? 'border-brand bg-brand/5 text-brand shadow-sm shadow-brand/5'
-                        : 'border-slate-200 hover:border-slate-350 bg-slate-50/50 text-neutral-darkgray'
+                        : 'border-slate-200 hover:border-slate-300 bg-slate-50/50 text-neutral-darkgray'
                     }`}
                   >
                     <Sun className="h-4 w-4" aria-hidden="true" />
@@ -210,7 +214,7 @@ export const WidgetSettings: React.FC = () => {
                     className={`min-h-11 px-3 py-2.5 rounded-xl border text-xs font-bold transition-all inline-flex items-center justify-center gap-2 ${
                       config.theme === 'dark'
                         ? 'border-brand bg-brand/5 text-brand shadow-sm shadow-brand/5'
-                        : 'border-slate-200 hover:border-slate-350 bg-slate-50/50 text-neutral-darkgray'
+                        : 'border-slate-200 hover:border-slate-300 bg-slate-50/50 text-neutral-darkgray'
                     }`}
                   >
                     <Moon className="h-4 w-4" aria-hidden="true" />
@@ -254,7 +258,7 @@ export const WidgetSettings: React.FC = () => {
               {/* Accent Color */}
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
-                  <label className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
+                  <label htmlFor="widget-accent-hex" className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
                     Accent Color
                   </label>
                   <span className="font-mono text-[10px] font-bold text-neutral-mediumgray">{config.primary_color}</span>
@@ -262,16 +266,18 @@ export const WidgetSettings: React.FC = () => {
                 <div className="flex gap-3">
                   <input
                     type="color"
+                    aria-label="Accent color picker"
                     value={config.primary_color}
                     onChange={(e) => setConfig({ ...config, primary_color: e.target.value })}
                     className="w-10 h-10 p-0 border border-slate-200 rounded-xl cursor-pointer shrink-0"
                   />
                   <input
+                    id="widget-accent-hex"
                     type="text"
                     value={config.primary_color}
                     onChange={(e) => setConfig({ ...config, primary_color: e.target.value })}
                     placeholder="#863BFF"
-                    className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-350 focus:border-brand rounded-xl text-xs text-neutral-charcoal focus:outline-none transition-all font-semibold"
+                    className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-brand rounded-xl text-xs text-neutral-charcoal focus:outline-none transition-all font-semibold"
                   />
                 </div>
               </div>
@@ -301,28 +307,30 @@ export const WidgetSettings: React.FC = () => {
 
               {/* Input Placeholder Text */}
               <div className="space-y-2">
-                <label className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
+                <label htmlFor="widget-placeholder-text" className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
                   Search Placeholder Text
                 </label>
                 <input
+                  id="widget-placeholder-text"
                   type="text"
                   value={config.placeholder_text}
                   onChange={(e) => setConfig({ ...config, placeholder_text: e.target.value })}
                   maxLength={100}
                   placeholder="Search store catalog..."
-                  className="block w-full px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-350 focus:border-brand rounded-xl text-xs text-neutral-charcoal focus:outline-none transition-all font-semibold"
+                  className="block w-full px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-brand rounded-xl text-xs text-neutral-charcoal focus:outline-none transition-all font-semibold"
                 />
               </div>
 
               {/* Floating Widget Position */}
               <div className="space-y-2">
-                <label className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
+                <label htmlFor="widget-position" className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
                   Floating Widget Position
                 </label>
                 <select
+                  id="widget-position"
                   value={config.position}
                   onChange={(e) => setConfig({ ...config, position: e.target.value })}
-                  className="block w-full px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-350 focus:border-brand rounded-xl text-xs text-neutral-charcoal focus:outline-none transition-all cursor-pointer font-semibold"
+                  className="block w-full px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-brand rounded-xl text-xs text-neutral-charcoal focus:outline-none transition-all cursor-pointer font-semibold"
                 >
                   <option value="bottom-right">Bottom Right of Screen</option>
                   <option value="bottom-left">Bottom Left of Screen</option>
@@ -404,14 +412,14 @@ export const WidgetSettings: React.FC = () => {
 
             {/* Response Alerts */}
             {success && (
-              <div className="p-3 bg-green-50 border border-green-150 text-green-700 text-xs rounded-xl flex items-center gap-2">
+              <div className="p-3 bg-green-50 border border-green-200 text-green-700 text-xs rounded-xl flex items-center gap-2">
                 <CheckCircle className="w-4 h-4 shrink-0 text-green-600" />
                 <span>Configuration synced with Velt servers!</span>
               </div>
             )}
 
             {error && (
-              <div className="p-3 bg-red-50 border border-red-150 text-red-700 text-xs rounded-xl flex items-center gap-2">
+              <div className="p-3 bg-red-50 border border-red-200 text-red-700 text-xs rounded-xl flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0 text-red-500" />
                 <span>{error}</span>
               </div>
@@ -475,12 +483,12 @@ export const WidgetSettings: React.FC = () => {
               
               {/* Outer Viewport Box */}
               <div 
-                className={`border bg-white shadow-xl transition-all flex flex-col justify-between overflow-hidden ${
+                className={`border shadow-xl transition-all flex flex-col justify-between overflow-hidden ${
                   previewDevice === 'mobile' 
                     ? 'w-full max-w-[320px] h-[450px] rounded-2xl'
                     : 'w-full max-w-lg h-[400px] rounded-xl'
                 } ${
-                  config.theme === 'dark' ? 'bg-slate-950 border-slate-850 text-slate-200' : 'bg-white border-slate-200 text-neutral-charcoal'
+                  config.theme === 'dark' ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-white border-slate-200 text-neutral-charcoal'
                 }`}
               >
                 
@@ -492,7 +500,7 @@ export const WidgetSettings: React.FC = () => {
                     <span className="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
                     <span>Merchant Storefront</span>
                   </div>
-                  <div className="flex items-center gap-3 text-neutral-mediumgray" aria-label="Storefront actions">
+                  <div className="flex items-center gap-3 text-neutral-mediumgray">
                     <Search className="h-4 w-4" aria-hidden="true" />
                     <ShoppingCart className="h-4 w-4" aria-hidden="true" />
                   </div>
@@ -511,25 +519,37 @@ export const WidgetSettings: React.FC = () => {
                     style={{ borderLeftWidth: '3px', borderLeftColor: config.primary_color }}
                   >
                     <Search className="h-4 w-4 shrink-0 text-neutral-mediumgray" aria-hidden="true" />
-                    <span className="text-xs text-neutral-mediumgray font-semibold italic">{config.placeholder_text}</span>
+                    <span className={`text-xs font-semibold italic ${
+                      config.theme === 'dark' ? 'text-slate-300' : 'text-slate-600'
+                    }`}>{config.placeholder_text}</span>
                   </div>
 
                   {/* Autocomplete Suggestion tags mockup */}
                   {config.enable_autocomplete && (
                     <div className={`border p-3 space-y-2 shadow-sm ${getRadiusClass()} ${
-                      config.theme === 'dark' ? 'bg-slate-900/60 border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-150 text-slate-600'
+                      config.theme === 'dark' ? 'bg-slate-900/60 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-600'
                     }`}>
-                      <div className="font-extrabold text-[9px] uppercase tracking-wider text-neutral-mediumgray">Matched Autocomplete Intent</div>
+                      <div className={`font-extrabold text-[9px] uppercase tracking-wider ${
+                        config.theme === 'dark' ? 'text-slate-400' : 'text-neutral-mediumgray'
+                      }`}>Matched Autocomplete Intent</div>
                       
                       <div className="flex flex-wrap gap-1.5 pt-0.5">
                         <span 
-                          className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-slate-200/80 shadow-sm"
+                          className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border shadow-sm ${
+                            config.theme === 'dark'
+                              ? 'bg-slate-800 border-slate-700 text-slate-100'
+                              : 'bg-white border-slate-200/80 text-slate-700'
+                          }`}
                           style={{ borderLeft: `2.5px solid ${config.primary_color}` }}
                         >
                           Category: Shoes
                         </span>
                         <span 
-                          className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-white border border-slate-200/80 shadow-sm"
+                          className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border shadow-sm ${
+                            config.theme === 'dark'
+                              ? 'bg-slate-800 border-slate-700 text-slate-100'
+                              : 'bg-white border-slate-200/80 text-slate-700'
+                          }`}
                           style={{ borderLeft: `2.5px solid ${config.primary_color}` }}
                         >
                           Intent: Travel
@@ -556,7 +576,10 @@ export const WidgetSettings: React.FC = () => {
                       
                       <div className="flex items-center justify-between">
                         {config.show_price && (
-                          <div className="font-extrabold text-xs" style={{ color: config.primary_color }}>
+                          <div
+                            className="font-extrabold text-xs"
+                            style={{ color: config.theme === 'dark' ? '#c4b5fd' : config.primary_color }}
+                          >
                             $129.99
                           </div>
                         )}
@@ -564,9 +587,9 @@ export const WidgetSettings: React.FC = () => {
                         <span 
                           className="inline-flex items-center text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wide"
                           style={{ 
-                            color: config.primary_color, 
-                            backgroundColor: `${config.primary_color}10`, 
-                            border: `1px solid ${config.primary_color}25` 
+                            color: config.theme === 'dark' ? '#c4b5fd' : config.primary_color, 
+                            backgroundColor: config.theme === 'dark' ? 'rgba(167, 139, 250, 0.16)' : `${config.primary_color}10`, 
+                            border: config.theme === 'dark' ? '1px solid rgba(167, 139, 250, 0.35)' : `1px solid ${config.primary_color}25` 
                           }}
                         >
                           98% match
