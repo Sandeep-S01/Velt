@@ -51,6 +51,9 @@ class Settings(BaseSettings):
     DATABASE_URL: str = os.getenv("DATABASE_URL", "postgresql://smartsearch:smartsearch_pass@localhost:5433/smartsearch")
     REDIS_URL: str = os.getenv("REDIS_URL", "redis://localhost:6379/0")
     CHROMA_DB_PATH: str = os.getenv("CHROMA_DB_PATH", "./chroma_db")
+    USE_WORKER_VECTOR_WRITES: bool = (
+        os.getenv("USE_WORKER_VECTOR_WRITES", "false").lower() == "true"
+    )
 
     # Shopify Integration Settings
     SHOPIFY_CLIENT_ID: str = os.getenv("SHOPIFY_CLIENT_ID", "mock_shopify_client_id")

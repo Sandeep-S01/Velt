@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../../contexts/useAuth';
 import { KeyRound, Mail, AlertCircle } from 'lucide-react';
@@ -27,34 +27,9 @@ export const Login: React.FC = () => {
     }
   };
 
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Mouse move effect for radial gradients
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const container = containerRef.current;
-      if (container) {
-        const rect = container.getBoundingClientRect();
-        const x = ((e.clientX - rect.left) / rect.width) * 100;
-        const y = ((e.clientY - rect.top) / rect.height) * 100;
-        container.style.setProperty('--mouse-x', `${x}%`);
-        container.style.setProperty('--mouse-y', `${y}%`);
-      }
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
   return (
-    <div 
-      ref={containerRef}
-      className="min-h-screen flex items-center justify-center bg-neutral-background p-6 relative overflow-hidden"
-    >
-      {/* Dynamic gradient background */}
-      <div className="absolute inset-0 hero-dynamic-gradient -z-10"></div>
-
-      <div className="w-full max-w-md bg-white/40 border border-white/60 backdrop-blur-2xl shadow-xl rounded-3xl p-8 relative z-10">
+    <div className="min-h-screen flex items-center justify-center bg-slate-50 p-6">
+      <div className="w-full max-w-md bg-white border border-slate-200 shadow-sm rounded-2xl p-8">
         
         {/* Brand */}
         <div className="text-center mb-8">
@@ -77,38 +52,44 @@ export const Login: React.FC = () => {
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
+            <label htmlFor="login-email" className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
               Email Address
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-mediumgray">
-                <Mail className="w-4 h-4" />
+                <Mail className="w-4 h-4" aria-hidden="true" />
               </span>
               <input
+                id="login-email"
+                name="email"
                 type="email"
+                autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="block w-full pl-10 pr-4 py-3 bg-white/50 border border-white/60 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
+                className="block w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
                 placeholder="you@example.com"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
+            <label htmlFor="login-password" className="block text-xs font-bold text-neutral-darkgray uppercase tracking-wider mb-2">
               Password
             </label>
             <div className="relative">
               <span className="absolute inset-y-0 left-0 pl-3.5 flex items-center text-neutral-mediumgray">
-                <KeyRound className="w-4 h-4" />
+                <KeyRound className="w-4 h-4" aria-hidden="true" />
               </span>
               <input
+                id="login-password"
+                name="password"
                 type="password"
+                autoComplete="current-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="block w-full pl-10 pr-4 py-3 bg-white/50 border border-white/60 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
+                className="block w-full pl-10 pr-4 py-3 bg-white border border-slate-300 rounded-xl text-neutral-charcoal placeholder-neutral-mediumgray text-sm focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/15 transition-all font-medium"
                 placeholder="••••••••"
               />
             </div>

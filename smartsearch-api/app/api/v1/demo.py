@@ -1,5 +1,6 @@
 """Public semantic-search playground backed by a small curated catalog."""
 
+import logging
 from threading import Lock
 from typing import Any
 
@@ -8,6 +9,8 @@ from pydantic import BaseModel, Field
 
 from app.core.query_parser import derive_search_filters
 from app.core.search_engine import SemanticSearchEngine
+
+logger = logging.getLogger(__name__)
 
 
 router = APIRouter(prefix="/demo", tags=["demo"])
@@ -133,6 +136,7 @@ def search_demo_catalog(
             filters=filters,
         )
     except Exception as exc:
+        logger.warning("Public demo search failed: %s", exc)
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
             detail="The semantic-search demo is temporarily unavailable",

@@ -166,7 +166,7 @@ export const StoreList: React.FC = () => {
         );
       case 'indexing':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand/10 text-brand border border-brand/20 animate-pulse">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand/10 text-brand-dark border border-brand/20">
             <RefreshCw className="w-3 h-3 animate-spin" /> Indexing
           </span>
         );

@@ -24,6 +24,9 @@
   
   --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
+
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-slide-up: slide-up 0.2s ease-out both;
 }
 
 @utility glassmorphism {
@@ -54,6 +57,22 @@
 
 .animate-pulse-soft {
   animation: pulse-soft 1.5s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Surface-aware scrollbars for console panels and code samples. */
@@ -114,25 +133,8 @@
   background: #0f172a;
 }
 
-/* Dynamic Radial Gradients matching Velt logo theme */
-.hero-dynamic-gradient {
-  background: radial-gradient(
-    circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
-    rgba(71, 191, 255, 0.28) 0%, 
-    rgba(134, 59, 255, 0.18) 35%, 
-    rgba(237, 230, 255, 0.3) 70%, 
-    transparent 100%
-  ), linear-gradient(180deg, rgba(255,255,255,0) 0%, #f8fafc 100%);
-  transition: background 0.1s ease;
-}
-
-.cta-dynamic-gradient {
-  background: radial-gradient(
-    circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
-    #863bff 0%, 
-    #5b21b6 45%, 
-    #47bfff 100%
-  );
-  transition: background 0.1s ease;
+/* Calm structural hero surface */
+.hero-surface {
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
 }
 

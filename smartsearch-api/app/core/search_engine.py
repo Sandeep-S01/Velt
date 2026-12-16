@@ -1,10 +1,13 @@
 from typing import List, Dict, Any, Optional
+import logging
 import os
 import requests
 import time
 import hashlib
 import math
 import re
+
+logger = logging.getLogger(__name__)
 
 
 class _InMemoryCollection:
@@ -129,48 +132,86 @@ class SemanticSearchEngine:
         self.collection = self.client.get_or_create_collection(name=self.collection_name)
 
     def _get_huggingface_embeddings(self, texts: List[str]) -> List[List[float]]:
-        model_id = "sentence-transformers/all-MiniLM-L6-v2"
-        api_url = f"https://api-inference.huggingface.co/models/{model_id}"
-        
+        model_id = (
+            self.model_name
+            if "/" in self.model_name
+            else f"sentence-transformers/{self.model_name}"
+        )
+        api_url = (
+            os.getenv("HF_INFERENCE_API_URL")
+            or f"https://router.huggingface.co/hf-inference/models/{model_id}/pipeline/feature-extraction"
+        ).strip()
+
         headers = {}
         if self.hf_token:
             headers["Authorization"] = f"Bearer {self.hf_token}"
-            
+
         payload = {"inputs": texts}
-        
-        max_retries = 5
+        permanent_client_errors = {400, 401, 403, 404, 410, 422}
+        max_retries = 3
+
         for attempt in range(max_retries):
             try:
-                response = requests.post(api_url, headers=headers, json=payload, timeout=30)
+                response = requests.post(api_url, headers=headers, json=payload, timeout=10)
                 if response.status_code == 200:
                     result = response.json()
-                    # Ensure it's a list of lists (embeddings)
                     if isinstance(result, list):
                         if len(result) > 0 and not isinstance(result[0], list):
-                            # Single list returned (if HF API returned 1D list instead of 2D for a single element)
                             return [result]
                         return result
                     raise ValueError(f"Unexpected response format from Hugging Face API: {result}")
-                
-                elif response.status_code == 503:
-                    # Model is loading, retry after waiting
-                    err_data = response.json()
-                    wait_time = err_data.get("estimated_time", 10.0)
-                    # Cap the wait time at 20 seconds per retry to avoid blocking indefinitely
-                    wait_time = min(float(wait_time), 20.0)
-                    print(f"Hugging Face model is loading. Waiting {wait_time}s (attempt {attempt + 1}/{max_retries})...")
+
+                if response.status_code in permanent_client_errors:
+                    response.raise_for_status()
+
+                is_last_attempt = attempt == max_retries - 1
+                if response.status_code == 503 and not is_last_attempt:
+                    try:
+                        err_data = response.json()
+                    except ValueError:
+                        err_data = {}
+                    raw_wait = err_data.get("estimated_time", 1.0) if isinstance(err_data, dict) else 1.0
+                    try:
+                        wait_time = max(0.25, min(float(raw_wait), 2.0))
+                    except (TypeError, ValueError):
+                        wait_time = 1.0
+                    logger.warning(
+                        "Hugging Face model loading; retrying in %.2fs (attempt %d/%d)",
+                        wait_time,
+                        attempt + 1,
+                        max_retries,
+                    )
                     time.sleep(wait_time)
                     continue
-                
-                else:
-                    response.raise_for_status()
-            except Exception as e:
+
+                response.raise_for_status()
+            except requests.HTTPError as exc:
+                status_code = exc.response.status_code if exc.response is not None else None
+                if status_code in permanent_client_errors or attempt == max_retries - 1:
+                    raise
+                wait_time = float(attempt + 1)
+                logger.warning(
+                    "Hugging Face API HTTP error (attempt %d/%d): %s; retrying in %.1fs",
+                    attempt + 1,
+                    max_retries,
+                    exc,
+                    wait_time,
+                )
+                time.sleep(wait_time)
+            except requests.RequestException as exc:
                 if attempt == max_retries - 1:
-                    raise e
-                print(f"Error calling Hugging Face API (attempt {attempt + 1}/{max_retries}): {e}. Retrying in 5 seconds...")
-                time.sleep(5)
-                
-        raise RuntimeError("Failed to generate embeddings from Hugging Face Inference API after multiple retries.")
+                    raise
+                wait_time = float(attempt + 1)
+                logger.warning(
+                    "Hugging Face API request error (attempt %d/%d): %s; retrying in %.1fs",
+                    attempt + 1,
+                    max_retries,
+                    exc,
+                    wait_time,
+                )
+                time.sleep(wait_time)
+
+        raise RuntimeError("Failed to generate embeddings from Hugging Face Inference API after retries.")
 
     def get_embeddings(self, texts: List[str]) -> List[List[float]]:
         if self.use_test_embeddings:
@@ -317,69 +358,76 @@ class SemanticSearchEngine:
         }
         return self.client.get_or_create_collection(name=collection_name, metadata=metadata)
 
-    def index_store_products(self, store_id: str, products: List[Dict[str, Any]]) -> None:
+    def index_store_products(
+        self,
+        store_id: str,
+        products: List[Dict[str, Any]],
+        batch_size: int = 100,
+    ) -> None:
         """
-        Index a list of products into a store-specific ChromaDB collection.
+        Index a list of products into a store-specific ChromaDB collection in bounded batches.
         Each product should be a dictionary with id, title, description, and other optional metadata.
         """
         if not products:
             return
+        if batch_size <= 0:
+            raise ValueError("batch_size must be positive")
 
         collection = self._get_store_collection(store_id)
 
-        ids = []
-        documents = []
-        metadatas = []
+        for start in range(0, len(products), batch_size):
+            batch = products[start : start + batch_size]
+            ids = []
+            documents = []
+            metadatas = []
 
-        for prod in products:
-            prod_id = str(prod.get("id"))
-            ids.append(prod_id)
+            for prod in batch:
+                prod_id = str(prod.get("id"))
+                ids.append(prod_id)
 
-            # Keep the embedding input stable so index versions can be compared.
-            title = prod.get("title", "")
-            desc = prod.get("description", "")
-            category = prod.get("category", "") or ""
-            brand = prod.get("brand", "") or ""
-            doc_text = ". ".join(part for part in (title, brand, category, desc) if part)
-            documents.append(doc_text)
+                # Keep the embedding input stable so index versions can be compared.
+                title = prod.get("title", "")
+                desc = prod.get("description", "")
+                category = prod.get("category", "") or ""
+                brand = prod.get("brand", "") or ""
+                doc_text = ". ".join(part for part in (title, brand, category, desc) if part)
+                documents.append(doc_text)
 
-            inventory_count = prod.get("inventory_count")
-            availability = prod.get("availability")
-            if not availability:
-                availability = (
-                    "in_stock"
-                    if inventory_count is None or int(inventory_count) > 0
-                    else "out_of_stock"
-                )
+                inventory_count = prod.get("inventory_count")
+                availability = prod.get("availability")
+                if not availability:
+                    availability = (
+                        "in_stock"
+                        if inventory_count is None or int(inventory_count) > 0
+                        else "out_of_stock"
+                    )
 
-            # Prepare metadata according to 05_Backend_Schema.md
-            price_value = prod.get("price")
-            metadata = {
-                "product_id": prod_id,
-                "external_id": str(prod.get("external_id", "")) or prod_id,
-                "store_id": store_id,
-                "title": title,
-                "price": float(price_value) if price_value is not None else 0.0,
-                "category": category,
-                "brand": brand,
-                "image_url": prod.get("image_url", "") or "",
-                "product_url": prod.get("product_url", "") or "",
-                "is_active": bool(prod.get("is_active", True)),
-                "is_searchable": bool(prod.get("is_searchable", True)),
-                "availability": availability,
-            }
-            metadatas.append(metadata)
+                # Prepare metadata according to 05_Backend_Schema.md
+                price_value = prod.get("price")
+                metadata = {
+                    "product_id": prod_id,
+                    "external_id": str(prod.get("external_id", "")) or prod_id,
+                    "store_id": store_id,
+                    "title": title,
+                    "price": float(price_value) if price_value is not None else 0.0,
+                    "category": category,
+                    "brand": brand,
+                    "image_url": prod.get("image_url", "") or "",
+                    "product_url": prod.get("product_url", "") or "",
+                    "is_active": bool(prod.get("is_active", True)),
+                    "is_searchable": bool(prod.get("is_searchable", True)),
+                    "availability": availability,
+                }
+                metadatas.append(metadata)
 
-        # Generate embeddings in batch
-        embeddings = self.get_embeddings(documents)
-
-        # Upsert into ChromaDB to overwrite if the ID already exists
-        collection.upsert(
-            embeddings=embeddings,
-            documents=documents,
-            metadatas=metadatas,
-            ids=ids
-        )
+            # Generate embeddings in bounded batches and upsert into ChromaDB
+            embeddings = self.get_embeddings(documents)
+            collection.upsert(
+                embeddings=embeddings,
+                documents=documents,
+                metadatas=metadatas,
+                ids=ids,
+            )
 
     def delete_store_products(self, store_id: str, ids: List[str]) -> None:
         """Delete products by ID from the store-specific collection."""

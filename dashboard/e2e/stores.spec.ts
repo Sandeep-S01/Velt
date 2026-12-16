@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
@@ -94,4 +95,15 @@ test('widget builder uses vector icons and remains responsive', async ({ page })
     documentWidth: document.documentElement.scrollWidth,
   }));
   expect(overflow.documentWidth).toBeLessThanOrEqual(overflow.viewportWidth + 1);
+
+  await page.getByRole('button', { name: 'Dark UI' }).click();
+  const chipBg = await page.getByText('Category: Shoes').evaluate((el) => getComputedStyle(el).backgroundColor);
+  expect(chipBg).not.toBe('rgb(255, 255, 255)');
+
+  const darkScan = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(
+    darkScan.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical'),
+  ).toEqual([]);
 });

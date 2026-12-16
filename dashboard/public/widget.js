@@ -1,9 +1,12 @@
 (function () {
+  const currentScriptEl = document.currentScript;
+
   class SmartSearchWidget {
-    constructor(storeId, apiBase, widgetToken) {
-      this.storeId = storeId;
-      this.apiBase = apiBase;
-      this.widgetToken = widgetToken;
+    constructor(storeId, apiBase, widgetToken, options = {}) {
+      this.storeId = String(storeId ?? '');
+      this.apiBase = String(apiBase ?? '').replace(/\/+$/, '');
+      this.widgetToken = String(widgetToken ?? '');
+      this.nonce = options.nonce || (currentScriptEl && currentScriptEl.nonce) || '';
       this.config = {
         theme: 'light',
         primary_color: '#4F46E5',
@@ -36,7 +39,7 @@
     }
 
     async loadConfig() {
-      const resp = await fetch(`${this.apiBase}/widget/config/${this.storeId}`, {
+      const resp = await fetch(`${this.apiBase}/widget/config/${encodeURIComponent(this.storeId)}`, {
         headers: { 'X-Widget-Token': this.widgetToken }
       });
       if (resp.ok) {
@@ -55,14 +58,20 @@
     }
 
     escapeHtml(value) {
-      const node = document.createElement('div');
-      node.textContent = String(value ?? '');
-      return node.innerHTML;
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     safeUrl(value) {
+      if (typeof value !== 'string' || !value.trim()) {
+        return '#';
+      }
       try {
-        const url = new URL(value, window.location.href);
+        const url = new URL(value.trim(), window.location.href);
         return ['http:', 'https:'].includes(url.protocol) ? url.href : '#';
       } catch {
         return '#';
@@ -150,7 +159,7 @@
           display: flex;
           align-items: center;
           padding: 16px;
-          border-b: 1px solid ${this.config.theme === 'dark' ? '#374151' : '#F3F4F6'};
+          border-bottom: 1px solid ${this.config.theme === 'dark' ? '#374151' : '#F3F4F6'};
           gap: 12px;
         }
         .ss-search-icon {
@@ -274,7 +283,7 @@
           width: 80px;
           height: 80px;
           border-radius: 8px;
-          object-cover: cover;
+          object-fit: cover;
           border: 1px solid ${this.config.theme === 'dark' ? '#374151' : '#E5E7EB'};
           background: ${this.config.theme === 'dark' ? '#374151' : '#F3F4F6'};
         }
@@ -348,7 +357,7 @@
         .ss-spinner {
           width: 28px;
           height: 28px;
-          border: 3px border-white/20;
+          border: 3px solid ${this.config.theme === 'dark' ? 'rgba(255, 255, 255, 0.2)' : 'rgba(15, 23, 42, 0.12)'};
           border-radius: 50%;
           border-top: 3px solid ${this.config.primary_color};
           animation: ss-spin 0.8s linear infinite;
@@ -359,10 +368,17 @@
         }
       `;
 
-      const styleSheet = document.createElement('style');
+      const existingStyle = document.getElementById('ss-widget-styles');
+      const styleSheet = existingStyle || document.createElement('style');
+      styleSheet.id = 'ss-widget-styles';
       styleSheet.type = 'text/css';
-      styleSheet.innerText = css;
-      document.head.appendChild(styleSheet);
+      if (this.nonce) {
+        styleSheet.setAttribute('nonce', this.nonce);
+      }
+      styleSheet.textContent = css;
+      if (!existingStyle) {
+        document.head.appendChild(styleSheet);
+      }
     }
 
     renderElements() {
@@ -529,7 +545,7 @@
         this.autocompleteController = controller;
         try {
           const resp = await fetch(
-            `${this.apiBase}/widget/autocomplete?store_id=${this.storeId}&query=${encodeURIComponent(query)}`,
+            `${this.apiBase}/widget/autocomplete?store_id=${encodeURIComponent(this.storeId)}&query=${encodeURIComponent(query)}`,
             { headers: { 'X-Widget-Token': this.widgetToken }, signal: controller.signal }
           );
           if (resp.ok) {
@@ -638,8 +654,10 @@
 
       this.resultsEl.innerHTML = products
         .map((p) => {
-          const scorePercent = Math.round(Math.max(0, Math.min(1, p.score)) * 100);
-          const showPrice = this.config.show_price && p.price !== null;
+          const rawScore = typeof p.score === 'number' && Number.isFinite(p.score) ? p.score : 0;
+          const scorePercent = Math.round(Math.max(0, Math.min(1, rawScore)) * 100);
+          const numericPrice = typeof p.price === 'number' && Number.isFinite(p.price) ? p.price : null;
+          const showPrice = Boolean(this.config.show_price && numericPrice !== null);
           const productUrl = this.safeUrl(p.product_url);
           const imageUrl = this.safeUrl(p.image_url);
           const productId = this.escapeHtml(p.id);
@@ -654,7 +672,7 @@
               }
               <div class="ss-card-details">
                 <h4 class="ss-card-title">${title}</h4>
-                ${showPrice ? `<span class="ss-card-price">$${p.price.toFixed(2)}</span>` : ''}
+                ${showPrice ? `<span class="ss-card-price">$${numericPrice.toFixed(2)}</span>` : ''}
                 ${p.description ? `<p class="ss-card-desc">${description}</p>` : ''}
                 <span class="ss-card-match">${scorePercent}% Match</span>
               </div>
@@ -696,4 +714,37 @@
 
   // Expose to window
   window.SmartSearchWidget = SmartSearchWidget;
+
+  function autoInitFromScript() {
+    if (window.ssWidgetInstance) return;
+    const candidate =
+      (currentScriptEl && currentScriptEl.dataset && currentScriptEl.dataset.storeId && currentScriptEl) ||
+      document.querySelector('script[data-store-id][data-widget-token]');
+    if (!candidate) return;
+
+    const storeId = candidate.getAttribute('data-store-id');
+    const widgetToken = candidate.getAttribute('data-widget-token');
+    if (!storeId || !widgetToken) return;
+
+    let apiBase = candidate.getAttribute('data-api-url');
+    if (!apiBase) {
+      try {
+        const scriptOrigin = candidate.src
+          ? new URL(candidate.src, window.location.href).origin
+          : window.location.origin;
+        apiBase = `${scriptOrigin}/api/v1`;
+      } catch {
+        apiBase = '/api/v1';
+      }
+    }
+
+    const nonce = candidate.nonce || candidate.getAttribute('nonce') || '';
+    window.ssWidgetInstance = new SmartSearchWidget(storeId, apiBase, widgetToken, { nonce });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', autoInitFromScript);
+  } else {
+    autoInitFromScript();
+  }
 })();

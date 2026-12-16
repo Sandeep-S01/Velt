@@ -480,7 +480,7 @@ const searchCatalog = async (userQuery) => {
                 <p className="text-[11px] text-neutral-mediumgray leading-relaxed">
                   Platform integration database linked. Ready for initial upload ingestion.
                 </p>
-                <span className="inline-flex items-center text-[10px] font-bold text-green-600 bg-green-50 border border-green-150 px-1.5 py-0.5 rounded">
+                <span className="inline-flex items-center text-[10px] font-bold text-green-600 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
                   Connected
                 </span>
               </div>
@@ -499,15 +499,15 @@ const searchCatalog = async (userQuery) => {
                   Ingest files to generate semantic vectors & build fast search embeddings.
                 </p>
                 {isSyncInProgress ? (
-                  <span className="inline-flex items-center text-[10px] font-bold text-purple-600 bg-purple-50 border border-purple-150 px-1.5 py-0.5 rounded animate-pulse">
+                  <span className="inline-flex items-center text-[10px] font-bold text-purple-600 bg-purple-50 border border-purple-200 px-1.5 py-0.5 rounded animate-pulse">
                     Vectorizing...
                   </span>
                 ) : store.indexed_product_count && store.indexed_product_count > 0 ? (
-                  <span className="inline-flex items-center text-[10px] font-bold text-green-600 bg-green-50 border border-green-150 px-1.5 py-0.5 rounded">
+                  <span className="inline-flex items-center text-[10px] font-bold text-green-600 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
                     Indexed
                   </span>
                 ) : (
-                  <span className="inline-flex items-center text-[10px] font-bold text-amber-600 bg-amber-50 border border-amber-150 px-1.5 py-0.5 rounded">
+                  <span className="inline-flex items-center text-[10px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
                     Awaiting Ingestion
                   </span>
                 )}
@@ -527,7 +527,7 @@ const searchCatalog = async (userQuery) => {
                   Add script bundle or widget builder components to launch search autocomplete on site.
                 </p>
                 {isCatalogReady ? (
-                  <span className="inline-flex items-center text-[10px] font-bold text-green-600 bg-green-50 border border-green-150 px-1.5 py-0.5 rounded">
+                  <span className="inline-flex items-center text-[10px] font-bold text-green-600 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
                     Widget Ready
                   </span>
                 ) : (
@@ -622,14 +622,14 @@ const searchCatalog = async (userQuery) => {
               </div>
 
               {uploadError && (
-                <div className="p-3 bg-red-50 border border-red-150 rounded-xl text-[11px] text-red-700 flex gap-2">
+                <div className="p-3 bg-red-50 border border-red-200 rounded-xl text-[11px] text-red-700 flex gap-2">
                   <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-red-500" />
                   <span>{uploadError}</span>
                 </div>
               )}
 
               {uploadSuccess && (
-                <div className="p-3 bg-green-50 border border-green-150 rounded-xl text-[11px] text-green-700 flex gap-2">
+                <div className="p-3 bg-green-50 border border-green-200 rounded-xl text-[11px] text-green-700 flex gap-2">
                   <ShieldCheck className="w-4 h-4 shrink-0 mt-0.5 text-green-600" />
                   <span>Ingested spreadsheet lines. Embedding vector compilation launched in background!</span>
                 </div>
@@ -681,7 +681,7 @@ const searchCatalog = async (userQuery) => {
                       placeholder="Search title, SKU, brand..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 hover:border-slate-350 focus:border-brand rounded-xl text-xs text-slate-800 focus:outline-none transition-all w-48 md:w-56"
+                      className="pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-brand rounded-xl text-xs text-slate-800 focus:outline-none transition-all w-48 md:w-56"
                     />
                   </div>
 
@@ -744,7 +744,7 @@ const searchCatalog = async (userQuery) => {
                           <td className="px-6 py-4 font-semibold text-neutral-mediumgray capitalize">{prod.category || '--'}</td>
                           <td className="px-6 py-4 text-neutral-mediumgray">{prod.brand || '--'}</td>
                           <td className="px-6 py-4">
-                            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-50 text-green-700 border border-green-150">
+                            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-50 text-green-700 border border-green-200">
                               <span className="w-1.5 h-1.5 bg-green-500 rounded-full"></span> Indexed
                             </span>
                           </td>
@@ -776,13 +776,13 @@ const searchCatalog = async (userQuery) => {
               
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="text-sm font-bold flex items-center gap-1.5 text-slate-150">
+                  <h3 className="text-sm font-bold flex items-center gap-1.5 text-slate-100">
                     <Code className="w-4 h-4 text-brand-light" />
                     <span>Widget Embed Setup</span>
                   </h3>
                   
                   {/* Environment Switcher */}
-                  <div className="bg-slate-850 p-0.5 rounded-lg border border-slate-750 flex">
+                  <div className="bg-slate-800 p-0.5 rounded-lg border border-slate-700 flex">
                     <button
                       onClick={() => setEnvMode('production')}
                       className={`px-2 py-0.5 text-[9px] font-extrabold rounded-md uppercase tracking-wider transition-all ${
@@ -935,21 +935,21 @@ const searchCatalog = async (userQuery) => {
               ) : (
                 <div className="space-y-3">
                   {apiKeys.slice(0, 2).map((keyObj) => (
-                    <div key={keyObj.id} className="p-3 border border-slate-150 rounded-xl space-y-2 relative bg-slate-50/40 hover:border-brand/40 transition-all">
+                    <div key={keyObj.id} className="p-3 border border-slate-200 rounded-xl space-y-2 relative bg-slate-50/40 hover:border-brand/40 transition-all">
                       <div className="flex items-center justify-between pr-8">
                         <span className="text-[11px] font-bold text-slate-800 truncate">{keyObj.name}</span>
-                        <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 bg-green-50 text-green-700 rounded border border-green-150 shrink-0">
+                        <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 bg-green-50 text-green-700 rounded border border-green-200 shrink-0">
                           Active
                         </span>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <div className="font-mono text-[10px] bg-white border border-slate-150 px-2 py-1 rounded text-slate-700 select-all overflow-x-auto flex-1">
+                        <div className="font-mono text-[10px] bg-white border border-slate-200 px-2 py-1 rounded text-slate-700 select-all overflow-x-auto flex-1">
                           {showApiKey && keyObj.key ? keyObj.key : `${keyObj.key_prefix}************************`}
                         </div>
                         <button
                           onClick={() => setShowApiKey(!showApiKey)}
-                          className="p-1.5 hover:bg-slate-150 rounded-lg text-neutral-mediumgray hover:text-slate-800 border border-slate-200 bg-white transition-all cursor-pointer shrink-0"
+                          className="p-1.5 hover:bg-slate-100 rounded-lg text-neutral-mediumgray hover:text-slate-800 border border-slate-200 bg-white transition-all cursor-pointer shrink-0"
                           title={showApiKey ? 'Hide credentials' : 'Show credentials'}
                         >
                           {showApiKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -957,7 +957,7 @@ const searchCatalog = async (userQuery) => {
                         <button
                           onClick={() => keyObj.key && triggerCopy(keyObj.key, `key-${keyObj.id}`)}
                           disabled={!keyObj.key}
-                          className="p-1.5 hover:bg-slate-150 rounded-lg text-neutral-mediumgray hover:text-slate-800 border border-slate-200 bg-white transition-all cursor-pointer shrink-0"
+                          className="p-1.5 hover:bg-slate-100 rounded-lg text-neutral-mediumgray hover:text-slate-800 border border-slate-200 bg-white transition-all cursor-pointer shrink-0"
                           title="Copy API key"
                         >
                           {copiedText === `key-${keyObj.id}` ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -967,7 +967,7 @@ const searchCatalog = async (userQuery) => {
                   ))}
 
                   {apiKeys.length > 2 && (
-                    <Link to={`/stores/${store.id}/keys`} className="block text-center text-[10px] font-bold text-neutral-mediumgray hover:text-slate-800 bg-slate-50 border border-slate-250/60 rounded-lg py-1.5 hover:bg-slate-100 transition-all">
+                    <Link to={`/stores/${store.id}/keys`} className="block text-center text-[10px] font-bold text-neutral-mediumgray hover:text-slate-800 bg-slate-50 border border-slate-200/60 rounded-lg py-1.5 hover:bg-slate-100 transition-all">
                       View all {apiKeys.length} generated credentials
                     </Link>
                   )}

@@ -206,6 +206,7 @@ def sync_due_shopify_stores_task() -> int:
     finally:
         db.close()
 
+
 @celery_app.task(name="app.tasks.sync.process_webhook_event_task")
 def process_webhook_event_task(event_id: str) -> None:
     """
@@ -320,6 +321,7 @@ def process_webhook_event_task(event_id: str) -> None:
     finally:
         db.close()
 
+
 @celery_app.task(name="app.tasks.sync.process_uploaded_file_task")
 def process_uploaded_file_task(store_id: str, file_key: str, file_type: str) -> None:
     """
@@ -433,3 +435,25 @@ def process_uploaded_file_task(store_id: str, file_key: str, file_type: str) -> 
             db.commit()
     finally:
         db.close()
+
+
+@celery_app.task(name="app.tasks.sync.index_store_products_task")
+def index_store_products_task(store_id: str, products: list[dict]) -> None:
+    """Single-writer worker task to embed and upsert store products into ChromaDB."""
+    if not products:
+        return
+    get_search_engine().index_store_products(store_id=store_id, products=products)
+
+
+@celery_app.task(name="app.tasks.sync.delete_store_products_task")
+def delete_store_products_task(store_id: str, ids: list[str]) -> None:
+    """Single-writer worker task to remove deleted/inactive products from ChromaDB."""
+    if not ids:
+        return
+    get_search_engine().delete_store_products(store_id=store_id, ids=ids)
+
+
+@celery_app.task(name="app.tasks.sync.delete_store_index_task")
+def delete_store_index_task(store_id: str) -> None:
+    """Single-writer worker task to drop a deleted store's ChromaDB collection."""
+    get_search_engine().delete_store_index(store_id=store_id)

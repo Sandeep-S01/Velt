@@ -2,14 +2,13 @@
 API routes for store management.
 """
 
-from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, Request, UploadFile, status
 from sqlalchemy.orm import Session
 from typing import List
-import csv
-import io
 
 from app.core.database import get_db
 from app.core.search_engine import SemanticSearchEngine
+from app.utils.csv_parser import parse_products_csv
 from app.utils.security import (
     api_key_prefix,
     get_current_active_user,
@@ -18,7 +17,7 @@ from app.utils.security import (
     require_api_key_scope,
     verify_api_key,
 )
-from app.models.database import APIKey
+from app.models.database import APIKey, Product
 from app.models.schemas import (
     APIKeyCreate,
     APIKeyCreateResponse,
@@ -29,6 +28,10 @@ from app.models.schemas import (
 )
 from app.services.store_service import (
     get_stores, create_store, update_store, delete_store
+)
+from app.services.vector_sync import (
+    enqueue_delete_store_index,
+    enqueue_index_products,
 )
 
 router = APIRouter(prefix="/stores", tags=["stores"])
@@ -49,8 +52,8 @@ def create_new_store(
 
 @router.get("/", response_model=List[StoreResponse])
 def read_stores(
-    skip: int = 0,
-    limit: int = 100,
+    skip: int = Query(default=0, ge=0),
+    limit: int = Query(default=100, ge=1, le=500),
     db: Session = Depends(get_db),
     current_user: dict = Depends(get_current_active_user)
 ):
@@ -90,7 +93,7 @@ def delete_existing_store(
 ):
     """Delete a store."""
     get_owned_store(db, store_id, current_user.id)
-    search_engine.delete_store_index(store_id)
+    enqueue_delete_store_index(store_id, search_engine=search_engine)
     success = delete_store(db, store_id=store_id)
     if not success:
         raise HTTPException(status_code=404, detail="Store not found")
@@ -122,8 +125,8 @@ def sync_store_catalog(
     sync_shopify_products_task.delay(store.id)
     return {"status": "queued", "message": "Catalog sync queued"}
 
-from app.services.product_service import get_product, create_product, update_product
-from app.models.schemas import ProductCreate, ProductUpdate
+MAX_DIRECT_CSV_BYTES = 10 * 1024 * 1024
+
 
 @router.post("/{store_id}/products/upload")
 async def upload_products_csv(
@@ -148,73 +151,100 @@ async def upload_products_csv(
         )
 
     # Validate file type
-    if not file.filename.endswith('.csv'):
+    filename = (file.filename or "").lower()
+    if not filename.endswith(".csv"):
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Only CSV files are allowed"
         )
 
-    # Read and parse CSV
-    contents = await file.read()
-    csv_file = io.StringIO(contents.decode('utf-8'))
-    csv_reader = csv.DictReader(csv_file)
+    chunks = []
+    total_bytes = 0
+    while chunk := await file.read(1024 * 1024):
+        total_bytes += len(chunk)
+        if total_bytes > MAX_DIRECT_CSV_BYTES:
+            raise HTTPException(
+                status_code=status.HTTP_413_CONTENT_TOO_LARGE,
+                detail="Upload exceeds 10 MB limit",
+            )
+        chunks.append(chunk)
+    contents = b"".join(chunks)
 
-    # Process products
+    try:
+        parsed_products = parse_products_csv(contents)
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=str(exc),
+        ) from exc
+
+    ext_ids = [str(item["id"]) for item in parsed_products]
+    existing_products = (
+        {
+            product.external_id: product
+            for product in db.query(Product)
+            .filter(Product.store_id == store_id, Product.external_id.in_(ext_ids))
+            .all()
+        }
+        if ext_ids
+        else {}
+    )
+
     products_created = 0
     products_failed = 0
     errors = []
     products_to_index = []
 
-    for row_num, row in enumerate(csv_reader, start=2):  # Start at 2 since header is row 1
+    for row_num, item in enumerate(parsed_products, start=2):
         try:
-            # Validate required fields
-            if not row.get('id') or not row.get('title'):
-                errors.append(f"Row {row_num}: Missing required fields (id, title)")
-                products_failed += 1
-                continue
+            ext_id = str(item["id"])
+            product = existing_products.get(ext_id)
+            if product is None:
+                product = Product(external_id=ext_id, store_id=store_id)
+                db.add(product)
+                existing_products[ext_id] = product
 
-            # Create product object
-            product_data = {
-                "id": row['id'],
-                "store_id": store_id,
-                "title": row['title'],
-                "description": row.get('description'),
-                "price": float(row['price']) if row.get('price') else None,
-                "category": row.get('category'),
-                "brand": row.get('brand'),
-                "image_url": row.get('image_url'),
-                "product_url": row.get('product_url'),
-                "inventory_count": int(row['inventory_count']) if row.get('inventory_count') else 0,
-                "is_active": row.get('is_active', 'true').lower() == 'true'
-            }
-
-            # Upsert into PostgreSQL DB
-            db_product = get_product(db, product_id=product_data["id"], store_id=store_id)
-            if db_product:
-                # Update existing product
-                update_data = ProductUpdate(**product_data)
-                update_product(
-                    db,
-                    product_id=product_data["id"],
-                    product=update_data,
-                    store_id=store_id,
-                )
-            else:
-                # Create new product
-                create_data = ProductCreate(**product_data)
-                create_product(db, product=create_data)
+            product.title = item["title"]
+            product.description = item.get("description")
+            product.price = item.get("price")
+            product.category = item.get("category")
+            product.brand = item.get("brand")
+            product.image_url = item.get("image_url")
+            product.product_url = item.get("product_url")
+            product.inventory_count = item.get("inventory_count", 0)
+            product.is_active = item.get("is_active", True)
+            product.product_metadata = item.get("product_metadata")
 
             products_created += 1
-            products_to_index.append(product_data)
-
+            products_to_index.append(
+                {
+                    "id": ext_id,
+                    "store_id": store_id,
+                    "title": product.title,
+                    "description": product.description,
+                    "price": product.price,
+                    "category": product.category,
+                    "brand": product.brand,
+                    "image_url": product.image_url,
+                    "product_url": product.product_url,
+                    "inventory_count": product.inventory_count,
+                    "is_active": product.is_active,
+                }
+            )
         except Exception as e:
             errors.append(f"Row {row_num}: {str(e)}")
             products_failed += 1
 
+    db.commit()
+
     # Batch index the uploaded products in ChromaDB
     if products_to_index:
         try:
-            search_engine.index_store_products(store_id=store_id, products=products_to_index)
+            enqueue_index_products(
+                store_id=store_id,
+                products=products_to_index,
+                search_engine=search_engine,
+            )
         except Exception as e:
             errors.append(f"Vector Database Indexing Error: {str(e)}")
 

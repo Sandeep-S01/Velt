@@ -21,6 +21,18 @@ Date: 2026-09-21
   - Re-run `pip-audit` weekly and remove the CI ignore once a fixed version is available.
 - Public launch condition: either upgrade to a non-vulnerable Chroma release, replace Chroma with a managed/private vector service, or complete a formal risk acceptance for the exact deployment topology.
 
+### `orjson` transitive advisories & `PyJWT` `PYSEC-2026-4146`
+
+- Packages: `orjson==3.13.0` (transitive dependency of `chromadb==1.5.9`), `PyJWT==2.15.1`
+- Advisories: `PYSEC-2026-4403`, `PYSEC-2026-4404`, `PYSEC-2026-4405`, `PYSEC-2026-4406` (`orjson`), and `PYSEC-2026-4146` (`PyJWT`)
+- Status: Accepted for private beta only (latest PyPI versions installed; no patched release published yet)
+- Application usage:
+  - Velt does not import or call `orjson` directly anywhere in `smartsearch-api/app`.
+  - Velt upgraded `PyJWT` from `2.13.0` to `2.15.1` (remediating 14 JWT advisories). `PYSEC-2026-4146` affects reusable caller-supplied `options` dicts passed with falsy `verify_signature`; Velt's `jwt.decode` calls in `app/utils/security.py` always enforce signature, `issuer`, and `audience` verification without custom `options` dicts.
+- Required controls:
+  - Keep strict `jwt.decode` signature/claims verification across all token decoders.
+  - Re-run `pip-audit` regularly and remove these CI ignores as soon as patched PyPI releases are available.
+
 ## Closed Risks
 
 ### `PYSEC-2026-3552` - `cryptography` PKCS#7 decryption oracle

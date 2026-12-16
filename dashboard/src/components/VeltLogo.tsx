@@ -9,7 +9,6 @@ interface VeltLogoProps {
 /** Velt's flowing V mark. */
 export const VeltLogo: React.FC<VeltLogoProps> = ({
   className = 'h-8 w-8',
-  animated = false,
   title,
 }) => {
   const instanceId = useId().replace(/:/g, '');
@@ -17,7 +16,7 @@ export const VeltLogo: React.FC<VeltLogoProps> = ({
 
   return (
     <svg
-      className={`${className}${animated ? ' animate-pulse motion-reduce:animate-none' : ''}`}
+      className={className}
       viewBox="0 0 48 48"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

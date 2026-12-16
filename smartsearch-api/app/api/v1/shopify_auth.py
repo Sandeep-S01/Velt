@@ -151,6 +151,8 @@ def shopify_callback(
         store.api_key_encrypted = encrypted_token
         store.is_active = True
         store.index_status = "pending"
+        if not store.widget_allowed_origins:
+            store.widget_allowed_origins = [f"https://{shop_domain}"]
     else:
         # Create a new Store record in PostgreSQL
         store = Store(
@@ -161,7 +163,8 @@ def shopify_callback(
             owner_user_id=owner_user_id,
             api_key_encrypted=encrypted_token,
             is_active=True,
-            index_status="pending"
+            index_status="pending",
+            widget_allowed_origins=[f"https://{shop_domain}"],
         )
         db.add(store)
 

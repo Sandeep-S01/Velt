@@ -1,5 +1,5 @@
-import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import { useAuth } from './contexts/useAuth';
 import { LandingPage } from './pages/LandingPage';
@@ -10,6 +10,7 @@ import { StoreDetail } from './pages/StoreDetail/StoreDetail';
 import { WidgetSettings } from './pages/Settings/WidgetSettings';
 import { Analytics } from './pages/Analytics/Analytics';
 import { ApiKeys } from './pages/Settings/ApiKeys';
+import { NotFound } from './pages/NotFound';
 import { DataRetentionPolicy, PrivacyPolicy, SupportAndIncidents, TermsOfService } from './pages/Policies';
 
 // Route guards to protect console panel URL scopes
@@ -46,9 +47,36 @@ const PublicRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   return <>{children}</>;
 };
 
+const ROUTE_TITLES: Record<string, string> = {
+  '/': 'Velt — Semantic Product Search for Storefronts',
+  '/login': 'Sign In — Velt',
+  '/signup': 'Redeem Beta Invite — Velt',
+  '/privacy': 'Privacy Policy — Velt',
+  '/terms': 'Terms of Service — Velt',
+  '/data-retention': 'Data Retention Policy — Velt',
+  '/support': 'Support and Incidents — Velt',
+  '/stores': 'My Stores — Velt Console',
+};
+
+const RouteTitleSync: React.FC = () => {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (ROUTE_TITLES[pathname]) {
+      document.title = ROUTE_TITLES[pathname];
+    } else if (pathname.startsWith('/stores/')) {
+      document.title = 'Store Console — Velt';
+    } else {
+      document.title = 'Page Not Found — Velt';
+    }
+  }, [pathname]);
+  return null;
+};
+
 const AppRoutes: React.FC = () => {
   return (
-    <Routes>
+    <>
+      <RouteTitleSync />
+      <Routes>
       {/* Public Pages */}
       <Route path="/" element={<LandingPage />} />
       <Route path="/privacy" element={<PrivacyPolicy />} />
@@ -114,9 +142,10 @@ const AppRoutes: React.FC = () => {
         }
       />
 
-      {/* Wildcard redirects */}
-      <Route path="*" element={<Navigate to="/" replace />} />
+      {/* 404 Route */}
+      <Route path="*" element={<NotFound />} />
     </Routes>
+    </>
   );
 };
 

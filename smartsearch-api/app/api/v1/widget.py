@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, status, Re
 from sqlalchemy.orm import Session
 from pydantic import BaseModel, Field
 from typing import List, Optional
+from app.core.cors import is_storefront_origin_allowed_for_store
 from app.core.database import get_db
 from app.models.database import Store, Product, SearchQueryLog
 from app.core.search_engine import SemanticSearchEngine
@@ -53,8 +54,7 @@ def get_public_store(
     ).first()
     if store is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Store not found")
-    allowed_origins = store.widget_allowed_origins or []
-    if allowed_origins and origin not in allowed_origins:
+    if not is_storefront_origin_allowed_for_store(store, origin):
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Origin not allowed")
     return store
 
@@ -154,19 +154,28 @@ def widget_search(
             detail="Semantic search failed"
         )
 
+    raw_ids = [res["id"] for res in raw_results]
+    products_by_external_id = (
+        {
+            product.external_id: product
+            for product in db.query(Product)
+            .filter(
+                Product.store_id == store_id,
+                Product.external_id.in_(raw_ids),
+                Product.is_active == True,
+            )
+            .all()
+        }
+        if raw_ids
+        else {}
+    )
+
     formatted_results = []
-    
+
     # Convert search results to public widget card schema
     for res in raw_results:
-        # Load details from metadata stored in ChromaDB or fallback to PostgreSQL
         meta = res.get("metadata") or {}
-        
-        # Load from Postgres to ensure values are correct and fully up-to-date
-        prod = db.query(Product).filter(
-            Product.store_id == store_id,
-            Product.external_id == res["id"],
-            Product.is_active == True,
-        ).first()
+        prod = products_by_external_id.get(res["id"])
         if prod:
             formatted_results.append(WidgetSearchCard(
                 id=prod.external_id,
@@ -243,10 +252,11 @@ def widget_autocomplete(
     # Verify store is active
     get_public_store(store_id, x_widget_token, db, origin)
 
-    # Prefix match on product titles
+    # Prefix/substring match on product titles with escaped LIKE wildcards
+    escaped_query = query.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
     results = db.query(Product.title).filter(
         Product.store_id == store_id,
-        Product.title.ilike(f"%{query}%"),
+        Product.title.ilike(f"%{escaped_query}%", escape="\\"),
         Product.is_active == True
     ).limit(5).all()
 

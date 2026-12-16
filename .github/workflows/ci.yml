@@ -58,14 +58,19 @@ jobs:
           path: smartsearch-api/artifacts/container-image-inspect.*
           if-no-files-found: error
           retention-days: 30
-      # These Chroma advisories have no fixed release. Velt uses embedded
-      # PersistentClient only; see smartsearch-api/docs/security-risk-register.md.
+      # These Chroma, transitive orjson, and PyJWT PYSEC-2026-4146 advisories
+      # have no fixed PyPI release yet; see smartsearch-api/docs/security-risk-register.md.
       - run: >-
           python -m pip_audit -r requirements.txt
           --ignore-vuln PYSEC-2026-311
           --ignore-vuln PYSEC-2026-3813
           --ignore-vuln PYSEC-2026-3814
           --ignore-vuln PYSEC-2026-3815
+          --ignore-vuln PYSEC-2026-4146
+          --ignore-vuln PYSEC-2026-4403
+          --ignore-vuln PYSEC-2026-4404
+          --ignore-vuln PYSEC-2026-4405
+          --ignore-vuln PYSEC-2026-4406
 
   dashboard-and-widget:
     runs-on: ubuntu-latest
@@ -146,11 +151,12 @@ jobs:
           cache-dependency-path: smartsearch-api/requirements-ci.txt
       - run: python -m pip install --upgrade pip
       - run: python -m pip install -r requirements-ci.txt
-      - name: Install PostgreSQL client
-        run: sudo apt-get update && sudo apt-get install --yes postgresql-client
       - name: Verify migration rollback and logical restore
         run: |
           set -euo pipefail
+          pg16() {
+            docker run --rm --network host --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work postgres:16 "$@"
+          }
           mkdir -p artifacts
           python -m alembic upgrade head
           expected_head="$(python -m alembic heads | awk '{print $1}')"
@@ -158,11 +164,11 @@ jobs:
           python -m alembic upgrade head
           current_head="$(python -m alembic current | awk '{print $1}')"
           test "$current_head" = "$expected_head"
-          psql "$DATABASE_URL" --set=ON_ERROR_STOP=1 --command "CREATE TABLE recovery_drill_marker (value text PRIMARY KEY); INSERT INTO recovery_drill_marker VALUES ('${GITHUB_SHA}');"
-          pg_dump "$DATABASE_URL" --format=custom --file=artifacts/postgres-recovery.dump
-          psql "postgresql://velt:velt-ci-password@127.0.0.1:5432/postgres" --set=ON_ERROR_STOP=1 --command "CREATE DATABASE velt_restore;"
-          pg_restore --dbname="$RESTORE_DATABASE_URL" --exit-on-error artifacts/postgres-recovery.dump
-          restored_marker="$(psql "$RESTORE_DATABASE_URL" --tuples-only --no-align --set=ON_ERROR_STOP=1 --command 'SELECT value FROM recovery_drill_marker;')"
+          pg16 psql "$DATABASE_URL" --set=ON_ERROR_STOP=1 --command "CREATE TABLE recovery_drill_marker (value text PRIMARY KEY); INSERT INTO recovery_drill_marker VALUES ('${GITHUB_SHA}');"
+          pg16 pg_dump "$DATABASE_URL" --format=custom --file=artifacts/postgres-recovery.dump
+          pg16 psql "postgresql://velt:velt-ci-password@127.0.0.1:5432/postgres" --set=ON_ERROR_STOP=1 --command "CREATE DATABASE velt_restore;"
+          pg16 pg_restore --dbname="$RESTORE_DATABASE_URL" --exit-on-error artifacts/postgres-recovery.dump
+          restored_marker="$(pg16 psql "$RESTORE_DATABASE_URL" --tuples-only --no-align --set=ON_ERROR_STOP=1 --command 'SELECT value FROM recovery_drill_marker;')"
           test "$restored_marker" = "$GITHUB_SHA"
           restored_head="$(DATABASE_URL="$RESTORE_DATABASE_URL" python -m alembic current | awk '{print $1}')"
           test "$restored_head" = "$expected_head"
