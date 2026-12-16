@@ -2,37 +2,61 @@
 
 @theme {
   --color-brand-light: #a78bfa;
-  --color-brand: #5b21b6;
-  --color-brand-dark: #4c1d95;
+  --color-brand: #863bff;
+  --color-brand-dark: #5b21b6;
   
-  --color-secondary: #5b21b6;
-  --color-secondary-container: #ede9fe;
+  --color-secondary: #863bff;
+  --color-secondary-container: #ede6ff;
   
   --color-success-light: #34D399;
-  --color-success: #16a34a;
+  --color-success: #10B981;
   
-  --color-warning: #d97706;
-  --color-danger: #dc2626;
-  --color-info: #2563eb;
+  --color-warning: #F59E0B;
+  --color-danger: #Ba1a1a;
+  --color-info: #3B82F6;
   
-  --color-neutral-background: #f5f7fa;
-  --color-neutral-card: #ffffff;
-  --color-neutral-lightgray: #eceff4;
-  --color-neutral-mediumgray: #596275;
-  --color-neutral-darkgray: #4b5565;
-  --color-neutral-charcoal: #111827;
+  --color-neutral-background: #f8fafc;
+  --color-neutral-card: #FFFFFF;
+  --color-neutral-lightgray: #f1f5f9;
+  --color-neutral-mediumgray: #64748b;
+  --color-neutral-darkgray: #334155;
+  --color-neutral-charcoal: #0f172a;
   
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
 
-  --animate-fade-in: fade-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-slide-up: slide-up 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-slide-up: slide-up 0.2s ease-out both;
+}
+
+@utility glassmorphism {
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+@utility glassmorphism-dark {
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 @layer base {
   body {
     @apply bg-neutral-background text-neutral-darkgray font-sans antialiased m-0;
   }
+}
+
+/* Custom micro-animations and animations */
+@keyframes pulse-soft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 1.5s ease-in-out infinite;
 }
 
 @keyframes fade-in {

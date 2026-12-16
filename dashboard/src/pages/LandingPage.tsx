@@ -142,16 +142,16 @@ export const LandingPage: React.FC = () => {
     <div className="bg-white text-neutral-charcoal font-sans antialiased overflow-x-hidden selection:bg-brand-light/35 selection:text-brand-dark min-h-screen">
       {/* Sticky Header Navigation */}
       <nav
-        className={`fixed top-0 left-0 w-full z-50 transition-colors duration-200 ${
+        className={`fixed top-0 left-0 w-full z-50 transition-all duration-200 ${
           scrolled
             ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 py-3.5'
             : 'bg-white/80 backdrop-blur-sm border-b border-transparent py-5'
         }`}
       >
         <div className="max-w-6xl mx-auto px-6 flex justify-between items-center">
-          <Link className="font-sans text-lg font-semibold tracking-tight text-neutral-charcoal flex items-center gap-2" to="/">
-            <VeltLogo className="h-7 w-7 text-brand shrink-0" />
-            <span>Velt</span>
+          <Link className="font-sans text-xl font-bold tracking-tight text-neutral-charcoal flex items-center gap-2" to="/">
+            <VeltLogo className="h-7 w-7 shrink-0" />
+            <span className="font-extrabold tracking-tight">Velt</span>
           </Link>
 
           <div className="hidden lg:flex items-center gap-8">
@@ -191,7 +191,7 @@ export const LandingPage: React.FC = () => {
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden bg-white border-b border-slate-200 px-6 py-6 space-y-4 absolute top-full left-0 w-full shadow-md z-50">
+          <div className="lg:hidden bg-white border-b border-slate-200 px-6 py-6 space-y-4 absolute top-full left-0 w-full shadow-lg z-50">
             <div className="flex flex-col gap-3">
               <a onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-neutral-darkgray hover:text-brand-dark" href="#product">Product</a>
               <a onClick={() => setMobileMenuOpen(false)} className="text-sm font-semibold text-neutral-darkgray hover:text-brand-dark" href="#features">Pipeline</a>
@@ -229,11 +229,11 @@ export const LandingPage: React.FC = () => {
         <section id="product" className="hero-surface pt-32 md:pt-40 pb-20 px-6 border-b border-slate-200">
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <div className="lg:col-span-7 space-y-6">
-              <p className="text-xs font-mono text-brand-dark">
-                Storefront semantic search · Private beta
+              <p className="text-xs font-extrabold uppercase tracking-widest text-brand-dark">
+                Storefront Semantic Search · Private Beta
               </p>
-              <h1 className="font-sans text-4xl sm:text-5xl md:text-[56px] font-semibold leading-[1.06] tracking-[-0.025em] text-neutral-charcoal">
-                Product search that understands shopper intent
+              <h1 className="font-sans text-4xl sm:text-5xl md:text-[56px] font-extrabold leading-[1.08] tracking-tight text-neutral-charcoal">
+                Product search that understands shopper intent.
               </h1>
               <p className="text-base md:text-lg text-neutral-darkgray max-w-xl leading-relaxed font-medium">
                 Velt indexes your catalog into 384-dimensional vectors, parses natural-language price and stock constraints, and delivers a drop-in search overlay for Shopify and custom storefronts.
@@ -259,8 +259,8 @@ export const LandingPage: React.FC = () => {
             <div className="lg:col-span-5">
               <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-                  <span className="text-xs font-semibold text-neutral-charcoal">
-                    Query architecture
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-charcoal">
+                    Query Architecture
                   </span>
                   <span className="font-mono text-xs font-semibold text-neutral-mediumgray">
                     all-MiniLM-L6-v2
@@ -306,8 +306,8 @@ export const LandingPage: React.FC = () => {
         <section id="features" className="py-20 px-6 bg-white border-b border-slate-200">
           <div className="max-w-6xl mx-auto space-y-12">
             <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-mono text-brand-dark">Catalog pipeline</p>
-              <h2 className="text-3xl md:text-4xl font-semibold text-neutral-charcoal tracking-tight">
+              <p className="text-xs font-extrabold text-brand-dark uppercase tracking-widest">Catalog Pipeline</p>
+              <h2 className="text-3xl md:text-4xl font-black text-neutral-charcoal tracking-tight">
                 From raw catalog feed to semantic overlay
               </h2>
               <p className="text-base text-neutral-mediumgray font-medium leading-relaxed">
@@ -385,8 +385,8 @@ export const LandingPage: React.FC = () => {
         <section className="py-20 px-6 bg-slate-50 border-b border-slate-200">
           <div className="max-w-6xl mx-auto space-y-12">
             <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-mono text-brand-dark">Relevance comparison</p>
-              <h2 className="text-3xl md:text-4xl font-semibold text-neutral-charcoal tracking-tight">
+              <p className="text-xs font-extrabold text-brand-dark uppercase tracking-widest">Relevance Comparison</p>
+              <h2 className="text-3xl md:text-4xl font-black text-neutral-charcoal tracking-tight">
                 Why literal keyword filters miss intent
               </h2>
               <p className="text-base text-neutral-mediumgray font-medium leading-relaxed">
@@ -398,7 +398,7 @@ export const LandingPage: React.FC = () => {
               <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6 flex flex-col justify-between">
                 <div className="space-y-5">
                   <div className="flex justify-between items-center pb-4 border-b border-slate-100">
-                    <span className="text-xs font-semibold text-neutral-charcoal">Keyword matching</span>
+                    <span className="text-xs font-extrabold text-neutral-charcoal uppercase tracking-wider">Keyword Matching</span>
                     <span className="text-[11px] font-bold text-neutral-darkgray bg-slate-100 px-2.5 py-0.5 rounded">Legacy SQL</span>
                   </div>
                   <div className="bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex items-center justify-between text-xs">
@@ -418,7 +418,7 @@ export const LandingPage: React.FC = () => {
               <div className="bg-white border border-slate-300 rounded-2xl p-6 md:p-8 space-y-6 flex flex-col justify-between shadow-sm">
                 <div className="space-y-5">
                   <div className="flex justify-between items-center pb-4 border-b border-slate-100">
-                    <span className="text-xs font-semibold text-brand-dark">Velt semantic engine</span>
+                    <span className="text-xs font-extrabold text-brand-dark uppercase tracking-wider">Velt Semantic Engine</span>
                     <span className="text-[11px] font-bold text-brand-dark bg-brand/10 px-2.5 py-0.5 rounded">Vector + Filters</span>
                   </div>
                   <div className="bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex items-center justify-between text-xs">
@@ -456,8 +456,8 @@ export const LandingPage: React.FC = () => {
         <section id="demo" className="py-20 px-6 bg-white border-b border-slate-200">
           <div className="max-w-6xl mx-auto space-y-12">
             <div className="max-w-2xl space-y-3">
-              <p className="text-xs font-mono text-brand-dark">Interactive playground</p>
-              <h2 className="text-3xl md:text-4xl font-semibold text-neutral-charcoal tracking-tight">
+              <p className="text-xs font-extrabold text-brand-dark uppercase tracking-widest">Interactive Playground</p>
+              <h2 className="text-3xl md:text-4xl font-black text-neutral-charcoal tracking-tight">
                 Test the live semantic parser
               </h2>
               <p className="text-base text-neutral-mediumgray font-medium leading-relaxed">
@@ -469,21 +469,21 @@ export const LandingPage: React.FC = () => {
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
                 <div className="lg:col-span-5 space-y-6">
                   <div className="space-y-2">
-                    <label htmlFor="playground-query" className="text-xs font-medium text-neutral-charcoal block">
-                      Customer search query
+                    <label htmlFor="playground-query" className="text-xs font-extrabold text-neutral-charcoal uppercase tracking-wider block">
+                      Customer Search Query
                     </label>
                     <input
                       id="playground-query"
                       type="text"
                       value={playgroundQuery}
                       onChange={(e) => setPlaygroundQuery(e.target.value)}
-                      className="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-lg text-sm font-medium text-neutral-charcoal focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/15 transition-colors"
-                      placeholder="Type a shopping query"
+                      className="w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-sm font-semibold text-neutral-charcoal focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all"
+                      placeholder="Type a custom shopping query..."
                     />
                   </div>
 
                   <div className="space-y-2.5">
-                    <span className="text-xs font-medium text-neutral-mediumgray block">Query presets</span>
+                    <span className="text-xs font-extrabold text-neutral-mediumgray uppercase tracking-wider block">Query Presets</span>
                     <div className="space-y-2">
                       {(Object.keys(PRESET_QUERIES) as Array<keyof typeof PRESET_QUERIES>).map((key) => {
                         const q = PRESET_QUERIES[key];
@@ -510,29 +510,29 @@ export const LandingPage: React.FC = () => {
 
                 <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 space-y-6">
                   <div className="space-y-3">
-                    <h3 className="text-xs font-semibold text-neutral-charcoal">
-                      Live query execution
+                    <h3 className="text-xs font-bold text-neutral-charcoal uppercase tracking-wider">
+                      Live Query Execution
                     </h3>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 tabular-nums">
                       <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
-                        <div className="text-xs text-neutral-mediumgray">Search mode</div>
-                        <div className="text-xs font-semibold text-neutral-charcoal mt-1">Semantic</div>
+                        <div className="text-[10px] font-bold text-neutral-mediumgray uppercase">Search Mode</div>
+                        <div className="text-xs font-black text-neutral-charcoal mt-1">Semantic</div>
                       </div>
                       <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
-                        <div className="text-xs text-neutral-mediumgray">Min price</div>
-                        <div className="text-xs font-semibold text-neutral-charcoal mt-1">
+                        <div className="text-[10px] font-bold text-neutral-mediumgray uppercase">Min Price</div>
+                        <div className="text-xs font-black text-neutral-charcoal mt-1">
                           {liveDemo?.applied_filters.price_min !== undefined ? `$${liveDemo.applied_filters.price_min}` : 'Any'}
                         </div>
                       </div>
                       <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
-                        <div className="text-xs text-neutral-mediumgray">Max price</div>
-                        <div className="text-xs font-semibold text-neutral-charcoal mt-1">
+                        <div className="text-[10px] font-bold text-neutral-mediumgray uppercase">Max Price</div>
+                        <div className="text-xs font-black text-neutral-charcoal mt-1">
                           {liveDemo?.applied_filters.price_max !== undefined ? `$${liveDemo.applied_filters.price_max}` : 'Any'}
                         </div>
                       </div>
                       <div className="bg-slate-50 border border-slate-200 p-3 rounded-xl">
-                        <div className="text-xs text-neutral-mediumgray">Results</div>
-                        <div className="text-xs font-semibold text-neutral-charcoal mt-1">
+                        <div className="text-[10px] font-bold text-neutral-mediumgray uppercase">Results</div>
+                        <div className="text-xs font-black text-neutral-charcoal mt-1">
                           {demoLoading ? 'Searching…' : (liveDemo?.products.length ?? 0)}
                         </div>
                       </div>
@@ -540,8 +540,8 @@ export const LandingPage: React.FC = () => {
                   </div>
 
                   <div className="space-y-3">
-                    <h3 className="text-xs font-semibold text-neutral-charcoal">
-                      Matching catalog products
+                    <h3 className="text-xs font-bold text-neutral-charcoal uppercase tracking-wider">
+                      Matching Catalog Products
                     </h3>
 
                     {demoLoading && !liveDemo ? (
@@ -563,7 +563,7 @@ export const LandingPage: React.FC = () => {
                               <h4 className="font-bold text-xs text-neutral-charcoal mt-2 line-clamp-2">{prod.title}</h4>
                             </div>
                             <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between gap-2 tabular-nums">
-                              <span className="text-xs font-semibold text-neutral-charcoal">${prod.price.toFixed(2)}</span>
+                              <span className="text-xs font-black text-neutral-charcoal">${prod.price.toFixed(2)}</span>
                               <span className="text-[10px] font-bold text-brand-dark whitespace-nowrap">
                                 {Math.max(0, Math.min(100, Math.round(prod.score * 100)))}% match
                               </span>
@@ -587,8 +587,8 @@ export const LandingPage: React.FC = () => {
         <section id="sdk" className="py-20 px-6 bg-slate-50 border-b border-slate-200">
           <div className="max-w-4xl mx-auto space-y-10">
             <div className="space-y-3">
-              <p className="text-xs font-mono text-brand-dark">Widget SDK</p>
-              <h2 className="text-3xl md:text-4xl font-semibold text-neutral-charcoal tracking-tight">
+              <p className="text-xs font-extrabold text-brand-dark uppercase tracking-widest">Widget SDK</p>
+              <h2 className="text-3xl md:text-4xl font-black text-neutral-charcoal tracking-tight">
                 Embed in one script tag
               </h2>
               <p className="text-base text-neutral-mediumgray font-medium leading-relaxed">
@@ -600,7 +600,7 @@ export const LandingPage: React.FC = () => {
               <div className="flex justify-between items-center border-b border-slate-800 pb-4">
                 <div className="flex items-center gap-2">
                   <Code className="w-4 h-4 text-brand-light" aria-hidden="true" />
-                  <span className="text-xs font-medium text-slate-300">Storefront embed script</span>
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-300">Storefront Embed Script</span>
                 </div>
 
                 <button
@@ -649,8 +649,8 @@ export const LandingPage: React.FC = () => {
           <div className="max-w-4xl mx-auto">
             <div className="border border-slate-200 rounded-2xl p-8 md:p-12 bg-slate-50 space-y-6">
               <div className="space-y-3">
-                <p className="text-xs font-mono text-brand-dark">Private beta</p>
-                <h2 className="text-3xl md:text-4xl font-semibold text-neutral-charcoal tracking-tight">
+                <p className="text-xs font-extrabold text-brand-dark uppercase tracking-widest">Private Beta</p>
+                <h2 className="text-3xl md:text-4xl font-black text-neutral-charcoal tracking-tight">
                   Test Velt with your own catalog
                 </h2>
                 <p className="text-base text-neutral-darkgray font-medium leading-relaxed max-w-2xl">
@@ -682,8 +682,8 @@ export const LandingPage: React.FC = () => {
         <section id="faq" className="py-20 px-6 bg-slate-50 border-b border-slate-200">
           <div className="max-w-4xl mx-auto space-y-10">
             <div className="space-y-3">
-              <p className="text-xs font-mono text-brand-dark">Frequently asked questions</p>
-              <h2 className="text-3xl md:text-4xl font-semibold text-neutral-charcoal tracking-tight">
+              <p className="text-xs font-extrabold text-brand-dark uppercase tracking-widest">Frequently Asked Questions</p>
+              <h2 className="text-3xl md:text-4xl font-black text-neutral-charcoal tracking-tight">
                 Common technical questions
               </h2>
             </div>
@@ -724,7 +724,7 @@ export const LandingPage: React.FC = () => {
         {/* Section 8: Final CTA Banner (Matte Dark Anchor) */}
         <section className="py-24 px-6 bg-neutral-charcoal text-center">
           <div className="max-w-3xl mx-auto space-y-6">
-            <h2 className="font-sans text-3xl md:text-5xl font-semibold leading-tight text-white">
+            <h2 className="font-sans text-3xl md:text-5xl font-extrabold leading-tight text-white">
               Upgrade your store search relevance today
             </h2>
             <p className="text-base md:text-lg text-slate-300 max-w-xl mx-auto font-medium">
@@ -750,8 +750,8 @@ export const LandingPage: React.FC = () => {
           <div className="grid grid-cols-2 md:grid-cols-6 gap-8 pb-10 border-b border-slate-200">
             <div className="col-span-2 space-y-3">
               <Link className="font-sans text-lg font-bold tracking-tight text-neutral-charcoal flex items-center gap-2" to="/">
-                <VeltLogo className="h-6 w-6 text-brand shrink-0" />
-                <span className="font-semibold">Velt</span>
+                <VeltLogo className="h-6 w-6 shrink-0" />
+                <span className="font-extrabold">Velt</span>
               </Link>
               <p className="text-xs font-medium text-neutral-mediumgray max-w-sm leading-relaxed">
                 Semantic search infrastructure for modern storefronts. Connect your catalog, deploy the widget, and measure real search performance.
@@ -759,7 +759,7 @@ export const LandingPage: React.FC = () => {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xs font-semibold text-neutral-charcoal">Product</h3>
+              <h3 className="text-xs font-extrabold text-neutral-charcoal uppercase tracking-wider">Product</h3>
               <ul className="space-y-2 text-xs font-semibold">
                 <li><a className="hover:text-brand-dark" href="#product">Architecture</a></li>
                 <li><a className="hover:text-brand-dark" href="#features">Catalog Pipeline</a></li>
@@ -769,7 +769,7 @@ export const LandingPage: React.FC = () => {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xs font-semibold text-neutral-charcoal">Catalog sources</h3>
+              <h3 className="text-xs font-extrabold text-neutral-charcoal uppercase tracking-wider">Catalog Sources</h3>
               <ul className="space-y-2 text-xs font-semibold">
                 <li>Shopify stores</li>
                 <li>CSV uploads</li>
@@ -779,7 +779,7 @@ export const LandingPage: React.FC = () => {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xs font-semibold text-neutral-charcoal">Developers</h3>
+              <h3 className="text-xs font-extrabold text-neutral-charcoal uppercase tracking-wider">Developers</h3>
               <ul className="space-y-2 text-xs font-semibold">
                 <li><Link className="hover:text-brand-dark" to="/docs">API Documentation</Link></li>
                 <li><a className="hover:text-brand-dark" href="#sdk">Widget setup</a></li>
@@ -788,7 +788,7 @@ export const LandingPage: React.FC = () => {
             </div>
 
             <div className="space-y-3">
-              <h3 className="text-xs font-semibold text-neutral-charcoal">Policies</h3>
+              <h3 className="text-xs font-extrabold text-neutral-charcoal uppercase tracking-wider">Policies</h3>
               <ul className="space-y-2 text-xs font-semibold">
                 <li><Link className="hover:text-brand-dark" to="/privacy">Privacy Policy</Link></li>
                 <li><Link className="hover:text-brand-dark" to="/terms">Terms of Service</Link></li>

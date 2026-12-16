@@ -82,7 +82,7 @@ export const Analytics: React.FC = () => {
           </div>
           <h2 className="text-lg font-bold text-neutral-charcoal mb-2">Failed to load Analytics</h2>
           <p className="text-xs text-neutral-mediumgray mb-6">{error || 'Unable to aggregate analytics for this store.'}</p>
-          <Link to="/stores" className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-xl transition-colors">
+          <Link to="/stores" className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-xl transition-all">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to My Stores
           </Link>
         </div>
@@ -127,11 +127,11 @@ export const Analytics: React.FC = () => {
         {/* Header Hero Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm">
           <div className="space-y-1">
-            <h1 className="text-2xl font-semibold text-neutral-charcoal tracking-tight">Search Intelligence</h1>
+            <h1 className="text-2xl font-black text-neutral-charcoal tracking-tight">Search Intelligence</h1>
             <p className="text-xs text-neutral-mediumgray">Monitor and analyze query click conversions and AI intent match indices.</p>
           </div>
           
-          <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold text-neutral-charcoal shadow-sm">
+          <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-extrabold text-neutral-charcoal shadow-sm">
             <Calendar className="w-3.5 h-3.5 text-brand" />
             <span>Last {data.period_days} Days</span>
           </div>
@@ -145,13 +145,13 @@ export const Analytics: React.FC = () => {
               <div className="w-8 h-8 bg-brand/5 text-brand rounded-lg flex items-center justify-center border border-brand/10">
                 <Search className="w-4 h-4" />
               </div>
-              <span className="text-[10px] text-green-600 font-semibold bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
+              <span className="text-[10px] text-green-600 font-extrabold bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
                 Measured
               </span>
             </div>
             <div className="space-y-1">
-              <span className="text-[10px] text-neutral-mediumgray font-medium block">Total Searches</span>
-              <span className="text-2xl font-semibold text-neutral-charcoal tracking-tight">{data.total_searches.toLocaleString()}</span>
+              <span className="text-[10px] text-neutral-mediumgray uppercase font-bold tracking-wider block">Total Searches</span>
+              <span className="text-2xl font-black text-neutral-charcoal tracking-tight">{data.total_searches.toLocaleString()}</span>
             </div>
           </div>
 
@@ -161,13 +161,13 @@ export const Analytics: React.FC = () => {
               <div className="w-8 h-8 bg-green-50 text-green-600 rounded-lg flex items-center justify-center border border-green-100">
                 <MousePointerClick className="w-4 h-4" />
               </div>
-              <span className="text-[10px] text-green-600 font-semibold bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
+              <span className="text-[10px] text-green-600 font-extrabold bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
                 Observed
               </span>
             </div>
             <div className="space-y-1">
-              <span className="text-[10px] text-neutral-mediumgray font-medium block">Click-Through Rate</span>
-              <span className="text-2xl font-semibold text-neutral-charcoal tracking-tight">
+              <span className="text-[10px] text-neutral-mediumgray uppercase font-bold tracking-wider block">Click-Through Rate</span>
+              <span className="text-2xl font-black text-neutral-charcoal tracking-tight">
                 {(data.click_through_rate * 100).toFixed(1)}%
               </span>
             </div>
@@ -179,13 +179,13 @@ export const Analytics: React.FC = () => {
               <div className="w-8 h-8 bg-amber-50 text-amber-600 rounded-lg flex items-center justify-center border border-amber-100">
                 <AlertTriangle className="w-4 h-4" />
               </div>
-              <span className="text-[10px] text-amber-700 font-semibold bg-amber-50 border border-amber-100 px-1.5 py-0.5 rounded">
+              <span className="text-[10px] text-amber-700 font-extrabold bg-amber-50 border border-amber-100 px-1.5 py-0.5 rounded">
                 {zeroResultPercent}% zero-hits
               </span>
             </div>
             <div className="space-y-1">
-              <span className="text-[10px] text-neutral-mediumgray font-medium block">Zero-Result Searches</span>
-              <span className="text-2xl font-semibold text-neutral-charcoal tracking-tight">{data.no_results_count}</span>
+              <span className="text-[10px] text-neutral-mediumgray uppercase font-bold tracking-wider block">Zero-Result Searches</span>
+              <span className="text-2xl font-black text-neutral-charcoal tracking-tight">{data.no_results_count}</span>
             </div>
           </div>
 
@@ -195,13 +195,13 @@ export const Analytics: React.FC = () => {
               <div className="w-8 h-8 bg-blue-50 text-blue-600 rounded-lg flex items-center justify-center border border-blue-100">
                 <Zap className="w-4 h-4" />
               </div>
-              <span className="text-[10px] text-blue-600 font-semibold bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">
+              <span className="text-[10px] text-blue-600 font-extrabold bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">
                 Measured
               </span>
             </div>
             <div className="space-y-1">
-              <span className="text-[10px] text-neutral-mediumgray font-medium block">Avg Vector Latency</span>
-              <span className="text-2xl font-semibold text-neutral-charcoal tracking-tight">{data.average_latency_ms.toFixed(0)} <span className="text-xs font-semibold text-neutral-mediumgray">ms</span></span>
+              <span className="text-[10px] text-neutral-mediumgray uppercase font-bold tracking-wider block">Avg Vector Latency</span>
+              <span className="text-2xl font-black text-neutral-charcoal tracking-tight">{data.average_latency_ms.toFixed(0)} <span className="text-xs font-extrabold text-neutral-mediumgray">ms</span></span>
             </div>
           </div>
         </div>
@@ -241,8 +241,8 @@ export const Analytics: React.FC = () => {
                 {/* Plot Nodes */}
                 {points.map((p, i) => (
                   <g key={i} className="group">
-                    <circle cx={p.x} cy={p.y} r="3.5" fill="#FFFFFF" stroke="#863bff" strokeWidth="2" className="cursor-pointer hover:r-5 transition-colors" />
-                    <text x={p.x} y={chartHeight - 4} textAnchor="middle" className="text-[9px] fill-neutral-mediumgray font-semibold font-mono">{p.label}</text>
+                    <circle cx={p.x} cy={p.y} r="3.5" fill="#FFFFFF" stroke="#863bff" strokeWidth="2" className="cursor-pointer hover:r-5 transition-all" />
+                    <text x={p.x} y={chartHeight - 4} textAnchor="middle" className="text-[9px] fill-neutral-mediumgray font-extrabold font-mono">{p.label}</text>
                   </g>
                 ))}
               </svg>
@@ -253,7 +253,7 @@ export const Analytics: React.FC = () => {
           <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h2 className="text-xs font-medium text-neutral-darkgray flex items-center gap-1.5">
+                <h2 className="text-xs font-bold uppercase tracking-wider text-neutral-darkgray flex items-center gap-1.5">
                   <Lightbulb className="w-4 h-4 text-brand-dark" aria-hidden="true" />
                   <span>Catalog Gap Summary</span>
                 </h2>
@@ -278,7 +278,7 @@ export const Analytics: React.FC = () => {
 
             <div className="space-y-3">
               <div className="bg-slate-50 border border-slate-200/80 p-3 rounded-xl">
-                <span className="text-[10px] text-neutral-mediumgray font-medium block mb-1">Data Policy</span>
+                <span className="text-[10px] text-neutral-mediumgray font-bold uppercase tracking-wider block mb-1">Data Policy</span>
                 <p className="text-[11px] text-neutral-darkgray">
                   Derived solely from recorded zero-result queries. Search rankings are never mutated automatically.
                 </p>
@@ -319,7 +319,7 @@ export const Analytics: React.FC = () => {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="bg-slate-50 text-neutral-mediumgray font-semibold border-b border-slate-100 text-xs">
+                    <tr className="bg-slate-50 text-neutral-mediumgray font-extrabold border-b border-slate-100 uppercase tracking-wider text-[9px]">
                       <th className="px-6 py-3">Query Text</th>
                       <th className="px-6 py-3 text-center">Searches</th>
                       <th className="px-6 py-3 text-center">Clicks</th>
@@ -330,7 +330,7 @@ export const Analytics: React.FC = () => {
                     {data.top_queries.slice(0, 5).map((q, idx) => {
                       const clicks = (q as any).clicks ?? (q as any).click_count ?? 0;
                       return (
-                        <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
+                        <tr key={idx} className="hover:bg-slate-50/50 transition-all">
                           <td className="px-6 py-4 text-neutral-charcoal font-mono truncate max-w-[200px]">"{q.query}"</td>
                           <td className="px-6 py-4 text-center text-slate-800">{q.count}</td>
                           <td className="px-6 py-4 text-center text-slate-800">{clicks}</td>
@@ -368,7 +368,7 @@ export const Analytics: React.FC = () => {
                     {data.queries_without_results.slice(0, 3).map((item, idx) => (
                       <div key={idx} className="flex justify-between items-center bg-amber-50/60 border border-amber-100 p-2.5 rounded-xl text-xs text-amber-900 font-semibold animate-slide-up">
                         <span className="font-mono truncate max-w-[120px]">"{item.query}"</span>
-                        <span className="bg-amber-100 border border-amber-200 px-2 py-0.5 rounded text-xs text-amber-800 shrink-0">{item.count} hits</span>
+                        <span className="bg-amber-100 border border-amber-200 px-2 py-0.5 rounded text-[10px] text-amber-800 shrink-0">{item.count} hits</span>
                       </div>
                     ))}
                   </div>
@@ -396,14 +396,14 @@ export const Analytics: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 text-neutral-mediumgray font-semibold border-b border-slate-100 text-xs">
+                  <tr className="bg-slate-50 text-neutral-mediumgray font-extrabold border-b border-slate-100 uppercase tracking-wider text-[9px]">
                     <th className="px-6 py-3">Product Name</th>
                     <th className="px-6 py-3 text-right">Clicks Incurred</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100 font-semibold text-slate-700">
                   {data.top_clicked_products.slice(0, 5).map((p, idx) => (
-                    <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
+                    <tr key={idx} className="hover:bg-slate-50/50 transition-all">
                       <td className="px-6 py-4 text-neutral-charcoal truncate max-w-[400px]">{p.title}</td>
                       <td className="px-6 py-4 text-right text-slate-800 font-bold">{(p.count ?? (p as any).click_count ?? 0)} clicks</td>
                     </tr>

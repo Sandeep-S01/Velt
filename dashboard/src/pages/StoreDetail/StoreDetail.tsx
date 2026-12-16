@@ -286,7 +286,7 @@ export const StoreDetail: React.FC = () => {
           </div>
           <h2 className="text-lg font-bold text-neutral-charcoal mb-2">Failed to load Storefront</h2>
           <p className="text-xs text-neutral-mediumgray mb-6">{error || 'The requested storefront could not be located.'}</p>
-          <Link to="/stores" className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-xl transition-colors">
+          <Link to="/stores" className="inline-flex items-center gap-1.5 px-4 py-2 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-xl transition-all">
             <ArrowLeft className="w-3.5 h-3.5" /> Back to My Stores
           </Link>
         </div>
@@ -412,16 +412,16 @@ const searchCatalog = async (userQuery) => {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm">
           <div className="space-y-1 flex-1">
             <div className="flex items-center gap-2">
-              <Link to="/stores" className="text-neutral-mediumgray hover:text-neutral-charcoal transition-colors">
+              <Link to="/stores" className="text-neutral-mediumgray hover:text-neutral-charcoal transition-all">
                 <ArrowLeft className="w-4 h-4" />
               </Link>
-              <span className="px-2 py-0.5 bg-brand/5 border border-brand/10 text-brand text-xs font-medium rounded-md">
+              <span className="px-2 py-0.5 bg-brand/5 border border-brand/10 text-brand text-[10px] uppercase font-bold rounded-md">
                 {store.platform} integration
               </span>
             </div>
-            <h1 className="text-2xl font-semibold text-neutral-charcoal tracking-tight">{store.name}</h1>
+            <h1 className="text-2xl font-black text-neutral-charcoal tracking-tight">{store.name}</h1>
             <p className="text-xs text-neutral-mediumgray">
-              Linked Platform Catalog Key: <code className="bg-slate-100 px-1.5 py-0.5 rounded text-xs font-mono font-bold text-slate-700">{store.id}</code>
+              Linked Platform Catalog Key: <code className="bg-slate-100 px-1.5 py-0.5 rounded text-[10px] font-mono font-bold text-slate-700">{store.id}</code>
             </p>
           </div>
 
@@ -431,27 +431,27 @@ const searchCatalog = async (userQuery) => {
                 type="button"
                 onClick={handleSyncNow}
                 disabled={syncing || store.index_status === 'indexing'}
-                className="inline-flex items-center gap-2 px-3 py-2 border border-slate-200 bg-white hover:border-brand/40 hover:text-brand rounded-xl text-xs font-bold text-slate-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 px-3 py-2 border border-slate-200 bg-white hover:border-brand/40 hover:text-brand rounded-xl text-xs font-bold text-slate-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${syncing || store.index_status === 'indexing' ? 'animate-spin' : ''}`} />
                 Sync now
               </button>
             )}
             <div className="px-4 first:pl-0">
-              <span className="text-[10px] font-medium text-neutral-mediumgray block">Vector Database Size</span>
-              <span className="text-2xl font-semibold text-neutral-charcoal mt-0.5">
+              <span className="text-[10px] uppercase font-bold tracking-wider text-neutral-mediumgray block">Vector Database Size</span>
+              <span className="text-2xl font-black text-neutral-charcoal mt-0.5">
                 {store.indexed_product_count || 0} <span className="text-xs font-semibold text-neutral-mediumgray">SKUs</span>
               </span>
             </div>
             <div className="pl-6">
-              <span className="text-[10px] font-medium text-neutral-mediumgray block">Catalog Status</span>
+              <span className="text-[10px] uppercase font-bold tracking-wider text-neutral-mediumgray block">Catalog Status</span>
               <div className="flex items-center gap-2 mt-1">
                 <span className={`w-2.5 h-2.5 rounded-full ${
                   store.index_status === 'ready' ? 'bg-green-500 shadow-sm shadow-green-200' :
                   store.index_status === 'indexing' ? 'bg-purple-500 animate-pulse' :
                   'bg-amber-400'
                 }`}></span>
-                <span className="text-xs font-semibold text-neutral-charcoal capitalize">
+                <span className="text-xs font-extrabold text-neutral-charcoal capitalize">
                   {store.index_status === 'ready' ? 'Ready' : store.index_status === 'indexing' ? 'Syncing...' : 'Pending Sync'}
                 </span>
               </div>
@@ -480,7 +480,7 @@ const searchCatalog = async (userQuery) => {
                 <p className="text-[11px] text-neutral-mediumgray leading-relaxed">
                   Platform integration database linked. Ready for initial upload ingestion.
                 </p>
-                <span className="inline-flex items-center text-xs font-bold text-green-600 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
+                <span className="inline-flex items-center text-[10px] font-bold text-green-600 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
                   Connected
                 </span>
               </div>
@@ -499,15 +499,15 @@ const searchCatalog = async (userQuery) => {
                   Ingest files to generate semantic vectors & build fast search embeddings.
                 </p>
                 {isSyncInProgress ? (
-                  <span className="inline-flex items-center text-xs font-bold text-purple-600 bg-purple-50 border border-purple-200 px-1.5 py-0.5 rounded animate-pulse">
+                  <span className="inline-flex items-center text-[10px] font-bold text-purple-600 bg-purple-50 border border-purple-200 px-1.5 py-0.5 rounded animate-pulse">
                     Vectorizing...
                   </span>
                 ) : store.indexed_product_count && store.indexed_product_count > 0 ? (
-                  <span className="inline-flex items-center text-xs font-bold text-green-600 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
+                  <span className="inline-flex items-center text-[10px] font-bold text-green-600 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
                     Indexed
                   </span>
                 ) : (
-                  <span className="inline-flex items-center text-xs font-bold text-amber-600 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
+                  <span className="inline-flex items-center text-[10px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded">
                     Awaiting Ingestion
                   </span>
                 )}
@@ -527,11 +527,11 @@ const searchCatalog = async (userQuery) => {
                   Add script bundle or widget builder components to launch search autocomplete on site.
                 </p>
                 {isCatalogReady ? (
-                  <span className="inline-flex items-center text-xs font-bold text-green-600 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
+                  <span className="inline-flex items-center text-[10px] font-bold text-green-600 bg-green-50 border border-green-200 px-1.5 py-0.5 rounded">
                     Widget Ready
                   </span>
                 ) : (
-                  <span className="inline-flex items-center text-xs font-bold text-slate-400 bg-slate-50 border border-slate-200/60 px-1.5 py-0.5 rounded">
+                  <span className="inline-flex items-center text-[10px] font-bold text-slate-400 bg-slate-50 border border-slate-200/60 px-1.5 py-0.5 rounded">
                     Inactive
                   </span>
                 )}
@@ -558,7 +558,7 @@ const searchCatalog = async (userQuery) => {
             </p>
             <div className="w-full bg-purple-100 rounded-full h-2 overflow-hidden">
               <div 
-                className="bg-brand h-full rounded-full transition-colors duration-700" 
+                className="bg-brand h-full rounded-full transition-all duration-700" 
                 style={{ width: `${store.index_progress_percent || 0}%` }}
               ></div>
             </div>
@@ -593,7 +593,7 @@ const searchCatalog = async (userQuery) => {
                 onDragLeave={handleDrag}
                 onDrop={handleDrop}
                 onClick={() => fileInputRef.current?.click()}
-                className={`border border-dashed rounded-xl p-8 text-center cursor-pointer transition-colors flex flex-col items-center justify-center space-y-3 ${
+                className={`border border-dashed rounded-xl p-8 text-center cursor-pointer transition-all flex flex-col items-center justify-center space-y-3 ${
                   dragActive 
                     ? 'border-brand bg-brand/5 shadow-inner' 
                     : 'border-slate-300/80 hover:border-brand/40 bg-slate-50/50 hover:bg-slate-50'
@@ -681,14 +681,14 @@ const searchCatalog = async (userQuery) => {
                       placeholder="Search title, SKU, brand..."
                       value={searchQuery}
                       onChange={(e) => setSearchQuery(e.target.value)}
-                      className="pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-brand rounded-xl text-xs text-slate-800 focus:outline-none transition-colors w-48 md:w-56"
+                      className="pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-brand rounded-xl text-xs text-slate-800 focus:outline-none transition-all w-48 md:w-56"
                     />
                   </div>
 
                   <select
                     value={categoryFilter}
                     onChange={(e) => setCategoryFilter(e.target.value)}
-                    className="px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-xl text-xs text-slate-800 focus:outline-none transition-colors cursor-pointer font-semibold capitalize animate-slide-up"
+                    className="px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 rounded-xl text-xs text-slate-800 focus:outline-none transition-all cursor-pointer font-semibold capitalize animate-slide-up"
                   >
                     {categories.map((cat) => (
                       <option key={cat} value={cat}>
@@ -717,18 +717,18 @@ const searchCatalog = async (userQuery) => {
                   <table className="w-full text-left text-xs border-collapse">
                     <thead>
                       <tr className="bg-slate-50 border-b border-slate-100 font-bold text-neutral-mediumgray">
-                        <th className="px-6 py-3 font-semibold text-xs">SKU / ID</th>
-                        <th className="px-6 py-3 font-semibold text-xs">Item</th>
-                        <th className="px-6 py-3 font-semibold text-xs">Category</th>
-                        <th className="px-6 py-3 font-semibold text-xs">Brand</th>
-                        <th className="px-6 py-3 font-semibold text-xs">Status</th>
-                        <th className="px-6 py-3 font-semibold text-xs text-right">Price</th>
+                        <th className="px-6 py-3 font-extrabold uppercase tracking-wider text-[10px]">SKU / ID</th>
+                        <th className="px-6 py-3 font-extrabold uppercase tracking-wider text-[10px]">Item</th>
+                        <th className="px-6 py-3 font-extrabold uppercase tracking-wider text-[10px]">Category</th>
+                        <th className="px-6 py-3 font-extrabold uppercase tracking-wider text-[10px]">Brand</th>
+                        <th className="px-6 py-3 font-extrabold uppercase tracking-wider text-[10px]">Status</th>
+                        <th className="px-6 py-3 font-extrabold uppercase tracking-wider text-[10px] text-right">Price</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
                       {filteredProducts.slice(0, 15).map((prod) => (
-                        <tr key={prod.id} className="hover:bg-slate-50/50 transition-colors">
-                          <td className="px-6 py-4 font-mono font-bold text-xs text-neutral-mediumgray">{prod.id}</td>
+                        <tr key={prod.id} className="hover:bg-slate-50/50 transition-all">
+                          <td className="px-6 py-4 font-mono font-bold text-[10px] text-neutral-mediumgray">{prod.id}</td>
                           <td className="px-6 py-4">
                             <div className="flex items-center gap-3">
                               {prod.image_url ? (
@@ -744,7 +744,7 @@ const searchCatalog = async (userQuery) => {
                           <td className="px-6 py-4 font-semibold text-neutral-mediumgray capitalize">{prod.category || '--'}</td>
                           <td className="px-6 py-4 text-neutral-mediumgray">{prod.brand || '--'}</td>
                           <td className="px-6 py-4">
-                            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-xs font-bold bg-green-50 text-green-700 border border-green-200">
+                            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-green-50 text-green-700 border border-green-200">
                               <span className="w-1.5 h-1.5 bg-green-500 rounded-full"></span> Indexed
                             </span>
                           </td>
@@ -785,7 +785,7 @@ const searchCatalog = async (userQuery) => {
                   <div className="bg-slate-800 p-0.5 rounded-lg border border-slate-700 flex">
                     <button
                       onClick={() => setEnvMode('production')}
-                      className={`px-2 py-0.5 text-xs font-semibold rounded-md transition-colors ${
+                      className={`px-2 py-0.5 text-[9px] font-extrabold rounded-md uppercase tracking-wider transition-all ${
                         envMode === 'production' 
                           ? 'bg-brand text-white shadow-sm' 
                           : 'text-slate-400 hover:text-white'
@@ -795,7 +795,7 @@ const searchCatalog = async (userQuery) => {
                     </button>
                     <button
                       onClick={() => setEnvMode('development')}
-                      className={`px-2 py-0.5 text-xs font-semibold rounded-md transition-colors ${
+                      className={`px-2 py-0.5 text-[9px] font-extrabold rounded-md uppercase tracking-wider transition-all ${
                         envMode === 'development' 
                           ? 'bg-brand text-white shadow-sm' 
                           : 'text-slate-400 hover:text-white'
@@ -816,9 +816,9 @@ const searchCatalog = async (userQuery) => {
                   <button
                     key={tab}
                     onClick={() => setActiveSnippetTab(tab)}
-                    className={`pb-2 px-1 text-xs font-bold transition-colors border-b-2 uppercase tracking-wide cursor-pointer ${
+                    className={`pb-2 px-1 text-xs font-bold transition-all border-b-2 uppercase tracking-wide cursor-pointer ${
                       activeSnippetTab === tab 
-                        ? 'border-brand text-brand-light font-semibold' 
+                        ? 'border-brand text-brand-light font-extrabold' 
                         : 'border-transparent text-slate-400 hover:text-slate-200'
                     }`}
                   >
@@ -831,7 +831,7 @@ const searchCatalog = async (userQuery) => {
               <div className="relative min-w-0 group">
                 <button
                   onClick={() => triggerCopy(getEmbedCode(activeSnippetTab), 'snippet')}
-                  className="absolute right-3 top-3 z-10 p-2 bg-slate-800/95 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white border border-slate-700 transition-colors cursor-pointer shadow-lg"
+                  className="absolute right-3 top-3 z-10 p-2 bg-slate-800/95 hover:bg-slate-700 rounded-lg text-slate-300 hover:text-white border border-slate-700 transition-all cursor-pointer shadow-lg"
                   aria-label="Copy embed snippet"
                 >
                   {copiedText === 'snippet' ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -844,7 +844,7 @@ const searchCatalog = async (userQuery) => {
 
               <form onSubmit={handleTestSearch} className="space-y-3 border-t border-slate-800/80 pt-4">
                 <div>
-                  <label htmlFor="widget-test-query" className="text-[10px] font-bold text-slate-300">
+                  <label htmlFor="widget-test-query" className="text-[10px] font-bold text-slate-300 uppercase tracking-wider">
                     Verify live search
                   </label>
                   <p className="text-[10px] text-slate-400 mt-1">
@@ -891,12 +891,12 @@ const searchCatalog = async (userQuery) => {
                 )}
               </form>
 
-              <div className="pt-3 flex flex-col sm:flex-row sm:justify-between gap-3 text-xs text-slate-400 border-t border-slate-800/80">
-                <Link to={`/stores/${store.id}/settings`} className="flex items-center gap-1 hover:text-white font-bold transition-colors text-brand-light">
+              <div className="pt-3 flex flex-col sm:flex-row sm:justify-between gap-3 text-[10px] text-slate-400 border-t border-slate-800/80">
+                <Link to={`/stores/${store.id}/settings`} className="flex items-center gap-1 hover:text-white font-bold transition-all text-brand-light">
                   <span>Customizer widget UI settings</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
-                <Link to="/docs" className="flex items-center gap-1 hover:text-white font-bold transition-colors">
+                <Link to="/docs" className="flex items-center gap-1 hover:text-white font-bold transition-all">
                   <span>Open API Specs</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
@@ -935,7 +935,7 @@ const searchCatalog = async (userQuery) => {
               ) : (
                 <div className="space-y-3">
                   {apiKeys.slice(0, 2).map((keyObj) => (
-                    <div key={keyObj.id} className="p-3 border border-slate-200 rounded-xl space-y-2 relative bg-slate-50/40 hover:border-brand/40 transition-colors">
+                    <div key={keyObj.id} className="p-3 border border-slate-200 rounded-xl space-y-2 relative bg-slate-50/40 hover:border-brand/40 transition-all">
                       <div className="flex items-center justify-between pr-8">
                         <span className="text-[11px] font-bold text-slate-800 truncate">{keyObj.name}</span>
                         <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 bg-green-50 text-green-700 rounded border border-green-200 shrink-0">
@@ -944,12 +944,12 @@ const searchCatalog = async (userQuery) => {
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <div className="font-mono text-xs bg-white border border-slate-200 px-2 py-1 rounded text-slate-700 select-all overflow-x-auto flex-1">
+                        <div className="font-mono text-[10px] bg-white border border-slate-200 px-2 py-1 rounded text-slate-700 select-all overflow-x-auto flex-1">
                           {showApiKey && keyObj.key ? keyObj.key : `${keyObj.key_prefix}************************`}
                         </div>
                         <button
                           onClick={() => setShowApiKey(!showApiKey)}
-                          className="p-1.5 hover:bg-slate-100 rounded-lg text-neutral-mediumgray hover:text-slate-800 border border-slate-200 bg-white transition-colors cursor-pointer shrink-0"
+                          className="p-1.5 hover:bg-slate-100 rounded-lg text-neutral-mediumgray hover:text-slate-800 border border-slate-200 bg-white transition-all cursor-pointer shrink-0"
                           title={showApiKey ? 'Hide credentials' : 'Show credentials'}
                         >
                           {showApiKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
@@ -957,7 +957,7 @@ const searchCatalog = async (userQuery) => {
                         <button
                           onClick={() => keyObj.key && triggerCopy(keyObj.key, `key-${keyObj.id}`)}
                           disabled={!keyObj.key}
-                          className="p-1.5 hover:bg-slate-100 rounded-lg text-neutral-mediumgray hover:text-slate-800 border border-slate-200 bg-white transition-colors cursor-pointer shrink-0"
+                          className="p-1.5 hover:bg-slate-100 rounded-lg text-neutral-mediumgray hover:text-slate-800 border border-slate-200 bg-white transition-all cursor-pointer shrink-0"
                           title="Copy API key"
                         >
                           {copiedText === `key-${keyObj.id}` ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
@@ -967,7 +967,7 @@ const searchCatalog = async (userQuery) => {
                   ))}
 
                   {apiKeys.length > 2 && (
-                    <Link to={`/stores/${store.id}/keys`} className="block text-center text-xs font-bold text-neutral-mediumgray hover:text-slate-800 bg-slate-50 border border-slate-200/60 rounded-lg py-1.5 hover:bg-slate-100 transition-colors">
+                    <Link to={`/stores/${store.id}/keys`} className="block text-center text-[10px] font-bold text-neutral-mediumgray hover:text-slate-800 bg-slate-50 border border-slate-200/60 rounded-lg py-1.5 hover:bg-slate-100 transition-all">
                       View all {apiKeys.length} generated credentials
                     </Link>
                   )}

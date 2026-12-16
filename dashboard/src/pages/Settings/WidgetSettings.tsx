@@ -165,15 +165,15 @@ export const WidgetSettings: React.FC = () => {
               <Link
                 to={`/stores/${store?.id}`}
                 aria-label="Back to store overview"
-                className="text-neutral-mediumgray hover:text-neutral-charcoal transition-colors"
+                className="text-neutral-mediumgray hover:text-neutral-charcoal transition-all"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               </Link>
-              <span className="text-[10px] text-neutral-mediumgray font-medium">
+              <span className="text-[10px] text-neutral-mediumgray uppercase font-bold tracking-wider">
                 Store Customizer Studio
               </span>
             </div>
-            <h1 className="text-2xl font-semibold text-neutral-charcoal tracking-tight">Widget Builder</h1>
+            <h1 className="text-2xl font-black text-neutral-charcoal tracking-tight">Widget Builder</h1>
             <p className="text-xs text-neutral-mediumgray">Design, brand, and preview custom floating search overlays live.</p>
           </div>
         </div>
@@ -192,16 +192,16 @@ export const WidgetSettings: React.FC = () => {
               
               {/* Theme Selection */}
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-neutral-mediumgray">
+                <label className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
                   Interface Mode
                 </label>
                 <div className="grid grid-cols-2 gap-4">
                   <button
                     type="button"
                     onClick={() => setConfig({ ...config, theme: 'light' })}
-                    className={`min-h-11 px-3 py-2.5 rounded-xl border text-xs font-bold transition-colors inline-flex items-center justify-center gap-2 ${
+                    className={`min-h-11 px-3 py-2.5 rounded-xl border text-xs font-bold transition-all inline-flex items-center justify-center gap-2 ${
                       config.theme === 'light'
-                        ? 'border-brand bg-brand/5 text-brand'
+                        ? 'border-brand bg-brand/5 text-brand shadow-sm shadow-brand/5'
                         : 'border-slate-200 hover:border-slate-300 bg-slate-50/50 text-neutral-darkgray'
                     }`}
                   >
@@ -211,9 +211,9 @@ export const WidgetSettings: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setConfig({ ...config, theme: 'dark' })}
-                    className={`min-h-11 px-3 py-2.5 rounded-xl border text-xs font-bold transition-colors inline-flex items-center justify-center gap-2 ${
+                    className={`min-h-11 px-3 py-2.5 rounded-xl border text-xs font-bold transition-all inline-flex items-center justify-center gap-2 ${
                       config.theme === 'dark'
-                        ? 'border-brand bg-brand/5 text-brand'
+                        ? 'border-brand bg-brand/5 text-brand shadow-sm shadow-brand/5'
                         : 'border-slate-200 hover:border-slate-300 bg-slate-50/50 text-neutral-darkgray'
                     }`}
                   >
@@ -225,7 +225,7 @@ export const WidgetSettings: React.FC = () => {
 
               {/* Theme Presets */}
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-neutral-mediumgray">
+                <label className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
                   Styling Theme Preset
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -243,7 +243,7 @@ export const WidgetSettings: React.FC = () => {
                           setConfig({ ...config, primary_color: '#4f46e5' });
                         }
                       }}
-                      className={`px-2 py-2 rounded-lg border text-[11px] font-semibold text-center transition-colors capitalize ${
+                      className={`px-2 py-2 rounded-lg border text-[11px] font-semibold text-center transition-all capitalize ${
                         themePreset === preset
                           ? 'border-slate-800 bg-slate-50 text-slate-900 font-bold'
                           : 'border-slate-200 hover:border-slate-300 text-slate-500'
@@ -258,10 +258,10 @@ export const WidgetSettings: React.FC = () => {
               {/* Accent Color */}
               <div className="space-y-2">
                 <div className="flex justify-between items-center">
-                  <label htmlFor="widget-accent-hex" className="block text-xs font-bold text-neutral-mediumgray">
+                  <label htmlFor="widget-accent-hex" className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
                     Accent Color
                   </label>
-                  <span className="font-mono text-xs font-bold text-neutral-mediumgray">{config.primary_color}</span>
+                  <span className="font-mono text-[10px] font-bold text-neutral-mediumgray">{config.primary_color}</span>
                 </div>
                 <div className="flex gap-3">
                   <input
@@ -277,14 +277,14 @@ export const WidgetSettings: React.FC = () => {
                     value={config.primary_color}
                     onChange={(e) => setConfig({ ...config, primary_color: e.target.value })}
                     placeholder="#863BFF"
-                    className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-brand rounded-xl text-xs text-neutral-charcoal focus:outline-none transition-colors font-semibold"
+                    className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-brand rounded-xl text-xs text-neutral-charcoal focus:outline-none transition-all font-semibold"
                   />
                 </div>
               </div>
 
               {/* Corner Roundness */}
               <div className="space-y-2">
-                <label className="block text-xs font-bold text-neutral-mediumgray">
+                <label className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
                   Corner Roundness (Border Radius)
                 </label>
                 <div className="grid grid-cols-3 gap-2">
@@ -293,7 +293,7 @@ export const WidgetSettings: React.FC = () => {
                       key={r}
                       type="button"
                       onClick={() => setConfig({ ...config, border_radius: r })}
-                      className={`px-2 py-2 rounded-lg border text-[11px] font-semibold text-center transition-colors uppercase ${
+                      className={`px-2 py-2 rounded-lg border text-[11px] font-semibold text-center transition-all uppercase ${
                         config.border_radius === r
                           ? 'border-slate-800 bg-slate-50 text-slate-900 font-bold'
                           : 'border-slate-200 hover:border-slate-300 text-slate-500'
@@ -307,7 +307,7 @@ export const WidgetSettings: React.FC = () => {
 
               {/* Input Placeholder Text */}
               <div className="space-y-2">
-                <label htmlFor="widget-placeholder-text" className="block text-xs font-bold text-neutral-mediumgray">
+                <label htmlFor="widget-placeholder-text" className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
                   Search Placeholder Text
                 </label>
                 <input
@@ -317,20 +317,20 @@ export const WidgetSettings: React.FC = () => {
                   onChange={(e) => setConfig({ ...config, placeholder_text: e.target.value })}
                   maxLength={100}
                   placeholder="Search store catalog..."
-                  className="block w-full px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-brand rounded-xl text-xs text-neutral-charcoal focus:outline-none transition-colors font-semibold"
+                  className="block w-full px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-brand rounded-xl text-xs text-neutral-charcoal focus:outline-none transition-all font-semibold"
                 />
               </div>
 
               {/* Floating Widget Position */}
               <div className="space-y-2">
-                <label htmlFor="widget-position" className="block text-xs font-bold text-neutral-mediumgray">
+                <label htmlFor="widget-position" className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
                   Floating Widget Position
                 </label>
                 <select
                   id="widget-position"
                   value={config.position}
                   onChange={(e) => setConfig({ ...config, position: e.target.value })}
-                  className="block w-full px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-brand rounded-xl text-xs text-neutral-charcoal focus:outline-none transition-colors cursor-pointer font-semibold"
+                  className="block w-full px-3 py-2 bg-slate-50 border border-slate-200 hover:border-slate-300 focus:border-brand rounded-xl text-xs text-neutral-charcoal focus:outline-none transition-all cursor-pointer font-semibold"
                 >
                   <option value="bottom-right">Bottom Right of Screen</option>
                   <option value="bottom-left">Bottom Left of Screen</option>
@@ -339,7 +339,7 @@ export const WidgetSettings: React.FC = () => {
 
               {/* Display Options Flags */}
               <div className="space-y-3 pt-2">
-                <label className="block text-xs font-bold text-neutral-mediumgray">
+                <label className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
                   Interface Components
                 </label>
                 
@@ -369,10 +369,10 @@ export const WidgetSettings: React.FC = () => {
 
               <div className="space-y-4 pt-5 border-t border-slate-100">
                 <div>
-                  <label htmlFor="relevance-threshold" className="block text-xs font-bold text-neutral-mediumgray">
+                  <label htmlFor="relevance-threshold" className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
                     Minimum Relevance: {Math.round(searchConfig.min_score_threshold * 100)}%
                   </label>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                  <p className="mt-1 text-[10px] leading-relaxed text-slate-500">
                     Results below this semantic match score are omitted. Lower values return more products.
                   </p>
                 </div>
@@ -401,7 +401,7 @@ export const WidgetSettings: React.FC = () => {
                   />
                   <span>
                     Exclude out-of-stock products
-                    <span className="block mt-0.5 text-xs font-medium text-slate-500">
+                    <span className="block mt-0.5 text-[10px] font-medium text-slate-500">
                       Applies to widget, API, preview, and natural-language searches.
                     </span>
                   </span>
@@ -430,7 +430,7 @@ export const WidgetSettings: React.FC = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-4 py-2 bg-brand hover:bg-brand-dark text-white font-bold text-xs rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
+                className="px-4 py-2 bg-brand hover:bg-brand-dark text-white font-bold text-xs rounded-xl transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-50"
               >
                 {saving ? (
                   <>
@@ -458,7 +458,7 @@ export const WidgetSettings: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setPreviewDevice('desktop')}
-                  className={`p-1.5 rounded-md transition-colors ${
+                  className={`p-1.5 rounded-md transition-all ${
                     previewDevice === 'desktop' ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-400 hover:text-slate-700'
                   }`}
                   title="Desktop Preview"
@@ -468,7 +468,7 @@ export const WidgetSettings: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setPreviewDevice('mobile')}
-                  className={`p-1.5 rounded-md transition-colors ${
+                  className={`p-1.5 rounded-md transition-all ${
                     previewDevice === 'mobile' ? 'bg-white text-slate-800 shadow-sm' : 'text-slate-400 hover:text-slate-700'
                   }`}
                   title="Mobile Preview"
@@ -479,11 +479,11 @@ export const WidgetSettings: React.FC = () => {
             </div>
 
             {/* Dynamic Sized Container Frame */}
-            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 sm:p-6 xl:p-8 flex items-center justify-center min-h-[430px] sm:min-h-[500px] transition-colors overflow-hidden">
+            <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 sm:p-6 xl:p-8 flex items-center justify-center min-h-[430px] sm:min-h-[500px] transition-all overflow-hidden">
               
               {/* Outer Viewport Box */}
               <div 
-                className={`border shadow-xl transition-colors flex flex-col justify-between overflow-hidden ${
+                className={`border shadow-xl transition-all flex flex-col justify-between overflow-hidden ${
                   previewDevice === 'mobile' 
                     ? 'w-full max-w-[320px] h-[450px] rounded-2xl'
                     : 'w-full max-w-lg h-[400px] rounded-xl'
@@ -529,13 +529,13 @@ export const WidgetSettings: React.FC = () => {
                     <div className={`border p-3 space-y-2 shadow-sm ${getRadiusClass()} ${
                       config.theme === 'dark' ? 'bg-slate-900/60 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-600'
                     }`}>
-                      <div className={`font-semibold text-xs ${
+                      <div className={`font-extrabold text-[9px] uppercase tracking-wider ${
                         config.theme === 'dark' ? 'text-slate-400' : 'text-neutral-mediumgray'
                       }`}>Matched Autocomplete Intent</div>
                       
                       <div className="flex flex-wrap gap-1.5 pt-0.5">
                         <span 
-                          className={`inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full border shadow-sm ${
+                          className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border shadow-sm ${
                             config.theme === 'dark'
                               ? 'bg-slate-800 border-slate-700 text-slate-100'
                               : 'bg-white border-slate-200/80 text-slate-700'
@@ -545,7 +545,7 @@ export const WidgetSettings: React.FC = () => {
                           Category: Shoes
                         </span>
                         <span 
-                          className={`inline-flex items-center gap-1 text-xs font-bold px-2 py-0.5 rounded-full border shadow-sm ${
+                          className={`inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full border shadow-sm ${
                             config.theme === 'dark'
                               ? 'bg-slate-800 border-slate-700 text-slate-100'
                               : 'bg-white border-slate-200/80 text-slate-700'
@@ -577,7 +577,7 @@ export const WidgetSettings: React.FC = () => {
                       <div className="flex items-center justify-between">
                         {config.show_price && (
                           <div
-                            className="font-semibold text-xs"
+                            className="font-extrabold text-xs"
                             style={{ color: config.theme === 'dark' ? '#c4b5fd' : config.primary_color }}
                           >
                             $129.99
@@ -585,7 +585,7 @@ export const WidgetSettings: React.FC = () => {
                         )}
                         
                         <span 
-                          className="inline-flex items-center text-xs px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wide"
+                          className="inline-flex items-center text-[9px] px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wide"
                           style={{ 
                             color: config.theme === 'dark' ? '#c4b5fd' : config.primary_color, 
                             backgroundColor: config.theme === 'dark' ? 'rgba(167, 139, 250, 0.16)' : `${config.primary_color}10`, 
@@ -603,7 +603,7 @@ export const WidgetSettings: React.FC = () => {
                 {/* Simulated Floating widget launcher button */}
                 <div className="p-4 flex justify-end shrink-0 border-t border-slate-100/50">
                   <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-lg cursor-pointer transform hover:scale-105 transition-colors text-xs"
+                    className="w-10 h-10 rounded-full flex items-center justify-center text-white shadow-lg cursor-pointer transform hover:scale-105 transition-all text-xs"
                     style={{
                       backgroundColor: config.primary_color,
                       alignSelf: config.position === 'bottom-right' ? 'flex-end' : 'flex-start',
