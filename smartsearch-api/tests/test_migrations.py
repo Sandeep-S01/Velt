@@ -45,3 +45,23 @@ def test_ensure_production_schema_skips_stamp_when_alembic_version_present():
     mock_stamp.assert_not_called()
     mock_upgrade.assert_called_once()
     assert mock_upgrade.call_args.args[1] == "head"
+
+
+def test_ensure_production_schema_drops_empty_legacy_tables_even_if_stamped():
+    fake = _fake_inspector(
+        {"alembic_version", "users", "stores", "products", "webhook_events"},
+        {"id", "name", "index_status"},
+    )
+    with (
+        patch("app.core.migrations.inspect", return_value=fake),
+        patch("app.core.migrations._drop_empty_legacy_table") as mock_drop,
+        patch("app.core.migrations.command.stamp") as mock_stamp,
+        patch("app.core.migrations.command.upgrade") as mock_upgrade,
+    ):
+        ensure_production_schema(object(), "postgresql://user:pass@localhost/velt")
+
+    mock_drop.assert_called_once()
+    assert mock_drop.call_args.args[1] == "webhook_events"
+    mock_stamp.assert_not_called()
+    mock_upgrade.assert_called_once()
+    assert mock_upgrade.call_args.args[1] == "head"

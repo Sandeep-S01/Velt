@@ -42,15 +42,16 @@ def ensure_production_schema(db_engine: Engine, database_url: str) -> None:
         table_names = set(inspector.get_table_names())
         cfg = _build_alembic_config(database_url)
 
-        if "alembic_version" not in table_names and "stores" in table_names:
+        if "stores" in table_names:
             store_columns = {col["name"] for col in inspector.get_columns("stores")}
             if "owner_user_id" not in store_columns:
                 for extra_table in ("search_click_events", "webhook_events"):
                     if extra_table in table_names:
                         _drop_empty_legacy_table(db_engine, extra_table)
-                baseline = "7dd933600ef3" if "index_status" in store_columns else "bba021409edf"
-                logger.info("Stamping legacy pre-Alembic database at revision %s", baseline)
-                command.stamp(cfg, baseline)
+                if "alembic_version" not in table_names:
+                    baseline = "7dd933600ef3" if "index_status" in store_columns else "bba021409edf"
+                    logger.info("Stamping legacy pre-Alembic database at revision %s", baseline)
+                    command.stamp(cfg, baseline)
 
         command.upgrade(cfg, "head")
         logger.info("Database schema is up to date at Alembic head.")
