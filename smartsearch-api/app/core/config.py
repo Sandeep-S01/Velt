@@ -79,6 +79,7 @@ class Settings(BaseSettings):
     MINIO_SECRET_KEY: str = os.getenv("MINIO_SECRET_KEY", "minioadmin")
     MINIO_USE_SSL: bool = os.getenv("MINIO_USE_SSL", "false").lower() == "true"
     MINIO_BUCKET_NAME: str = os.getenv("MINIO_BUCKET_NAME", "smartsearch-uploads")
+    MINIO_REGION: str = os.getenv("MINIO_REGION", "")
     ALLOW_LOCAL_STORAGE_FALLBACK: bool = os.getenv(
         "ALLOW_LOCAL_STORAGE_FALLBACK", "true"
     ).lower() == "true"

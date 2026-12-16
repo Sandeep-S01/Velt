@@ -13,6 +13,17 @@ from app.core.config import settings
 
 logger = logging.getLogger(__name__)
 
+def _build_endpoint_url(endpoint: str, use_ssl: bool) -> str:
+    """Normalize host/path S3 endpoints even if a scheme was pasted into MINIO_ENDPOINT."""
+    cleaned = endpoint.strip()
+    for prefix in ("https://", "http://"):
+        if cleaned.lower().startswith(prefix):
+            cleaned = cleaned[len(prefix):]
+            break
+    scheme = "https" if use_ssl else "http"
+    return f"{scheme}://{cleaned.rstrip('/')}"
+
+
 class StorageClient:
     def __init__(self):
         self.bucket_name = settings.MINIO_BUCKET_NAME
@@ -22,27 +33,36 @@ class StorageClient:
 
         # Try to initialize boto3 S3 client
         try:
-            # We configure MinIO as an S3 compatible service
-            self.s3 = boto3.client(
-                "s3",
-                endpoint_url=f"http://{settings.MINIO_ENDPOINT}" if not settings.MINIO_USE_SSL else f"https://{settings.MINIO_ENDPOINT}",
-                aws_access_key_id=settings.MINIO_ACCESS_KEY,
-                aws_secret_access_key=settings.MINIO_SECRET_KEY,
-                config=Config(signature_version="s3v4"),
-                verify=True,
-            )
-            # Test connection by listing buckets or checking head
-            self.s3.list_buckets()
-            logger.info("MinIO/S3 connection established successfully.")
-            
-            # Ensure bucket exists
+            # Configure S3-compatible object storage (MinIO, R2, Supabase S3, or AWS S3)
+            client_kwargs = {
+                "endpoint_url": _build_endpoint_url(settings.MINIO_ENDPOINT, settings.MINIO_USE_SSL),
+                "aws_access_key_id": settings.MINIO_ACCESS_KEY,
+                "aws_secret_access_key": settings.MINIO_SECRET_KEY,
+                "config": Config(signature_version="s3v4", s3={"addressing_style": "path"}),
+                "verify": True,
+            }
+            region = (getattr(settings, "MINIO_REGION", "") or "").strip()
+            if region:
+                client_kwargs["region_name"] = region
+
+            self.s3 = boto3.client("s3", **client_kwargs)
+            logger.info("MinIO/S3 client initialized successfully.")
+
+            # Verify bucket access first; only create if missing
             try:
-                self.s3.create_bucket(Bucket=self.bucket_name)
-                logger.info(f"Created MinIO bucket: '{self.bucket_name}'")
-            except ClientError as e:
-                # If bucket already exists, that's fine
-                if e.response['Error']['Code'] not in ('BucketAlreadyExists', 'BucketAlreadyOwnedByYou'):
-                    raise e
+                self.s3.head_bucket(Bucket=self.bucket_name)
+            except ClientError as head_err:
+                code = str(head_err.response.get("Error", {}).get("Code", ""))
+                http_status = head_err.response.get("ResponseMetadata", {}).get("HTTPStatusCode")
+                if code not in ("404", "NoSuchBucket", "NotFound") and http_status != 404:
+                    raise head_err
+                try:
+                    self.s3.create_bucket(Bucket=self.bucket_name)
+                    logger.info(f"Created MinIO bucket: '{self.bucket_name}'")
+                except ClientError as create_err:
+                    create_code = create_err.response.get("Error", {}).get("Code")
+                    if create_code not in ("BucketAlreadyExists", "BucketAlreadyOwnedByYou"):
+                        raise create_err
         except Exception as e:
             if not settings.ALLOW_LOCAL_STORAGE_FALLBACK:
                 raise RuntimeError("Object storage is required but unavailable") from e
