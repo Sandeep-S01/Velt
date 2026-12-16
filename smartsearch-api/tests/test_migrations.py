@@ -14,16 +14,19 @@ def _fake_inspector(tables: set[str], store_columns: set[str] | None = None):
 
 def test_ensure_production_schema_stamps_legacy_7dd_before_upgrade():
     fake = _fake_inspector(
-        {"users", "stores", "products"},
+        {"users", "stores", "products", "webhook_events"},
         {"id", "name", "index_status"},
     )
     with (
         patch("app.core.migrations.inspect", return_value=fake),
+        patch("app.core.migrations._drop_empty_legacy_table") as mock_drop,
         patch("app.core.migrations.command.stamp") as mock_stamp,
         patch("app.core.migrations.command.upgrade") as mock_upgrade,
     ):
         ensure_production_schema(object(), "postgresql://user:pass@localhost/velt")
 
+    mock_drop.assert_called_once()
+    assert mock_drop.call_args.args[1] == "webhook_events"
     mock_stamp.assert_called_once()
     assert mock_stamp.call_args.args[1] == "7dd933600ef3"
     mock_upgrade.assert_called_once()
