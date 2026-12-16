@@ -17,8 +17,9 @@ from starlette.responses import Response
 
 from app.core.cors import SplitCORSMiddleware
 
-from app.core.database import create_tables, get_redis
+from app.core.database import create_tables, engine, get_redis
 from app.core.config import settings
+from app.core.migrations import ensure_production_schema
 from app.core.middleware import RateLimitMiddleware
 from app.core.observability import REQUEST_COUNT, REQUEST_LATENCY, configure_logging
 from app.api.v1 import api_router
@@ -32,7 +33,9 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
     """Application lifespan events."""
     # Startup
     logger.info("Starting up SmartSearch API...")
-    if not settings.is_production:
+    if settings.is_production and not settings.TESTING:
+        ensure_production_schema(engine, settings.DATABASE_URL)
+    elif not settings.is_production:
         create_tables()
         logger.info("Development database tables created/verified")
 

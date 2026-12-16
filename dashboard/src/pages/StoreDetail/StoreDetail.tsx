@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { api, API_BASE_URL, getApiDocsUrl, WIDGET_SCRIPT_URL } from '../../lib/api';
+import { api, API_BASE_URL, WIDGET_SCRIPT_URL } from '../../lib/api';
 
 import { Layout } from '../../components/Layout';
 import type { StoreModel } from '../Stores/StoreList';
@@ -896,10 +896,10 @@ const searchCatalog = async (userQuery) => {
                   <span>Customizer widget UI settings</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </Link>
-                 <a href={getApiDocsUrl()} target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-white font-bold transition-all">
+                <Link to="/docs" className="flex items-center gap-1 hover:text-white font-bold transition-all">
                   <span>Open API Specs</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
-                </a>
+                </Link>
 
               </div>
             </div>

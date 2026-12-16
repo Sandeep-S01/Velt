@@ -9,6 +9,7 @@ const publicRoutes = [
   { path: '/terms', name: 'terms of service' },
   { path: '/data-retention', name: 'data retention policy' },
   { path: '/support', name: 'support' },
+  { path: '/docs', name: 'api documentation' },
 ];
 
 for (const route of publicRoutes) {

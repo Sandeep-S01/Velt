@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import { useAuth } from '../contexts/useAuth';
-import { getApiDocsUrl } from '../lib/api';
 
 import { VeltLogo } from './VeltLogo';
 import {
@@ -251,15 +250,17 @@ export const Layout: React.FC<LayoutProps> = ({
               <div className="px-3 py-1 text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
                 Developer
               </div>
-              <a
-                href={getApiDocsUrl()}
-                target="_blank"
-                rel="noreferrer"
-                className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold text-neutral-mediumgray hover:bg-slate-50 hover:text-neutral-charcoal transition-all"
+              <Link
+                to="/docs"
+                className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all ${
+                  isActive('/docs')
+                    ? 'bg-brand text-white shadow-md shadow-brand/10'
+                    : 'text-neutral-mediumgray hover:bg-slate-50 hover:text-neutral-charcoal'
+                }`}
               >
                 <BookOpen className="w-4 h-4" />
                 Documentation API
-              </a>
+              </Link>
               <div className="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-neutral-mediumgray hover:bg-slate-50 hover:text-neutral-charcoal cursor-default select-none">
                 <div className="flex items-center gap-3">
                   <Globe className="w-4 h-4" />

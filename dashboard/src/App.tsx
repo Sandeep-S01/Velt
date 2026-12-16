@@ -11,6 +11,7 @@ import { WidgetSettings } from './pages/Settings/WidgetSettings';
 import { Analytics } from './pages/Analytics/Analytics';
 import { ApiKeys } from './pages/Settings/ApiKeys';
 import { NotFound } from './pages/NotFound';
+import { Docs } from './pages/Docs';
 import { DataRetentionPolicy, PrivacyPolicy, SupportAndIncidents, TermsOfService } from './pages/Policies';
 
 // Route guards to protect console panel URL scopes
@@ -55,6 +56,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/terms': 'Terms of Service — Velt',
   '/data-retention': 'Data Retention Policy — Velt',
   '/support': 'Support and Incidents — Velt',
+  '/docs': 'API & Widget Docs — Velt',
   '/stores': 'My Stores — Velt Console',
 };
 
@@ -83,6 +85,7 @@ const AppRoutes: React.FC = () => {
       <Route path="/terms" element={<TermsOfService />} />
       <Route path="/data-retention" element={<DataRetentionPolicy />} />
       <Route path="/support" element={<SupportAndIncidents />} />
+      <Route path="/docs" element={<Docs />} />
       <Route
         path="/login"
         element={

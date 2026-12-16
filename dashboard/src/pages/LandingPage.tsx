@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/useAuth';
-import { API_BASE_URL, api, getApiDocsUrl, WIDGET_SCRIPT_URL } from '../lib/api';
+import { API_BASE_URL, api, WIDGET_SCRIPT_URL } from '../lib/api';
 import { VeltLogo } from '../components/VeltLogo';
 import {
   AlertTriangle,
@@ -13,7 +13,6 @@ import {
   Copy,
   Cpu,
   Database,
-  ExternalLink,
   Layers,
   LayoutGrid,
   Menu,
@@ -259,7 +258,7 @@ export const LandingPage: React.FC = () => {
 
             <div className="lg:col-span-5">
               <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
-                <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                   <span className="text-xs font-extrabold uppercase tracking-wider text-neutral-charcoal">
                     Query Architecture
                   </span>
@@ -782,7 +781,7 @@ export const LandingPage: React.FC = () => {
             <div className="space-y-3">
               <h3 className="text-xs font-extrabold text-neutral-charcoal uppercase tracking-wider">Developers</h3>
               <ul className="space-y-2 text-xs font-semibold">
-                <li><a className="hover:text-brand-dark inline-flex items-center gap-1" href={getApiDocsUrl()} target="_blank" rel="noreferrer">API Documentation <ExternalLink className="w-3 h-3" aria-hidden="true" /></a></li>
+                <li><Link className="hover:text-brand-dark" to="/docs">API Documentation</Link></li>
                 <li><a className="hover:text-brand-dark" href="#sdk">Widget setup</a></li>
                 <li><a className="hover:text-brand-dark" href="#demo">Live API demo</a></li>
               </ul>
