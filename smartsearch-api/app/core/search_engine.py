@@ -102,21 +102,30 @@ class SemanticSearchEngine:
             collection_name: Name of the ChromaDB collection.
         """
         self.model_name = model_name
+        self.embedding_provider = os.getenv("EMBEDDING_PROVIDER", "auto").strip().lower() or "auto"
         self.use_hf_inference = os.getenv("USE_HF_INFERENCE", "false").lower() == "true"
         self.use_test_embeddings = os.getenv("TEST_EMBEDDINGS", "false").lower() == "true"
-        
+        gemini_key = os.getenv("GEMINI_API_KEY", "").strip()
+        self.gemini_api_key = gemini_key or None
+        hf_token = os.getenv("HF_TOKEN", "").strip()
+        self.hf_token = hf_token or None
+        self.model = None
+
         if self.use_test_embeddings:
-            self.model = None
+            self.active_provider = "test"
             self.hf_token = None
-        elif self.use_hf_inference:
-            self.model = None
-            token = os.getenv("HF_TOKEN")
-            self.hf_token = token.strip() if token else None
-            if not self.hf_token:
-                self.hf_token = None
+        elif self.embedding_provider == "gemini" or (
+            self.embedding_provider == "auto" and self.gemini_api_key is not None
+        ):
+            self.active_provider = "gemini"
+        elif self.embedding_provider == "huggingface" or (
+            self.embedding_provider == "auto" and self.use_hf_inference
+        ):
+            self.active_provider = "huggingface"
         else:
             from sentence_transformers import SentenceTransformer
             self.model = SentenceTransformer(model_name)
+            self.active_provider = "local"
             
         self.db_path = db_path
         self.collection_name = collection_name
@@ -147,7 +156,7 @@ class SemanticSearchEngine:
             headers["Authorization"] = f"Bearer {self.hf_token}"
 
         payload = {"inputs": texts}
-        permanent_client_errors = {400, 401, 403, 404, 410, 422}
+        permanent_client_errors = {400, 401, 402, 403, 404, 410, 422}
         max_retries = 3
 
         for attempt in range(max_retries):
@@ -213,16 +222,109 @@ class SemanticSearchEngine:
 
         raise RuntimeError("Failed to generate embeddings from Hugging Face Inference API after retries.")
 
+    @staticmethod
+    def _l2_normalize(vector: List[float]) -> List[float]:
+        norm = math.sqrt(sum(val * val for val in vector))
+        if norm == 0:
+            return vector
+        return [float(val) / norm for val in vector]
+
+    def _get_gemini_embeddings(self, texts: List[str]) -> List[List[float]]:
+        if not texts:
+            return []
+        if not self.gemini_api_key:
+            raise RuntimeError("GEMINI_API_KEY is required when using Gemini embeddings")
+
+        raw_model = (os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001") or "gemini-embedding-001").strip()
+        model_id = raw_model[len("models/"):] if raw_model.startswith("models/") else raw_model
+        api_url = (
+            os.getenv("GEMINI_EMBEDDING_URL")
+            or f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:batchEmbedContents"
+        ).strip()
+        headers = {
+            "Content-Type": "application/json",
+            "x-goog-api-key": self.gemini_api_key,
+        }
+        permanent_client_errors = {400, 401, 402, 403, 404, 422}
+        max_retries = 3
+        all_vectors: List[List[float]] = []
+
+        for start in range(0, len(texts), 100):
+            chunk = texts[start:start + 100]
+            payload = {
+                "requests": [
+                    {
+                        "model": f"models/{model_id}",
+                        "content": {"parts": [{"text": text}]},
+                        "outputDimensionality": 384,
+                    }
+                    for text in chunk
+                ]
+            }
+            chunk_vectors: Optional[List[List[float]]] = None
+            for attempt in range(max_retries):
+                try:
+                    response = requests.post(api_url, headers=headers, json=payload, timeout=15)
+                    if response.status_code == 200:
+                        data = response.json()
+                        embeddings = data.get("embeddings") if isinstance(data, dict) else None
+                        if not isinstance(embeddings, list) or len(embeddings) != len(chunk):
+                            raise ValueError(f"Unexpected Gemini embedding response: {data}")
+                        chunk_vectors = [
+                            self._l2_normalize([float(x) for x in item["values"]])
+                            for item in embeddings
+                        ]
+                        break
+
+                    if response.status_code in permanent_client_errors:
+                        response.raise_for_status()
+
+                    if attempt == max_retries - 1:
+                        response.raise_for_status()
+
+                    wait_time = float(attempt + 1)
+                    logger.warning(
+                        "Gemini embedding API HTTP %s (attempt %d/%d); retrying in %.1fs",
+                        response.status_code,
+                        attempt + 1,
+                        max_retries,
+                        wait_time,
+                    )
+                    time.sleep(wait_time)
+                except requests.HTTPError as exc:
+                    status_code = exc.response.status_code if exc.response is not None else None
+                    if status_code in permanent_client_errors or attempt == max_retries - 1:
+                        raise
+                    time.sleep(float(attempt + 1))
+                except requests.RequestException as exc:
+                    if attempt == max_retries - 1:
+                        raise
+                    logger.warning(
+                        "Gemini embedding API request error (attempt %d/%d): %s; retrying",
+                        attempt + 1,
+                        max_retries,
+                        exc,
+                    )
+                    time.sleep(float(attempt + 1))
+
+            if chunk_vectors is None:
+                raise RuntimeError("Failed to generate embeddings from Gemini API after retries.")
+            all_vectors.extend(chunk_vectors)
+
+        return all_vectors
+
     def get_embeddings(self, texts: List[str]) -> List[List[float]]:
-        if self.use_test_embeddings:
+        if self.use_test_embeddings or getattr(self, "active_provider", None) == "test":
             return [self._get_test_embedding(text) for text in texts]
-        if self.use_hf_inference:
+        provider = getattr(self, "active_provider", "huggingface" if self.use_hf_inference else "local")
+        if provider == "gemini":
+            return self._get_gemini_embeddings(texts)
+        if provider == "huggingface":
             return self._get_huggingface_embeddings(texts)
-        else:
-            embeddings = self.model.encode(texts, show_progress_bar=False)
-            if hasattr(embeddings, "tolist"):
-                return embeddings.tolist()
-            return embeddings
+        embeddings = self.model.encode(texts, show_progress_bar=False)
+        if hasattr(embeddings, "tolist"):
+            return embeddings.tolist()
+        return embeddings
 
     def _get_test_embedding(self, text: str) -> List[float]:
         """Deterministic lightweight embeddings for CI and tests."""

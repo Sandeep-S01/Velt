@@ -76,7 +76,7 @@ def test_hf_embeddings_respects_custom_endpoint_env(monkeypatch):
     assert seen_urls == ["https://custom-hf.example.com/pipeline/feature-extraction"]
 
 
-@pytest.mark.parametrize("status_code", [401, 403, 404, 410, 422])
+@pytest.mark.parametrize("status_code", [401, 402, 403, 404, 410, 422])
 def test_hf_embeddings_fails_fast_on_permanent_4xx_without_sleeping(monkeypatch, status_code):
     engine = _make_hf_engine(monkeypatch)
     calls = []
@@ -156,3 +156,68 @@ def test_demo_search_returns_results_and_does_not_cache_failed_init(monkeypatch)
         assert body["applied_filters"]["price_max"] == 100.0
         assert len(body["products"]) >= 1
         assert all(product["price"] <= 100.0 for product in body["products"])
+
+
+def test_gemini_embeddings_requests_384_dims_and_l2_normalizes(monkeypatch):
+    monkeypatch.setenv("TEST_EMBEDDINGS", "false")
+    monkeypatch.setenv("USE_HF_INFERENCE", "true")
+    monkeypatch.setenv("HF_TOKEN", "hf_exhausted")
+    monkeypatch.setenv("GEMINI_API_KEY", "gem_test_key")
+    fake_chromadb = types.SimpleNamespace(
+        PersistentClient=lambda path: _InMemoryChromaClient()
+    )
+    monkeypatch.setitem(sys.modules, "chromadb", fake_chromadb)
+    engine = SemanticSearchEngine(db_path="./unused-test-chroma")
+
+    assert engine.active_provider == "gemini"
+    captured = {}
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        captured["url"] = url
+        captured["headers"] = headers
+        captured["json"] = json
+        return _DummyResponse(200, {"embeddings": [{"values": [3.0, 4.0]}]})
+
+    monkeypatch.setattr("app.core.search_engine.requests.post", fake_post)
+    vectors = engine.get_embeddings(["waterproof jacket"])
+
+    assert captured["url"] == (
+        "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:batchEmbedContents"
+    )
+    assert captured["headers"]["x-goog-api-key"] == "gem_test_key"
+    assert captured["json"]["requests"][0]["outputDimensionality"] == 384
+    assert len(vectors) == 1
+    assert vectors[0] == pytest.approx([0.6, 0.8])
+
+
+def test_gemini_embeddings_chunks_over_100_and_fails_fast_on_403(monkeypatch):
+    monkeypatch.setenv("TEST_EMBEDDINGS", "false")
+    monkeypatch.setenv("EMBEDDING_PROVIDER", "gemini")
+    monkeypatch.setenv("GEMINI_API_KEY", "gem_test_key")
+    fake_chromadb = types.SimpleNamespace(
+        PersistentClient=lambda path: _InMemoryChromaClient()
+    )
+    monkeypatch.setitem(sys.modules, "chromadb", fake_chromadb)
+    engine = SemanticSearchEngine(db_path="./unused-test-chroma")
+
+    batches = []
+
+    def fake_post(url, headers=None, json=None, timeout=None):
+        reqs = json["requests"]
+        batches.append(len(reqs))
+        return _DummyResponse(200, {"embeddings": [{"values": [1.0, 0.0]} for _ in reqs]})
+
+    monkeypatch.setattr("app.core.search_engine.requests.post", fake_post)
+    vectors = engine.get_embeddings([f"product-{idx}" for idx in range(105)])
+    assert batches == [100, 5]
+    assert len(vectors) == 105
+
+    sleeps = []
+    monkeypatch.setattr(
+        "app.core.search_engine.requests.post",
+        lambda *args, **kwargs: _DummyResponse(403, {"error": "forbidden"}),
+    )
+    monkeypatch.setattr("app.core.search_engine.time.sleep", sleeps.append)
+    with pytest.raises(requests.HTTPError):
+        engine.get_embeddings(["blocked"])
+    assert sleeps == []
