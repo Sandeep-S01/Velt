@@ -55,10 +55,10 @@ export const Docs: React.FC = () => {
       <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b border-slate-200 px-6 py-4">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 text-neutral-charcoal hover:opacity-90">
-            <VeltLogo className="w-7 h-7" />
-            <span className="font-black text-base tracking-tight">Velt</span>
-            <span className="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
-              API Docs
+            <VeltLogo className="w-7 h-7 text-brand" />
+            <span className="font-semibold text-base tracking-tight">Velt</span>
+            <span className="text-xs font-mono px-2 py-0.5 rounded bg-neutral-lightgray text-neutral-darkgray border border-neutral-charcoal/8">
+              API docs
             </span>
           </Link>
           <div className="flex items-center gap-4 text-xs font-bold">
@@ -75,11 +75,9 @@ export const Docs: React.FC = () => {
 
       <main className="flex-1 max-w-5xl w-full mx-auto px-6 py-12 space-y-12">
         <section className="space-y-4">
-          <p className="text-xs font-extrabold text-brand-dark uppercase tracking-widest">
-            Developer Reference
-          </p>
-          <h1 className="text-3xl md:text-4xl font-black text-neutral-charcoal tracking-tight">
-            Velt API &amp; Storefront Widget Reference
+          <p className="text-xs font-mono text-brand-dark">Developer reference</p>
+          <h1 className="text-3xl font-semibold text-neutral-charcoal tracking-tight">
+            Velt API &amp; storefront widget reference
           </h1>
           <p className="text-base text-slate-600 max-w-3xl leading-relaxed">
             Use the declarative storefront script for drop-in semantic search or call the REST API
@@ -180,7 +178,7 @@ export const Docs: React.FC = () => {
           </div>
           <p className="text-xs text-slate-600 leading-relaxed">
             Shopify product create, update, and delete webhooks post to{' '}
-            <code className="font-mono text-slate-900 bg-slate-200 px-1.5 py-0.5 rounded">
+            <code className="font-mono text-slate-900 bg-slate-200 px-1.5 py-0.5 rounded break-all">
               {API_BASE_URL}/webhooks/shopify
             </code>{' '}
             and are verified via <code className="font-mono text-slate-900">X-Shopify-Hmac-Sha256</code> before processing.

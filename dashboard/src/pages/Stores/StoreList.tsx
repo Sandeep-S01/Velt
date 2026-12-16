@@ -160,25 +160,25 @@ export const StoreList: React.FC = () => {
     switch (status) {
       case 'ready':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-green-50 text-green-700 border border-green-200">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-50 text-green-700 border border-green-200">
             <CheckCircle2 className="w-3 h-3" /> Ready
           </span>
         );
       case 'indexing':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-brand/10 text-brand-dark border border-brand/20">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-brand/10 text-brand-dark border border-brand/20">
             <RefreshCw className="w-3 h-3 animate-spin" /> Indexing
           </span>
         );
       case 'error':
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-50 text-red-700 border border-red-200">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-50 text-red-700 border border-red-200">
             <AlertTriangle className="w-3 h-3" /> Error
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-50 text-neutral-mediumgray border border-neutral-lightgray">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-50 text-neutral-mediumgray border border-neutral-lightgray">
             <HelpCircle className="w-3 h-3" /> Pending
           </span>
         );
@@ -196,12 +196,12 @@ export const StoreList: React.FC = () => {
         {/* Header Block */}
         <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4">
           <div>
-            <h1 className="text-3xl font-extrabold tracking-tight text-neutral-charcoal">My Stores</h1>
-            <p className="text-sm text-neutral-mediumgray mt-1">Connect and configure AI-powered storefront search widgets</p>
+            <h1 className="text-3xl font-semibold tracking-tight text-neutral-charcoal">My Stores</h1>
+            <p className="text-sm text-neutral-mediumgray mt-1">Connect and configure storefront semantic search widgets</p>
           </div>
           <button
             onClick={() => setIsModalOpen(true)}
-            className="flex items-center gap-2 px-5 py-3 bg-brand hover:bg-brand-dark text-white text-sm font-bold rounded-xl transition-all shadow-md shadow-brand/10 active:scale-95 cursor-pointer"
+            className="flex items-center gap-2 px-5 py-3 bg-brand hover:bg-brand-dark text-white text-sm font-bold rounded-xl transition-colors active:scale-95 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             Add Store
@@ -212,25 +212,25 @@ export const StoreList: React.FC = () => {
         {stores.length > 0 && (
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="bg-white rounded-2xl border border-neutral-lightgray/80 p-5 shadow-sm space-y-2">
-              <div className="text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">Total Stores</div>
-              <div className="text-2xl font-black text-neutral-charcoal">{totalStores}</div>
+              <div className="text-[10px] font-bold text-neutral-mediumgray">Total Stores</div>
+              <div className="text-2xl font-semibold text-neutral-charcoal">{totalStores}</div>
               <span className="text-[10px] text-brand font-semibold block">Connected workspaces</span>
             </div>
             <div className="bg-white rounded-2xl border border-neutral-lightgray/80 p-5 shadow-sm space-y-2">
-              <div className="text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">Indexed Products</div>
-              <div className="text-2xl font-black text-neutral-charcoal">{totalProducts.toLocaleString()}</div>
+              <div className="text-[10px] font-bold text-neutral-mediumgray">Indexed Products</div>
+              <div className="text-2xl font-semibold text-neutral-charcoal">{totalProducts.toLocaleString()}</div>
               <span className="text-[10px] text-green-600 font-semibold block">Sync status complete</span>
             </div>
             <div className="bg-white rounded-2xl border border-neutral-lightgray/80 p-5 shadow-sm space-y-2">
-              <div className="text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">Searches Today</div>
-              <div className="text-2xl font-black text-neutral-charcoal">{overviewMetrics.searchesToday.toLocaleString()}</div>
+              <div className="text-[10px] font-bold text-neutral-mediumgray">Searches Today</div>
+              <div className="text-2xl font-semibold text-neutral-charcoal">{overviewMetrics.searchesToday.toLocaleString()}</div>
               <span className="text-[10px] text-neutral-mediumgray font-semibold flex items-center gap-1">
                 <Activity className="w-3.5 h-3.5" /> Measured widget traffic
               </span>
             </div>
             <div className="bg-white rounded-2xl border border-neutral-lightgray/80 p-5 shadow-sm space-y-2">
-              <div className="text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">Average response</div>
-              <div className="text-2xl font-black text-neutral-charcoal">
+              <div className="text-[10px] font-bold text-neutral-mediumgray">Average response</div>
+              <div className="text-2xl font-semibold text-neutral-charcoal">
                 {overviewMetrics.averageLatencyMs === null ? '--' : `${Math.round(overviewMetrics.averageLatencyMs)}ms`}
               </div>
               <span className="text-[10px] text-neutral-mediumgray font-semibold block">Vector search latency</span>
@@ -271,7 +271,7 @@ export const StoreList: React.FC = () => {
                   setNewStorePlatform('shopify');
                   setIsModalOpen(true);
                 }}
-                className="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white font-bold text-sm rounded-xl transition-all cursor-pointer shadow-md"
+                className="px-5 py-2.5 bg-brand hover:bg-brand-dark text-white font-bold text-sm rounded-xl transition-colors cursor-pointer shadow-md"
               >
                 Connect Shopify Store
               </button>
@@ -280,7 +280,7 @@ export const StoreList: React.FC = () => {
                   setNewStorePlatform('custom');
                   setIsModalOpen(true);
                 }}
-                className="px-5 py-2.5 bg-slate-50 hover:bg-slate-100 border border-neutral-lightgray text-neutral-charcoal font-bold text-sm rounded-xl transition-all cursor-pointer"
+                className="px-5 py-2.5 bg-slate-50 hover:bg-slate-100 border border-neutral-lightgray text-neutral-charcoal font-bold text-sm rounded-xl transition-colors cursor-pointer"
               >
                 Upload CSV / Custom Ingestion
               </button>
@@ -292,12 +292,12 @@ export const StoreList: React.FC = () => {
             {stores.map((store) => (
               <div
                 key={store.id}
-                className="bg-white rounded-3xl border border-neutral-lightgray/80 overflow-hidden shadow-sm hover:shadow-md hover:border-brand/20 transition-all flex flex-col justify-between"
+                className="bg-white rounded-3xl border border-neutral-lightgray/80 overflow-hidden shadow-sm hover:shadow-md hover:border-brand/20 transition-colors flex flex-col justify-between"
               >
                 <div className="p-6 space-y-5">
                   {/* Status header */}
                   <div className="flex justify-between items-center">
-                    <span className="px-2 py-0.5 rounded bg-slate-50 border border-neutral-lightgray text-[9px] font-bold uppercase tracking-wider text-neutral-mediumgray">
+                    <span className="px-2 py-0.5 rounded bg-slate-50 border border-neutral-lightgray text-xs font-medium text-neutral-mediumgray">
                       {store.platform} Ingestion
                     </span>
                     {getStatusBadge(store.index_status)}
@@ -305,11 +305,11 @@ export const StoreList: React.FC = () => {
 
                   {/* Info Header */}
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-brand to-brand-dark flex items-center justify-center text-white font-black text-sm shadow-md shadow-brand/10">
+                    <div className="w-10 h-10 rounded-xl bg-neutral-charcoal flex items-center justify-center text-white font-semibold text-sm">
                       {store.name[0].toUpperCase()}
                     </div>
                     <div className="overflow-hidden">
-                      <h3 className="text-lg font-black text-neutral-charcoal truncate">{store.name}</h3>
+                      <h3 className="text-lg font-semibold text-neutral-charcoal truncate">{store.name}</h3>
                       <p className="text-[10px] text-neutral-mediumgray font-mono truncate">{store.id}</p>
                     </div>
                   </div>
@@ -332,13 +332,13 @@ export const StoreList: React.FC = () => {
 
                     {store.index_status === 'indexing' && store.index_progress_percent !== undefined && (
                       <div className="pt-2">
-                        <div className="flex justify-between text-[10px] font-bold text-brand uppercase tracking-wider mb-1.5">
+                        <div className="flex justify-between text-xs font-bold text-brand mb-1.5">
                           <span>Vector indexing...</span>
                           <span>{store.index_progress_percent}%</span>
                         </div>
                         <div className="w-full bg-slate-200 rounded-full h-1.5 overflow-hidden">
                           <div
-                            className="bg-brand h-1.5 rounded-full transition-all duration-300"
+                            className="bg-brand h-1.5 rounded-full transition-colors duration-300"
                             style={{ width: `${store.index_progress_percent}%` }}
                           ></div>
                         </div>
@@ -351,7 +351,7 @@ export const StoreList: React.FC = () => {
                 <div className="bg-slate-50/50 px-6 py-4.5 border-t border-neutral-lightgray/80 flex items-center justify-between">
                   <button
                     onClick={() => handleDeleteStore(store.id, store.name)}
-                    className="p-2 border border-neutral-lightgray hover:border-red-200 hover:bg-red-50 text-neutral-mediumgray hover:text-red-500 rounded-xl transition-all cursor-pointer"
+                    className="p-2 border border-neutral-lightgray hover:border-red-200 hover:bg-red-50 text-neutral-mediumgray hover:text-red-500 rounded-xl transition-colors cursor-pointer"
                     title="Remove storefront"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -360,13 +360,13 @@ export const StoreList: React.FC = () => {
                   <div className="flex items-center gap-3">
                     <Link
                       to={`/stores/${store.id}/settings`}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-neutral-lightgray hover:border-neutral-darkgray/30 bg-white rounded-xl text-xs font-bold text-neutral-darkgray transition-all shadow-sm"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-neutral-lightgray hover:border-neutral-darkgray/30 bg-white rounded-xl text-xs font-bold text-neutral-darkgray transition-colors shadow-sm"
                     >
                       <Sliders className="w-3.5 h-3.5 text-neutral-mediumgray" /> Design
                     </Link>
                     <Link
                       to={`/stores/${store.id}`}
-                      className="inline-flex items-center gap-1 px-3 py-2 bg-brand hover:bg-brand-dark text-white rounded-xl text-xs font-bold transition-all shadow-sm"
+                      className="inline-flex items-center gap-1 px-3 py-2 bg-brand hover:bg-brand-dark text-white rounded-xl text-xs font-bold transition-colors shadow-sm"
                     >
                       Console <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
@@ -385,13 +385,13 @@ export const StoreList: React.FC = () => {
               {/* Header */}
               <div className="px-6 py-4.5 border-b border-neutral-lightgray flex items-center gap-2">
                 <Store className="w-5 h-5 text-brand" />
-                <h3 className="font-extrabold text-neutral-charcoal text-base">Connect New Storefront</h3>
+                <h3 className="font-semibold text-neutral-charcoal text-base">Connect New Storefront</h3>
               </div>
 
               <form onSubmit={handleCreateStore} className="p-6 space-y-5">
                 {newStorePlatform !== 'shopify' && (
                 <div>
-                  <label className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-bold text-neutral-mediumgray mb-2">
                     Store Name
                   </label>
                   <input
@@ -399,20 +399,20 @@ export const StoreList: React.FC = () => {
                     required
                     value={newStoreName}
                     onChange={(e) => setNewStoreName(e.target.value)}
-                    className="block w-full px-4 py-3 bg-white border border-neutral-lightgray rounded-xl text-neutral-charcoal text-sm font-semibold focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all"
+                    className="block w-full px-4 py-3 bg-white border border-neutral-lightgray rounded-xl text-neutral-charcoal text-sm font-semibold focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-colors"
                     placeholder="e.g. Gems and Ornaments"
                   />
                 </div>
                 )}
 
                 <div>
-                  <label className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider mb-2">
+                  <label className="block text-xs font-bold text-neutral-mediumgray mb-2">
                     E-Commerce Platform
                   </label>
                   <select
                     value={newStorePlatform}
                     onChange={(e) => setNewStorePlatform(e.target.value)}
-                    className="block w-full px-4 py-3 bg-white border border-neutral-lightgray rounded-xl text-neutral-charcoal text-sm font-semibold focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all cursor-pointer"
+                    className="block w-full px-4 py-3 bg-white border border-neutral-lightgray rounded-xl text-neutral-charcoal text-sm font-semibold focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-colors cursor-pointer"
                   >
                     <option value="custom">Custom Ingestion (CSV / JSON API)</option>
                     <option value="shopify">Shopify Integration</option>
@@ -423,7 +423,7 @@ export const StoreList: React.FC = () => {
                 {newStorePlatform === 'shopify' && (
                   <div className="space-y-3">
                     <div>
-                      <label className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider mb-2">
+                      <label className="block text-xs font-bold text-neutral-mediumgray mb-2">
                         Shopify store domain
                       </label>
                       <input
@@ -431,7 +431,7 @@ export const StoreList: React.FC = () => {
                         required
                         value={shopDomain}
                         onChange={(e) => setShopDomain(e.target.value)}
-                        className="block w-full px-4 py-3 bg-white border border-neutral-lightgray rounded-xl text-neutral-charcoal text-sm font-semibold focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all"
+                        className="block w-full px-4 py-3 bg-white border border-neutral-lightgray rounded-xl text-neutral-charcoal text-sm font-semibold focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-colors"
                         placeholder="your-store.myshopify.com"
                         autoComplete="url"
                       />
@@ -446,14 +446,14 @@ export const StoreList: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="px-4 py-2.5 border border-neutral-lightgray hover:bg-slate-50 rounded-xl text-xs font-bold text-neutral-darkgray transition-all cursor-pointer"
+                    className="px-4 py-2.5 border border-neutral-lightgray hover:bg-slate-50 rounded-xl text-xs font-bold text-neutral-darkgray transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-5 py-2.5 bg-brand text-white font-bold rounded-xl hover:bg-brand-dark transition-all cursor-pointer flex items-center gap-2 disabled:opacity-50 text-xs shadow-md shadow-brand/10"
+                    className="px-5 py-2.5 bg-brand text-white font-bold rounded-xl hover:bg-brand-dark transition-colors cursor-pointer flex items-center gap-2 disabled:opacity-50 text-xs"
                   >
                     {submitting
                       ? (newStorePlatform === 'shopify' ? 'Opening Shopify...' : 'Registering...')
