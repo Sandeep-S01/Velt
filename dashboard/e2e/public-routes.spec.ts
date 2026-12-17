@@ -56,6 +56,40 @@ test('landing mobile navigation toggle is accessible without ligature icon text'
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   await toggle.click();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await expect(toggle).toBeFocused();
+});
+
+test('primary CTA navigates to beta invite signup and 320px / 200% zoom reflow cleanly', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const overflow320 = await page.evaluate(() => ({
+    viewportWidth: window.innerWidth,
+    documentWidth: document.documentElement.scrollWidth,
+  }));
+  expect(overflow320.documentWidth).toBeLessThanOrEqual(overflow320.viewportWidth + 1);
+
+  await page.evaluate(() => {
+    document.documentElement.style.fontSize = '200%';
+  });
+  const overflowZoom = await page.evaluate(() => ({
+    viewportWidth: window.innerWidth,
+    documentWidth: document.documentElement.scrollWidth,
+  }));
+  expect(overflowZoom.documentWidth).toBeLessThanOrEqual(overflowZoom.viewportWidth + 1);
+
+  await page.goto('/privacy', { waitUntil: 'domcontentloaded' });
+  const overflowPrivacy = await page.evaluate(() => ({
+    viewportWidth: window.innerWidth,
+    documentWidth: document.documentElement.scrollWidth,
+  }));
+  expect(overflowPrivacy.documentWidth).toBeLessThanOrEqual(overflowPrivacy.viewportWidth + 1);
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  await page.getByRole('button', { name: /Redeem beta invite/i }).first().click();
+  await expect(page).toHaveURL(/\/signup$/);
 });
 
 test('unknown routes render an accessible 404 view and SEO assets exist', async ({ page, request }) => {

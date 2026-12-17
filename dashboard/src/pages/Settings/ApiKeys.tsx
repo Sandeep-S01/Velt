@@ -104,7 +104,7 @@ export const ApiKeys: React.FC = () => {
   };
 
   const handleRevokeKey = async (keyId: number) => {
-    if (!confirm('Are you sure you want to revoke this API key? Apps using it will immediately lose access.') || !storeId) return;
+    if (!confirm('Revoke this API key? Apps using it will immediately lose access.') || !storeId) return;
 
     try {
       await api.delete(`/stores/${storeId}/keys/${keyId}`);
@@ -158,127 +158,137 @@ export const ApiKeys: React.FC = () => {
       <div className="max-w-5xl mx-auto space-y-8 pb-16">
         
         {/* Header Hero Section */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white border border-slate-200 rounded-2xl p-6">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
               <Link
                 to={`/stores/${store.id}`}
                 aria-label="Back to store overview"
-                className="text-neutral-mediumgray hover:text-neutral-charcoal transition-all"
+                className="p-1 text-neutral-mediumgray hover:text-neutral-charcoal transition-colors duration-150"
               >
                 <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               </Link>
-              <span className="text-[10px] text-neutral-mediumgray uppercase font-bold tracking-wider">
-                Developer Credentials Scope
+              <span className="text-xs text-neutral-mediumgray font-medium">
+                Developer credentials
               </span>
             </div>
-            <h1 className="text-2xl font-black text-neutral-charcoal tracking-tight">API Key Manager</h1>
+            <h1 className="text-2xl font-semibold text-neutral-charcoal tracking-[-0.02em]">API key manager</h1>
             <p className="text-xs text-neutral-mediumgray">Manage private access tokens to query Velt semantic search indices.</p>
           </div>
 
           <button
+            type="button"
             onClick={() => setIsModalOpen(true)}
-            className="px-4 py-2.5 bg-brand hover:bg-brand-dark text-white font-bold rounded-xl text-xs flex items-center gap-1.5 transition-all shadow-md shadow-brand/10 shrink-0 cursor-pointer"
+            className="px-4 py-2.5 bg-brand hover:bg-brand-dark text-white font-semibold rounded-xl text-xs flex items-center gap-1.5 transition-[background-color,transform] duration-150 active:scale-[0.97] shrink-0 cursor-pointer"
           >
-            <Plus className="w-4 h-4" /> Generate API Key
+            <Plus className="w-4 h-4" /> Generate API key
           </button>
         </div>
 
         {/* Credentials Table / Grid */}
-        <div className="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-sm">
-          <div className="p-6 border-b border-slate-100 flex items-center justify-between">
+        <div className="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+          <div className="p-6 border-b border-slate-100 flex items-center justify-between gap-3">
             <div className="space-y-1">
-              <h2 className="text-sm font-bold text-neutral-charcoal flex items-center gap-2">
-                <Key className="w-4 h-4 text-brand" /> Active Private Keys
+              <h2 className="text-base font-semibold text-neutral-charcoal flex items-center gap-2">
+                <Key className="w-4 h-4 text-brand" /> Active private keys
               </h2>
               <p className="text-xs text-neutral-mediumgray">Tokens that grant query access to your indexed store catalog database.</p>
             </div>
-            
+
             <button
+              type="button"
               onClick={fetchApiKeys}
-              className="p-1.5 hover:bg-slate-50 border border-slate-200 rounded-lg text-neutral-mediumgray hover:text-slate-800 transition-all bg-white cursor-pointer"
-              title="Refresh API Keys List"
+              aria-label="Refresh API keys list"
+              className="p-2 hover:bg-slate-50 border border-slate-200 rounded-lg text-neutral-darkgray hover:text-neutral-charcoal transition-colors duration-150 bg-white cursor-pointer"
+              title="Refresh API keys list"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
+              <RefreshCw className="w-4 h-4" />
             </button>
           </div>
 
           {keysLoading ? (
             <div className="p-16 flex flex-col items-center justify-center space-y-2">
               <RefreshCw className="w-6 h-6 animate-spin text-brand" />
-              <span className="text-xs text-neutral-mediumgray font-semibold">Fetching security credentials...</span>
+              <span className="text-xs text-neutral-mediumgray font-medium">Fetching security credentials…</span>
             </div>
           ) : apiKeys.length === 0 ? (
             <div className="p-16 text-center">
               <Lock className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-              <h4 className="text-xs font-bold text-slate-800">No generated API keys</h4>
-              <p className="text-[11px] text-neutral-mediumgray mt-1 max-w-sm mx-auto leading-relaxed">
-                You haven't generated any private access keys for this storefront. Generate a key to begin integrating client search scripts.
+              <h3 className="text-sm font-semibold text-neutral-charcoal">No generated API keys</h3>
+              <p className="text-xs text-neutral-mediumgray mt-1 max-w-sm mx-auto leading-relaxed">
+                Generate a private access key for this storefront to begin integrating server-side search requests.
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <div tabIndex={0} role="region" aria-label="API keys table" className="overflow-x-auto">
               <table className="w-full text-left text-xs border-collapse">
                 <thead>
-                  <tr className="bg-slate-50 text-neutral-mediumgray font-extrabold border-b border-slate-100 uppercase tracking-wider text-[9px]">
-                    <th className="px-6 py-3">Key Name</th>
-                    <th className="px-6 py-3">Private Token</th>
+                  <tr className="bg-slate-50 text-neutral-mediumgray font-medium border-b border-slate-100 text-xs">
+                    <th className="px-6 py-3">Key name</th>
+                    <th className="px-6 py-3">Private token</th>
                     <th className="px-6 py-3">Created</th>
-                    <th className="px-6 py-3">Last Used</th>
+                    <th className="px-6 py-3">Last used</th>
                     <th className="px-6 py-3 text-right">Actions</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 font-semibold text-slate-700">
+                <tbody className="divide-y divide-slate-100 font-medium text-neutral-darkgray tabular-nums">
                   {apiKeys.map((keyObj) => {
                     const isShown = showKeys[keyObj.id] || false;
                     const isEnvDev = keyObj.name.toLowerCase().includes('(development)') || keyObj.name.toLowerCase().includes('dev');
+                    const dateFmt = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium' });
                     return (
-                      <tr key={keyObj.id} className="hover:bg-slate-50/50 transition-all">
-                        <td className="px-6 py-4 truncate max-w-[150px]">
+                      <tr key={keyObj.id} className="hover:bg-slate-50/50 transition-colors duration-150">
+                        <td className="px-6 py-4 truncate max-w-[160px]">
                           <div className="space-y-1">
-                            <span className="text-slate-800 font-bold block">{keyObj.name}</span>
-                            <span className={`inline-block text-[9px] px-1.5 py-0.5 font-bold uppercase rounded border ${
-                              isEnvDev 
-                                ? 'bg-amber-50 text-amber-700 border-amber-200' 
+                            <span className="text-neutral-charcoal font-semibold block truncate" title={keyObj.name}>{keyObj.name}</span>
+                            <span className={`inline-block text-xs px-2 py-0.5 font-medium rounded border ${
+                              isEnvDev
+                                ? 'bg-amber-50 text-amber-800 border-amber-200'
                                 : 'bg-green-50 text-green-700 border-green-200'
                             }`}>
                               {isEnvDev ? 'Development' : 'Production'}
                             </span>
                           </div>
                         </td>
-                        <td className="px-6 py-4 font-mono text-[10.5px]">
+                        <td className="px-6 py-4 font-mono text-xs">
                           <div className="flex items-center gap-2">
-                            <div className="bg-slate-50 border border-slate-200/80 px-2 py-1 rounded text-slate-700 select-all overflow-x-auto max-w-xs md:max-w-sm">
+                            <div className="bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded text-neutral-charcoal select-all overflow-x-auto max-w-xs md:max-w-sm">
                               {isShown && keyObj.key ? keyObj.key : `${keyObj.key_prefix}************************`}
                             </div>
                             <button
+                              type="button"
                               onClick={() => toggleShowKey(keyObj.id)}
-                              className="p-1 hover:bg-slate-100 rounded border border-slate-200 bg-white text-neutral-mediumgray hover:text-slate-800 transition-all cursor-pointer shrink-0"
-                              title={isShown ? 'Hide Key' : 'Reveal Key'}
+                              aria-label={isShown ? `Hide ${keyObj.name}` : `Reveal ${keyObj.name}`}
+                              className="p-2 hover:bg-slate-100 rounded-lg border border-slate-200 bg-white text-neutral-darkgray hover:text-neutral-charcoal transition-colors duration-150 cursor-pointer shrink-0"
+                              title={isShown ? 'Hide key' : 'Reveal key'}
                             >
                               {isShown ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                             </button>
                             <button
+                              type="button"
                               onClick={() => keyObj.key && triggerCopy(keyObj.key, `key-${keyObj.id}`)}
                               disabled={!keyObj.key}
-                              className="p-1 hover:bg-slate-100 rounded border border-slate-200 bg-white text-neutral-mediumgray hover:text-slate-800 transition-all cursor-pointer shrink-0"
+                              aria-label={keyObj.key ? `Copy ${keyObj.name}` : 'Keys are shown only once'}
+                              className="p-2 hover:bg-slate-100 rounded-lg border border-slate-200 bg-white text-neutral-darkgray hover:text-neutral-charcoal transition-colors duration-150 cursor-pointer shrink-0 disabled:opacity-40 disabled:cursor-not-allowed"
                               title={keyObj.key ? 'Copy newly generated key' : 'Keys are shown only once'}
                             >
-                              {copiedText === `key-${keyObj.id}` ? <Check className="w-3.5 h-3.5 text-green-600" /> : <Copy className="w-3.5 h-3.5" />}
+                              {copiedText === `key-${keyObj.id}` ? <Check className="w-3.5 h-3.5 text-green-700" /> : <Copy className="w-3.5 h-3.5" />}
                             </button>
                           </div>
                         </td>
                         <td className="px-6 py-4 text-neutral-mediumgray">
-                          {new Date(keyObj.created_at).toLocaleDateString()}
+                          {dateFmt.format(new Date(keyObj.created_at))}
                         </td>
                         <td className="px-6 py-4 text-neutral-mediumgray">
-                          {keyObj.last_used_at ? new Date(keyObj.last_used_at).toLocaleDateString() : 'Never used'}
+                          {keyObj.last_used_at ? dateFmt.format(new Date(keyObj.last_used_at)) : 'Never used'}
                         </td>
                         <td className="px-6 py-4 text-right">
                           <button
+                            type="button"
                             onClick={() => handleRevokeKey(keyObj.id)}
-                            className="p-1.5 hover:bg-red-50 border border-transparent hover:border-red-100 text-neutral-mediumgray hover:text-red-600 rounded-lg transition-all cursor-pointer inline-flex items-center"
-                            title="Revoke and delete API Key"
+                            aria-label={`Revoke ${keyObj.name}`}
+                            className="p-2 hover:bg-red-50 border border-transparent hover:border-red-100 text-neutral-mediumgray hover:text-red-700 rounded-lg transition-colors duration-150 cursor-pointer inline-flex items-center"
+                            title="Revoke and delete API key"
                           >
                             <Trash2 className="w-4 h-4" />
                           </button>
@@ -295,49 +305,54 @@ export const ApiKeys: React.FC = () => {
         {/* Security / Documentation Block Split */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
           {/* Security Best Practices */}
-          <div className="bg-white border border-slate-200/80 rounded-2xl p-6 shadow-sm space-y-4">
-            <h3 className="text-sm font-bold text-neutral-charcoal flex items-center gap-2">
-              <ShieldCheck className="w-4.5 h-4.5 text-green-600" />
-              <span>Velt Credentials Policy</span>
-            </h3>
-            
-            <ul className="space-y-3 text-xs text-neutral-mediumgray leading-relaxed list-disc pl-4 font-semibold">
+          <div className="bg-white border border-slate-200 rounded-2xl p-6 space-y-4">
+            <h2 className="text-base font-semibold text-neutral-charcoal flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-green-700" />
+              <span>Velt credentials policy</span>
+            </h2>
+
+            <ul className="space-y-3 text-xs text-neutral-darkgray leading-relaxed list-disc pl-4">
               <li>
-                <strong>Client vs Server:</strong> Private keys (`ss_live_...`) carry read and write permissions to index databases. Ensure they are masked inside server architectures.
+                <strong className="text-neutral-charcoal">Client vs server:</strong> Private keys (<code className="font-mono">ss_live_…</code>) carry read and write permissions to index databases. Keep them server-side only.
               </li>
               <li>
-                <strong>Revocation Warning:</strong> Revoking a key deletes it from active routers immediately. Connected storefront widgets using deleted keys will fail queries.
+                <strong className="text-neutral-charcoal">Revocation warning:</strong> Revoking a key deletes it from active routers immediately. Storefront requests using deleted keys will fail.
               </li>
               <li>
-                <strong>Token Rotation:</strong> We advise rotating keys every 90 days in critical production stores.
+                <strong className="text-neutral-charcoal">Token rotation:</strong> Rotate keys every 90 days in production stores.
               </li>
             </ul>
           </div>
 
           {/* Quick cURL lookup */}
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-slate-100 shadow-xl space-y-3 relative overflow-hidden">
-            <div className="absolute right-0 top-0 w-24 h-24 bg-brand/5 rounded-full blur-xl"></div>
-            
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center gap-1.5">
+          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-6 text-slate-100 space-y-3 relative overflow-hidden">
+            <h2 className="text-base font-semibold text-white flex items-center gap-1.5">
               <Terminal className="w-4 h-4 text-brand-light" />
-              <span>cURL Query Sandbox</span>
-            </h3>
-            
-            <p className="text-[11px] text-slate-400 leading-relaxed">
+              <span>cURL query sandbox</span>
+            </h2>
+
+            <p className="text-xs text-slate-300 leading-relaxed">
               Verify vector query operations on your catalog indices directly via cURL:
             </p>
-            
+
             <div className="relative group">
               <button
+                type="button"
+                aria-label="Copy cURL example"
                 onClick={() => triggerCopy(`curl -X POST ${API_BASE_URL}/search \\
   -H "Content-Type: application/json" \\
   -H "X-API-Key: ${primaryApiKey}" \\
   -d '{"query": "summer apparel", "store_id": "${store.id}"}'`, 'curl')}
-                className="absolute right-2 top-2 p-1 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 hover:text-white border border-slate-700/60 transition-all cursor-pointer"
+                className="absolute right-2 top-2 p-2 bg-slate-800 hover:bg-slate-700 rounded text-slate-300 hover:text-white border border-slate-700/60 transition-colors duration-150 cursor-pointer"
               >
                 {copiedText === 'curl' ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Copy className="w-3.5 h-3.5" />}
               </button>
-              <pre className="bg-black/50 border border-slate-800 rounded-xl p-3.5 font-mono text-[9.5px] text-slate-300 overflow-x-auto select-all leading-relaxed">
+              <pre
+                tabIndex={0}
+                role="region"
+                aria-label="cURL query example"
+                className="bg-black/50 border border-slate-800 rounded-xl p-3.5 font-mono text-xs text-slate-200 overflow-x-auto select-all leading-relaxed"
+              >
 {`curl -X POST ${API_BASE_URL}/search \\
   -H "Content-Type: application/json" \\
   -H "X-API-Key: ${primaryApiKey}" \\
@@ -351,41 +366,48 @@ export const ApiKeys: React.FC = () => {
         {/* Create API Key Modal Overlay */}
         {isModalOpen && (
           <div className="fixed inset-0 bg-neutral-charcoal/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-            <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200/80 overflow-hidden animate-slide-up">
-              
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="generate-key-title"
+              className="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden overscroll-contain animate-slide-up"
+            >
+
               {/* Modal Header */}
-              <div className="px-6 py-4.5 border-b border-slate-100 flex items-center gap-2">
-                <Key className="w-4.5 h-4.5 text-brand" />
-                <h3 className="font-extrabold text-neutral-charcoal text-base">Generate Developer Key</h3>
+              <div className="px-6 py-4 border-b border-slate-100 flex items-center gap-2">
+                <Key className="w-4 h-4 text-brand" />
+                <h2 id="generate-key-title" className="font-semibold text-neutral-charcoal text-base">Generate developer key</h2>
               </div>
 
               {/* Form body */}
               <form onSubmit={handleGenerateKey} className="p-6 space-y-5">
                 <div className="space-y-2">
-                  <label className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
-                    Key Name / Identifier
+                  <label htmlFor="new-key-name" className="block text-xs font-medium text-neutral-darkgray">
+                    Key name / identifier
                   </label>
                   <input
+                    id="new-key-name"
                     type="text"
                     required
                     value={newKeyName}
                     onChange={(e) => setNewKeyName(e.target.value)}
-                    className="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-neutral-charcoal text-sm font-semibold focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all animate-slide-up"
+                    className="block w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-neutral-charcoal text-base sm:text-sm font-medium focus:outline-none focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand transition-[border-color,box-shadow] duration-150"
                     placeholder="e.g. Production Mobile SDK"
                   />
                 </div>
 
                 <div className="space-y-2">
-                  <label className="block text-[10px] font-bold text-neutral-mediumgray uppercase tracking-wider">
-                    Scope Environment
+                  <label htmlFor="new-key-env" className="block text-xs font-medium text-neutral-darkgray">
+                    Scope environment
                   </label>
                   <select
+                    id="new-key-env"
                     value={newKeyEnv}
                     onChange={(e) => setNewKeyEnv(e.target.value as any)}
-                    className="block w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-neutral-charcoal text-sm font-semibold focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/10 transition-all cursor-pointer"
+                    className="block w-full px-4 py-3 bg-white border border-slate-300 rounded-xl text-neutral-charcoal text-base sm:text-sm font-medium focus:outline-none focus:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand transition-[border-color,box-shadow] duration-150 cursor-pointer"
                   >
-                    <option value="production">Production Environment</option>
-                    <option value="development">Development Sandbox</option>
+                    <option value="production">Production environment</option>
+                    <option value="development">Development sandbox</option>
                   </select>
                 </div>
 
@@ -393,16 +415,16 @@ export const ApiKeys: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setIsModalOpen(false)}
-                    className="px-4 py-2.5 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-bold text-neutral-darkgray transition-all cursor-pointer"
+                    className="px-4 py-2.5 border border-slate-200 hover:bg-slate-50 rounded-xl text-xs font-medium text-neutral-darkgray transition-colors duration-150 cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={creatingKey}
-                    className="px-5 py-2.5 bg-brand text-white font-bold rounded-xl hover:bg-brand-dark transition-all cursor-pointer flex items-center gap-1.5 disabled:opacity-50 text-xs shadow-md shadow-brand/10"
+                    className="px-5 py-2.5 bg-brand text-white font-semibold rounded-xl hover:bg-brand-dark transition-[background-color,transform] duration-150 enabled:active:scale-[0.97] cursor-pointer flex items-center gap-1.5 disabled:opacity-50 text-xs"
                   >
-                    {creatingKey ? 'Generating...' : 'Create Key'}
+                    {creatingKey ? 'Generating…' : 'Create key'}
                   </button>
                 </div>
               </form>

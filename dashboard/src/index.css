@@ -2,63 +2,48 @@
 
 @theme {
   --color-brand-light: #a78bfa;
-  --color-brand: #863bff;
-  --color-brand-dark: #5b21b6;
-  
-  --color-secondary: #863bff;
-  --color-secondary-container: #ede6ff;
-  
-  --color-success-light: #34D399;
-  --color-success: #10B981;
-  
-  --color-warning: #F59E0B;
-  --color-danger: #Ba1a1a;
-  --color-info: #3B82F6;
-  
-  --color-neutral-background: #f8fafc;
-  --color-neutral-card: #FFFFFF;
-  --color-neutral-lightgray: #f1f5f9;
-  --color-neutral-mediumgray: #64748b;
-  --color-neutral-darkgray: #334155;
-  --color-neutral-charcoal: #0f172a;
-  
+  --color-brand: #5b21b6;
+  --color-brand-dark: #4c1d95;
+
+  --color-secondary: #5b21b6;
+  --color-secondary-container: #ede9fe;
+
+  --color-success-light: #34d399;
+  --color-success: #10b981;
+
+  --color-warning: #f59e0b;
+  --color-danger: #b91c1c;
+  --color-info: #2563eb;
+
+  --color-neutral-background: #f5f7fa;
+  --color-neutral-card: #ffffff;
+  --color-neutral-lightgray: #eceff4;
+  --color-neutral-mediumgray: #596275;
+  --color-neutral-darkgray: #4b5565;
+  --color-neutral-charcoal: #111827;
+
   --font-sans: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', Menlo, Monaco, Consolas, monospace;
 
-  --animate-fade-in: fade-in 0.2s ease-out both;
-  --animate-slide-up: slide-up 0.2s ease-out both;
-}
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
-@utility glassmorphism {
-  background: rgba(255, 255, 255, 0.45);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-}
-
-@utility glassmorphism-dark {
-  background: rgba(15, 23, 42, 0.45);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  --animate-fade-in: fade-in 180ms var(--ease-out) both;
+  --animate-slide-up: slide-up 200ms var(--ease-out) both;
+  --animate-dropdown-in: dropdown-in 160ms var(--ease-out) both;
 }
 
 @layer base {
+  html {
+    scroll-padding-top: 5rem;
+  }
+
   body {
-    @apply bg-neutral-background text-neutral-darkgray font-sans antialiased m-0;
+    @apply bg-neutral-background text-neutral-darkgray font-sans text-base leading-relaxed antialiased m-0;
   }
 }
 
-/* Custom micro-animations and animations */
-@keyframes pulse-soft {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
-}
-
-.animate-pulse-soft {
-  animation: pulse-soft 1.5s ease-in-out infinite;
-}
-
+/* Motion primitives (GPU-only transform + opacity) */
 @keyframes fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -67,11 +52,29 @@
 @keyframes slide-up {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(6px) scale(0.985);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-slide-up,
+  .animate-dropdown-in {
+    animation: fade-in 150ms ease both;
   }
 }
 

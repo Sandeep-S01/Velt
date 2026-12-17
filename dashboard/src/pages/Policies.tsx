@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { VeltLogo } from '../components/VeltLogo';
 
 interface PolicySection {
   heading: string;
@@ -16,29 +17,38 @@ interface PolicyPageProps {
 }
 
 const PolicyPage: React.FC<PolicyPageProps> = ({ eyebrow, title, introduction, sections }) => (
-  <div className="min-h-screen bg-neutral-background text-neutral-charcoal">
-    <header className="border-b border-neutral-lightgray bg-white">
-      <div className="max-w-4xl mx-auto px-6 py-5 flex items-center justify-between gap-4">
-        <Link to="/" className="text-xl font-black tracking-tight text-brand">Velt</Link>
-        <Link to="/" className="inline-flex items-center gap-2 text-sm font-bold text-neutral-darkgray hover:text-brand">
-          <ArrowLeft className="w-4 h-4" /> Back to Velt
+  <div className="min-h-screen bg-neutral-background text-neutral-charcoal flex flex-col">
+    <a
+      href="#main-content"
+      className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-3 focus:py-2 focus:bg-neutral-charcoal focus:text-white focus:rounded-lg focus:text-xs focus:font-medium"
+    >
+      Skip to content
+    </a>
+    <header className="border-b border-slate-200 bg-white">
+      <div className="max-w-4xl mx-auto px-6 py-4 flex items-center justify-between gap-4">
+        <Link to="/" className="inline-flex items-center gap-2 text-lg font-semibold tracking-[-0.015em] text-neutral-charcoal">
+          <VeltLogo className="h-6 w-6 shrink-0 text-brand" />
+          <span>Velt</span>
+        </Link>
+        <Link to="/" className="inline-flex items-center gap-2 text-sm font-medium text-neutral-darkgray hover:text-brand transition-colors duration-150">
+          <ArrowLeft className="w-4 h-4" aria-hidden="true" /> Back to Velt
         </Link>
       </div>
     </header>
 
-    <main className="max-w-4xl mx-auto px-6 py-14 md:py-20">
-      <article className="bg-white border border-neutral-lightgray rounded-3xl p-7 md:p-12 shadow-sm">
-        <div className="pb-8 border-b border-neutral-lightgray">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-brand">{eyebrow}</p>
-          <h1 className="mt-3 text-4xl md:text-5xl font-black tracking-tight">{title}</h1>
-          <p className="mt-5 text-base text-neutral-mediumgray font-medium leading-relaxed">{introduction}</p>
-          <p className="mt-4 text-xs font-semibold text-neutral-mediumgray">Private beta version · Last updated September 19, 2026</p>
+    <main id="main-content" tabIndex={-1} className="max-w-4xl w-full mx-auto px-6 py-12 md:py-16 focus:outline-none">
+      <article className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 md:p-12">
+        <div className="pb-8 border-b border-slate-200">
+          <p className="text-xs font-mono font-medium text-brand">{eyebrow}</p>
+          <h1 className="mt-3 text-3xl md:text-4xl font-semibold tracking-[-0.02em] leading-[1.15] text-neutral-charcoal">{title}</h1>
+          <p className="mt-4 text-base text-neutral-darkgray font-normal leading-relaxed max-w-[65ch]">{introduction}</p>
+          <p className="mt-4 text-xs font-medium text-neutral-mediumgray">Private beta version · Last updated September 19, 2026</p>
         </div>
 
-        <div className="pt-8 space-y-9">
+        <div className="pt-8 space-y-8 max-w-[65ch]">
           {sections.map((section) => (
             <section key={section.heading} className="space-y-3">
-              <h2 className="text-xl font-extrabold">{section.heading}</h2>
+              <h2 className="text-lg font-semibold tracking-[-0.015em] text-neutral-charcoal">{section.heading}</h2>
               {section.paragraphs?.map((paragraph) => (
                 <p key={paragraph} className="text-sm md:text-base text-neutral-darkgray leading-7">{paragraph}</p>
               ))}
@@ -51,10 +61,10 @@ const PolicyPage: React.FC<PolicyPageProps> = ({ eyebrow, title, introduction, s
           ))}
         </div>
 
-        <div className="mt-10 pt-7 border-t border-neutral-lightgray text-sm text-neutral-darkgray">
+        <div className="mt-10 pt-7 border-t border-slate-200 text-sm text-neutral-darkgray">
           Questions or requests can be sent to{' '}
-          <a className="font-bold text-brand hover:underline inline-flex items-center gap-1" href="mailto:support@velt.ai">
-            support@velt.ai <ExternalLink className="w-3.5 h-3.5" />
+          <a className="font-medium text-brand hover:underline inline-flex items-center gap-1" href="mailto:support@velt.ai">
+            support@velt.ai <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
           </a>.
         </div>
       </article>
