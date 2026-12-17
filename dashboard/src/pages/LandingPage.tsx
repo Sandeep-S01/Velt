@@ -421,13 +421,13 @@ export const LandingPage: React.FC = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 space-y-6 flex flex-col justify-between">
                 <div className="space-y-5">
-                  <div className="flex justify-between items-center pb-4 border-b border-slate-100">
-                    <span className="text-xs font-extrabold text-neutral-charcoal uppercase tracking-wider">Keyword Matching</span>
-                    <span className="text-[11px] font-bold text-neutral-darkgray bg-slate-100 px-2.5 py-0.5 rounded">Legacy SQL</span>
+                  <div className="flex flex-wrap justify-between items-center gap-2 pb-4 border-b border-slate-100">
+                    <span className="text-xs font-semibold text-neutral-charcoal">Keyword matching</span>
+                    <span className="text-xs font-medium text-neutral-darkgray bg-slate-100 px-2.5 py-0.5 rounded">Legacy SQL</span>
                   </div>
-                  <div className="bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex items-center justify-between text-xs">
-                    <span className="font-bold text-neutral-mediumgray">Query</span>
-                    <span className="font-mono font-bold text-neutral-charcoal">"cheap running shoes"</span>
+                  <div className="bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-neutral-mediumgray">Query</span>
+                    <span className="font-mono font-semibold text-neutral-charcoal">"cheap running shoes"</span>
                   </div>
                   <div className="bg-red-50 border border-red-200 rounded-xl p-4 text-xs text-red-800 font-semibold space-y-2">
                     <div className="flex items-start gap-2"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> Exact token 'cheap' not present in product titles</div>
@@ -441,13 +441,13 @@ export const LandingPage: React.FC = () => {
 
               <div className="bg-white border border-slate-300 rounded-2xl p-6 md:p-8 space-y-6 flex flex-col justify-between shadow-sm">
                 <div className="space-y-5">
-                  <div className="flex justify-between items-center pb-4 border-b border-slate-100">
-                    <span className="text-xs font-extrabold text-brand-dark uppercase tracking-wider">Velt Semantic Engine</span>
-                    <span className="text-[11px] font-bold text-brand-dark bg-brand/10 px-2.5 py-0.5 rounded">Vector + Filters</span>
+                  <div className="flex flex-wrap justify-between items-center gap-2 pb-4 border-b border-slate-100">
+                    <span className="text-xs font-semibold text-brand-dark">Velt semantic engine</span>
+                    <span className="text-xs font-medium text-brand-dark bg-secondary-container/70 px-2.5 py-0.5 rounded">Vector + Filters</span>
                   </div>
-                  <div className="bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex items-center justify-between text-xs">
-                    <span className="font-bold text-neutral-mediumgray">Query</span>
-                    <span className="font-mono font-bold text-neutral-charcoal">"cheap running shoes"</span>
+                  <div className="bg-slate-50 rounded-xl border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-neutral-mediumgray">Query</span>
+                    <span className="font-mono font-semibold text-neutral-charcoal">"cheap running shoes"</span>
                   </div>
                   <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs space-y-2 font-semibold text-neutral-darkgray">
                     <div className="flex items-center gap-2 text-neutral-charcoal"><Check className="w-4 h-4 text-emerald-600 shrink-0" aria-hidden="true" /> Semantic match: footwear &amp; running intent</div>
@@ -637,7 +637,7 @@ export const LandingPage: React.FC = () => {
                 Embed in one script tag
               </h2>
               <p className="text-base text-neutral-darkgray font-normal leading-relaxed">
-                Include the storefront script with your store ID, API URL, and public widget token—or instantiate <code className="font-mono text-xs text-slate-900 bg-slate-200 px-1.5 py-0.5 rounded">SmartSearchWidget</code> programmatically.
+                Include the storefront script with your store ID, API URL, and public widget token—or instantiate <code className="font-mono text-xs text-slate-900 bg-slate-200 px-1.5 py-0.5 rounded [overflow-wrap:anywhere]">SmartSearchWidget</code> programmatically.
               </p>
             </div>
 
@@ -708,7 +708,7 @@ export const LandingPage: React.FC = () => {
                 </p>
               </div>
 
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-neutral-darkgray">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm font-medium text-neutral-darkgray [overflow-wrap:anywhere]">
                 <li className="flex items-start gap-2"><Check className="w-4 h-4 text-brand mt-0.5 shrink-0" aria-hidden="true" /> Shopify, CSV, and JSON catalog ingestion</li>
                 <li className="flex items-start gap-2"><Check className="w-4 h-4 text-brand mt-0.5 shrink-0" aria-hidden="true" /> Semantic search with catalog constraints</li>
                 <li className="flex items-start gap-2"><Check className="w-4 h-4 text-brand mt-0.5 shrink-0" aria-hidden="true" /> Configurable storefront search widget</li>
@@ -719,7 +719,7 @@ export const LandingPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleLaunchApp}
-                  className="w-full sm:w-auto max-w-full min-h-11 inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark px-6 py-3 rounded-xl text-sm font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.97] cursor-pointer"
+                  className="w-full sm:w-auto max-w-full min-h-11 inline-flex items-center justify-center gap-2 bg-brand hover:bg-brand-dark px-6 py-3 rounded-xl text-sm font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.97] cursor-pointer whitespace-normal text-center"
                 >
                   Redeem beta invite <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
                 </button>
