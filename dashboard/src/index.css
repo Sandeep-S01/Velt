@@ -42,7 +42,7 @@
     @apply bg-neutral-background text-neutral-darkgray font-sans text-base leading-relaxed antialiased m-0;
   }
 
-  h1, h2 {
+  h1, h2, h3, p, code {
     overflow-wrap: anywhere;
   }
 }

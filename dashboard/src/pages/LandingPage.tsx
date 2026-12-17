@@ -434,8 +434,8 @@ export const LandingPage: React.FC = () => {
                     <div className="flex items-start gap-2"><AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" /> No semantic vector similarity or price intent extraction</div>
                   </div>
                 </div>
-                <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 text-center text-xs text-neutral-darkgray font-semibold">
-                  <span className="inline-flex items-center justify-center gap-2"><XCircle className="h-4 w-4 text-red-600" aria-hidden="true" /> 0 matching products returned</span>
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-6 text-center text-xs text-neutral-darkgray font-medium">
+                  <span className="inline-flex flex-wrap items-center justify-center gap-2"><XCircle className="h-4 w-4 shrink-0 text-red-600" aria-hidden="true" /> 0 matching products returned</span>
                 </div>
               </div>
 
