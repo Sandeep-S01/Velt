@@ -41,6 +41,10 @@
   body {
     @apply bg-neutral-background text-neutral-darkgray font-sans text-base leading-relaxed antialiased m-0;
   }
+
+  h1, h2 {
+    overflow-wrap: anywhere;
+  }
 }
 
 /* Motion primitives (GPU-only transform + opacity) */

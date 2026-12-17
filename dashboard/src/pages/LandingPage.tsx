@@ -294,25 +294,25 @@ export const LandingPage: React.FC = () => {
                 <dl className="space-y-3.5 text-sm">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
                     <dt className="font-medium text-neutral-darkgray">Dense embeddings</dt>
-                    <dd className="font-mono text-xs font-medium text-neutral-charcoal tabular-nums bg-slate-100 px-2.5 py-1 rounded-md w-fit">
+                    <dd className="font-mono text-xs font-medium text-neutral-charcoal tabular-nums bg-slate-100 px-2.5 py-1 rounded-md w-fit max-w-full [overflow-wrap:anywhere]">
                       384 dims · cosine
                     </dd>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
                     <dt className="font-medium text-neutral-darkgray">Constraint parser</dt>
-                    <dd className="font-mono text-xs font-medium text-neutral-charcoal bg-slate-100 px-2.5 py-1 rounded-md w-fit">
+                    <dd className="font-mono text-xs font-medium text-neutral-charcoal bg-slate-100 px-2.5 py-1 rounded-md w-fit max-w-full [overflow-wrap:anywhere]">
                       price · stock · category
                     </dd>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
                     <dt className="font-medium text-neutral-darkgray">Tenant isolation</dt>
-                    <dd className="font-mono text-xs font-medium text-neutral-charcoal bg-slate-100 px-2.5 py-1 rounded-md w-fit">
+                    <dd className="font-mono text-xs font-medium text-neutral-charcoal bg-slate-100 px-2.5 py-1 rounded-md w-fit max-w-full [overflow-wrap:anywhere]">
                       per-store collection
                     </dd>
                   </div>
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1.5">
                     <dt className="font-medium text-neutral-darkgray">Catalog sources</dt>
-                    <dd className="font-mono text-xs font-medium text-neutral-charcoal bg-slate-100 px-2.5 py-1 rounded-md w-fit">
+                    <dd className="font-mono text-xs font-medium text-neutral-charcoal bg-slate-100 px-2.5 py-1 rounded-md w-fit max-w-full [overflow-wrap:anywhere]">
                       Shopify · CSV · JSON
                     </dd>
                   </div>
